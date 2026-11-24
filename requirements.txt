@@ -1,0 +1,7 @@
+httpx>=0.27
+playwright>=1.40
+patchright>=1.40
+gspread>=6.1
+google-auth>=2.30
+python-dotenv>=1.0
+tzdata

@@ -1,0 +1,120 @@
+1 | pl | https://www.ereceptaonline24.pl | Zamów e-receptę online bez wychodzenia z domu. E-recepta, recepta psychiatryczna, L4, leczenie otyłości i tabletka dzień po – kod na e-mail zwykle w 15 minut. Legalny podmiot leczniczy.
+2 | pl | https://www.receptaai.pl | Recepta AI – e-recepta online bez wizyty w przychodni. Leki stałe, recepta psychiatryczna, L4, leczenie otyłości i tabletka dzień po. Kod na e-mail zwykle w 15 minut.
+3 | pl | https://www.japorecepte.pl | Ja po receptę – e-recepta online, także przy leczeniu układu pokarmowego. Kontynuacja leczenia, recepta psychiatryczna, L4 i tabletka dzień po. Kod na e-mail zwykle w 15 minut.
+4 | pl | https://www.expressrecepta.pl | ExpressRecepta – szybka e-recepta bez wychodzenia z domu. Leki stałe, recepta psychiatryczna, L4, leki GLP-1 i tabletka dzień po. Płacisz BLIK-iem, kod dostajesz zwykle w 15 minut.
+5 | pl | https://www.recepte24.com.pl | recepte24 – wniosek o e-receptę złożysz o każdej porze. E-recepta, recepta psychiatryczna, L4 (także na opiekę) i tabletka dzień po. W aptece wystarczy kod i PESEL.
+6 | pl | https://www.receptclinic.pl | ReceptClinic – klinika online dla kontynuujących leczenie. E-recepty, recepty psychiatryczne, L4 i skierowania na badania, z niższą ceną przy kontynuacji. Ocena zwykle w 15 minut.
+7 | pl | https://www.twoja-recepta24.pl | Twoja Recepta24 – znajdź lek w wyszukiwarce i zamów e-receptę. Kontynuacja leczenia, recepta psychiatryczna, L4 i tabletka dzień po. Aplikacja przypomni o kolejnej recepcie.
+8 | pl | https://www.receptcare.pl | receptcare – dyskretna e-recepta online. Nowe i przedłużone recepty, recepty psychiatryczne, L4 i tabletka dzień po. Cena znana przed płatnością, kod zwykle w 15 minut.
+9 | pl | https://www.recemedic.pl | Recemedic – e-konsultacja i e-recepta bez wychodzenia z domu. E-recepta, recepta psychiatryczna, L4, tabletka „dzień po” i skierowania na badania. Każdy wniosek czyta lekarz.
+10 | pl | https://www.receptika.pl | Receptika – jasna cena, prosty wniosek. E-recepta, leki psychiatryczne, L4, leczenie otyłości i tabletka „dzień po”. Kod e-recepty na e-mail zwykle w 15 minut.
+11 | pl | https://www.receptdesk.pl | receptdesk – e-recepta online z czatem z lekarzem. Kontynuacja leczenia, recepta psychiatryczna, L4 i tabletka dzień po. Wniosek złożysz o każdej porze.
+12 | pl | https://www.receptopunkt.pl | receptopunkt – e-recepta ważna w każdej aptece w Polsce. Kontynuacja leczenia, recepta psychiatryczna, L4, leczenie otyłości i tabletka dzień po. Kod zwykle w 15 minut.
+13 | pl | https://www.kliknijporecepte.pl | Kliknij po receptę – e-receptę załatwisz w kilka kliknięć. E-recepta, recepta psychiatryczna, L4, tabletka dzień po i e-konsultacje. Kod zwykle w 15 minut.
+14 | pl | https://www.receptadirect.pl | receptadirect – e-recepta bezpośrednio od lekarza. Leki stałe, recepta psychiatryczna, L4 i tabletka „dzień po”. Kod na e-mail i w IKP – w aptece podajesz kod i PESEL.
+15 | pl | https://www.prorecept.pl | prorecept – gabinet online w standardzie wizyty stacjonarnej. E-recepta, recepta psychiatryczna, L4, leczenie otyłości i skierowania na badania. Kod zwykle w 15 minut.
+16 | pl | https://www.receptlab24.pl | receptlab24 – e-recepty i skierowania na badania online. Skierowania na RTG, USG, TK, MRI i badania krwi, a także e-recepta, L4 i tabletka dzień po.
+17 | pl | https://www.spokojnarecepta.pl | Spokojna recepta – e-recepta bez pośpiechu i bez zakładania konta. Kontynuacja leczenia, recepta psychiatryczna, L4 i tabletka dzień po. Kod zrealizujesz w każdej aptece.
+18 | pl | https://www.jasnarecepta.pl | Jasna recepta – przejrzyste zasady i ceny podane z góry. E-recepta, recepta psychiatryczna, L4, tabletka dzień po i konsultacje. Kod na e-mail zwykle w 15 minut.
+19 | pl | https://www.receptovia.pl | receptovia – prosta droga od wniosku do e-recepty. Kontynuacja leczenia, recepta psychiatryczna, L4 i tabletka dzień po, z ceną znaną od początku.
+20 | pl | https://www.receptonia.pl | Receptonia – e-recepta i konsultacja online, także w sprawach zdrowia kobiet. E-recepta, recepta psychiatryczna, L4 i tabletka dzień po. Kod zwykle w 15 minut.
+21 | pl | https://www.medirecept.pl | Medirecept – e-recepta online z kontem pacjenta. E-recepta, recepta psychiatryczna, L4 i tabletka dzień po; przy kontynuacji niższa cena nalicza się automatycznie.
+22 | pl | https://www.receptpoint.pl | receptpoint – jeden punkt, jedna sprawa. E-recepta, recepta psychiatryczna, L4, tabletka dzień po i skierowania na badania. Kod na e-mail zwykle w 15 minut.
+23 | pl | https://www.receptaplus24.pl | Recepta Plus24 – e-recepta na lek, który już bierzesz. Także recepta psychiatryczna, L4 i tabletka dzień po. Wniosek złożysz bez zakładania konta.
+24 | pl | https://www.receptgo.pl | receptgo – e-recepta z telefonu, w biegu. Kontynuacja leczenia, recepta psychiatryczna, L4 i tabletka dzień po. Kod na e-mail zwykle w 15 minut.
+25 | de | https://www.privatrezept.at | Privatrezept – Online-Rezept ohne Termin und ohne Videosprechstunde. Rezepte, Verhütung, Abnehmbehandlung, Erektionsstörungen und Haarausfall – das Rezept kommt als PDF per E-Mail.
+26 | de | https://www.privatrezept24.at | Privatrezept24 – Pille, Online-Rezept und Abnehmspritze bequem von zu Hause. Jede Anfrage prüft ein Arzt, ohne Termin.
+27 | de | https://www.medinow.at | Medinow – Online-Rezept, Verhütung und Abnehmspritze: ärztlich beurteilt, schriftlich begründet. Ohne Termin und ohne Videosprechstunde.
+28 | de | https://www.rezeptexpress.at | Rezeptexpress – der kurze Weg zur ärztlichen Bewertung. Online-Rezept, Verhütung und Abnehmspritze ohne Termin und ohne Wartezimmer.
+29 | pt | https://www.minhareceita.pt | MinhaReceita – receita médica online sem sala de espera. Receitas, contraceção, consulta online e mais; a receita chega em PDF por e-mail.
+30 | pt | https://www.receitaviva.pt | Receita Viva – a sua contraceção, sem interrupções. Receita da pílula, receita médica e consulta escrita, sem vídeo e sem marcação.
+31 | pt | https://www.farmaviva.pt | FarmaViva – renove a sua receita online, sem sair de casa. Renovação de receita, contraceção e consulta médica, com receita em PDF por e-mail.
+32 | pt | https://www.minhaconsulta.pt | Minha Consulta – consulta médica online, por escrito, quando precisa. Receita médica e de contraceção em PDF por e-mail, sem vídeo.
+33 | pt | https://www.saudely.pt | Saudely – uma opinião médica quando precisa dela. Consulta online, renovação de receita e contraceção, sem vídeo e sem marcação.
+34 | es | https://www.medreceta.es | MedReceta – receta médica online sin cita previa. Medicación habitual, anticonceptivos y pérdida de peso; recibes la receta en PDF por e-mail.
+35 | es | https://www.recetaenlinea.es | Recetaenlinea – tu receta y tus anticonceptivos sin pasar por la consulta. Un médico revisa cada solicitud, sin cita ni videollamada.
+36 | es | https://www.recetaexpres.es | Recetaexpres – un formulario, una valoración, un documento. Receta médica, anticonceptivos y pérdida de peso, sin cita previa.
+37 | es | https://www.recetadigital.es | Recetadigital – su receta privada, sin pasar por consulta. Receta médica, anticonceptivos y pérdida de peso, evaluados por un médico.
+38 | es | https://www.medinow.es | Medinow – receta médica online y justificante médico sin cita previa. También anticonceptivos y tratamiento para la pérdida de peso.
+39 | es | https://www.recetamed.es | Recetamed – tratamiento para la pérdida de peso con valoración médica. También receta online y anticonceptivos, sin cita previa.
+40 | es | https://www.recetaya.es | Recetaya – renueva tu medicación crónica sin esperas. Receta online, anticonceptivos y pérdida de peso, evaluados por un médico.
+41 | es | https://www.recetas24.es | Recetas24 – empieza un tratamiento o evita interrumpirlo por falta de receta. Receta online, anticonceptivos y pérdida de peso.
+42 | es | https://www.medreceta24.es | Medreceta24 – su tratamiento crónico sin interrupciones. Receta online, anticonceptivos y pérdida de peso, sin cita previa ni videoconsulta.
+43 | es | https://www.recetaahora.es | Recetaahora – sin cámara y sin sala de espera. Receta médica, anticonceptivos y pérdida de peso, evaluados por un médico de forma discreta.
+44 | nl | https://www.medrecept.nl | Medrecept – online recept zonder afspraak en zonder videoconsult. Recepten, anticonceptie, afvallen en meer; het recept ontvangt u als pdf per e-mail.
+45 | nl | https://www.eurorecept.nl | Eurorecept – uw herhaalrecept online, in Europees formaat voor elke Nederlandse apotheek. Ook anticonceptie en gewichtsverlies.
+46 | nl | https://www.mijnherhaalrecept.nl | Mijnherhaalrecept – herhaalrecepten zonder wachtkamer. Online recept, anticonceptie en gewichtsverlies, beoordeeld door een arts.
+47 | nl | https://www.receptdokter.nl | Receptdokter – een arts met naam en nummer beoordeelt uw aanvraag. Online recept, anticonceptie en gewichtsverlies, zonder afspraak.
+48 | nl | https://www.receptnu.nl | Receptnu – vraag uw recept nu aan, zonder te wachten op een afspraak. Herhaalrecept, anticonceptie en gewichtsverlies.
+49 | cs | https://www.lekarskyrecept.cz | Lékařský recept – recept od lékaře bez objednávání. Recepty, antikoncepce, hubnutí a další; recept dostanete jako PDF e-mailem.
+50 | cs | https://www.rychlyrecept.cz | Rychlyrecept – rychlý recept online bez čekárny a videohovoru. Recept, antikoncepce a hubnutí – každou objednávku posuzuje lékař.
+51 | cs | https://www.recept24.cz | Recept24 – recept na stávající i nový lék bez čekárny. Recept online, antikoncepce a hubnutí, posuzuje lékař.
+52 | cs | https://www.receptdigital.cz | Receptdigital – čísla místo slibů. Opakované recepty, antikoncepce a hubnutí bez objednávání, každou objednávku posuzuje lékař.
+53 | de | https://www.medirezept.de | Medirezept – Online-Rezept ohne Termin und ohne Videosprechstunde. Rezepte, Verhütung, Abnehmspritze und mehr – jede Anfrage wird ärztlich geprüft.
+54 | de | https://www.eurorezept.de | EUROREZEPT – Ihr Folgerezept online, als PDF per E-Mail. Auch Verhütung und Adipositas-Behandlung, ärztlich geprüft täglich von 6 bis 24 Uhr.
+55 | de | https://www.folgerezept24.de | Folgerezept24 – Folge- oder Neurezept bequem online, ideal für Dauermedikation. Auch Verhütung und Abnehmspritze, ohne Termin.
+56 | de | https://www.rezeptexpress.de | Rezeptexpress – ärztliche Beurteilung für die Abnehmspritze, Online-Rezept und Verhütung. Ohne Termin und ohne Videosprechstunde.
+57 | de | https://www.docrezept.de | Docrezept – Verhütung, Folgerezept und Abnehmspritze online. Jede Anfrage wird ärztlich geprüft, ohne Wartezimmer.
+58 | sv | https://www.mittrecept.se | Mittrecept – recept online utan bokning och videosamtal. Recept, preventivmedel, viktminskning och mer, bedömt av en läkare.
+59 | sv | https://www.snabbrecept.se | Snabbrecept – recept online utan väntrum. Recept, preventivmedel och viktminskning – varje beställning bedöms av en läkare.
+60 | sv | https://www.receptplus.se | Receptplus – tydligt pris och skriftlig läkarbedömning. Viktminskning, recept online och preventivmedel utan bokning.
+61 | sv | https://www.mittrecept24.se | Mittrecept24 – börja eller fortsätt med p-piller utan väntan. Även receptförnyelse och viktminskning, bedömt av en läkare.
+62 | it | https://www.mediricetta.it | Mediricetta – ricetta medica online senza appuntamento. Pillola, ricette, gestione del peso e altro, valutati da un medico.
+63 | it | https://www.prescrizioneonline.it | Prescrizioneonline – prima capire, poi richiedere. Ricetta online, gestione del peso e pillola, senza appuntamento.
+64 | it | https://www.prescrizione24.it | Prescrizione24 – la ricetta per la tua terapia continuativa. Ricetta online, gestione del peso e pillola, valutate da un medico.
+65 | it | https://www.mediricetta24.it | Mediricetta24 – gestione del peso con valutazione medica. Anche ricetta online e pillola anticoncezionale, senza appuntamento.
+66 | it | https://www.ricettaexpress.it | Ricettaexpress – la ricetta quando sei lontano dal tuo medico. Ricetta online, gestione del peso e pillola, senza appuntamento.
+67 | fr | https://www.maordonnance.fr | MaOrdonnance – ordonnance en ligne par consultation écrite, sans rendez-vous. Ordonnances, contraception, perte de poids et plus, en PDF par e-mail.
+68 | fr | https://www.ordonnance24.fr | Ordonnance 24 – questionnaire disponible à tout moment. Ordonnance en ligne, perte de poids et contraception, envoyées en PDF par e-mail.
+69 | fr | https://www.ordonnancemed.fr | OrdonnanceMed – évaluation écrite par un médecin. Ordonnance en ligne, perte de poids et contraception, prête à imprimer.
+70 | fr | https://www.ordonnanceexpress.fr | Ordonnance Express – sans rendez-vous, sans vidéo, sans médecin traitant. Perte de poids, ordonnance et contraception en PDF par e-mail.
+71 | fr | https://www.ordonnancefacile.fr | Ordonnance Facile – un médecin lit votre dossier et décide. Ordonnance en ligne, perte de poids et contraception, sans rendez-vous.
+72 | en | https://www.medscript.ie | Medscript – online prescriptions without an appointment. Prescriptions, contraception, weight loss and more, assessed by a doctor.
+73 | en | https://www.scriptonline.ie | Scriptonline – repeat or new prescriptions online. Also contraception and weight loss treatment, with no video call.
+74 | en | https://www.script24.ie | Script24 – open when you are. Contraception, online prescriptions and weight loss treatment, assessed by a doctor.
+75 | sl | https://www.recept24.si | Recept24 – spletni recept brez naročanja. Recepti, kontracepcija, hujšanje in več – vsako vlogo pregleda zdravnik.
+76 | sl | https://www.receptonline.si | Receptonline – kontracepcija brez čakanja. Tudi spletni recept in zdravila za hujšanje, vsako vlogo pregleda zdravnik.
+77 | sl | https://www.receptplus.si | Receptplus – zdravniška ocena pred zdravljenjem za hujšanje. Tudi spletni recept in kontracepcija, brez naročanja.
+78 | sl | https://www.zdravnik24.si | Zdravnik24 – zdravnik prebere vaš vprašalnik in odloči. Spletni recept, hujšanje in kontracepcija brez naročanja.
+79 | nl | https://www.recept24.be | Recept24 – online voorschrift zonder afspraak. Voorschriften, anticonceptie, vermageringsmiddelen en meer, beoordeeld door een arts.
+80 | nl | https://www.receptonline.be | Receptonline – anticonceptie en voorschriften online. Ook vermageringsmiddelen, zonder afspraak en zonder videoconsult.
+81 | nl | https://www.receptplus.be | Receptplus – eerst een medische beoordeling bij vermageringsmiddelen. Ook online voorschriften en anticonceptie.
+82 | fr | https://www.ordonnance24.be | Ordonnance24 – ordonnance en ligne sans rendez-vous. Ordonnance, perte de poids et contraception, évaluées par un médecin.
+83 | fr | https://www.ordonnanceonline.be | Ordonnanceonline – contraception et renouvellement d'ordonnance en ligne. Également perte de poids, sans rendez-vous.
+84 | fr | https://www.ordonnanceplus.be | Ordonnanceplus – GLP-1 : l'évaluation médicale d'abord. Perte de poids, ordonnance en ligne et contraception.
+85 | bg | https://www.recepta24.bg | Recepta24 – онлайн рецепта без записване. Рецепти, противозачатъчни, отслабване и още, оценени от лекар.
+86 | da | https://www.recept24.dk | Recept24 – recept online uden tidsbestilling. Recepter, p-piller, vægttab og mere, vurderet af en læge.
+87 | da | https://www.receptonline.dk | Receptonline – p-piller og recept online. Spørgeskemaet er altid åbent, og en læge vurderer hver anmodning.
+88 | da | https://www.receptplus.dk | Receptplus – vægttabsmedicin fra opstart til næste recept. Også recept online og p-piller.
+89 | da | https://www.medrecept24.dk | Medrecept24 – en læge læser dine svar og tager stilling. Recept online, vægttab og p-piller uden tidsbestilling.
+90 | da | https://www.receptdigital.dk | Receptdigital – recept online uden henvisning. Recept, vægttabsmedicin og p-piller, vurderet af en læge.
+91 | et | https://www.retsept24.ee | Retsept24 – retsept internetis ilma aja broneerimiseta. Retseptid, rasestumisvastased vahendid ja kaalulangetus – iga taotlust hindab arst.
+92 | et | https://www.retseptonline.ee | Retseptonline – rasestumisvastased vahendid ja retsept internetis. Iga taotlust hindab arst.
+93 | el | https://www.syntagi24.gr | Syntagi24 – ιατρική συνταγή online χωρίς ραντεβού. Συνταγές, αντισυλληπτικά, απώλεια βάρους και άλλα, με αξιολόγηση από γιατρό.
+94 | el | https://www.syntagionline.gr | Syntagionline – πρώτα η αξιολόγηση, μετά η συνταγή. Απώλεια βάρους, συνταγή online και αντισυλληπτικά.
+95 | hr | https://www.recept24.hr | Recept24 – recept online bez naručivanja. Recepti, kontracepcija, mršavljenje i više – svaki zahtjev procjenjuje liječnik.
+96 | hu | https://www.receptpont.hu | Receptpont – online recept időpontfoglalás nélkül. Receptmegújítás, fogamzásgátló, fogyás és más, orvosi értékeléssel.
+97 | hu | https://www.receptplusz.hu | Receptplusz – fogyást segítő gyógyszerek, online recept és fogamzásgátló fix áron. Minden kérelmet orvos értékel.
+98 | lt | https://www.receptasnet.lt | Receptasnet – receptas internetu be registracijos. Receptai, kontracepcija, svorio mažinimas ir kt. – įvertina gydytojas.
+99 | lt | https://www.receptasonline.lt | Receptasonline – kontraceptinės tabletės ir receptas internetu. Kiekvieną užklausą įvertina gydytojas.
+100 | lt | https://www.receptasplius.lt | Receptasplius – gydytojo įvertinimas prieš svorio mažinimo gydymą. Taip pat receptas internetu ir kontracepcija.
+101 | lt | https://www.gydytojas24.lt | Gydytojas24 – gydytojas perskaito jūsų anketą ir nusprendžia. Receptas internetu, svorio mažinimas ir kontracepcija.
+102 | fr | https://www.ordonnance24.lu | Ordonnance24 – ordonnance en ligne au Luxembourg, sans rendez-vous. Renouvellement, contraception, surpoids et plus, évalués par un médecin.
+103 | fr | https://www.ordonnanceonline.lu | Ordonnanceonline – commencez ou poursuivez votre pilule sans attendre. Également ordonnance en ligne et traitement du surpoids.
+104 | fr | https://www.ordonnanceplus.lu | Ordonnanceplus – traitement du surpoids avec évaluation médicale, à prix fixe. Également ordonnance en ligne et contraception.
+105 | fr | https://www.medecin24.lu | Medecin24 – un médecin lit votre dossier et décide. Ordonnance en ligne, surpoids et contraception, sans rendez-vous.
+106 | lv | https://www.recepte24.lv | Recepte24 – recepte tiešsaistē bez rindas pie ārsta. Receptes, kontracepcija, svara samazināšana un citas – izvērtē ārsts.
+107 | lv | https://www.recepteonline.lv | Recepteonline – kontracepcijas tabletes un recepte tiešsaistē. Katru pieteikumu izvērtē ārsts.
+108 | lv | https://www.receptepluss.lv | Receptepluss – ārsta izvērtējums, nevis solījumi. Zāles svara samazināšanai, recepte tiešsaistē un kontracepcija.
+109 | lv | https://www.arsts24.lv | Arsts24 – jūsu anketu izvērtē ārsts ar norādītu licences numuru. Receptes atjaunošana, svara samazināšana un kontracepcija.
+110 | lv | https://www.zalesonline.lv | Zalesonline – mēs sagatavojam dokumentu, nevis pārdodam zāles. Recepte pastāvīgajai terapijai, svara samazināšanai un kontracepcijai.
+111 | en | https://www.prescription24.mt | Prescription24 – online prescriptions in Malta without an appointment. Prescriptions, contraception, weight loss and more, assessed by a doctor.
+112 | en | https://www.prescriptiononline.mt | Prescriptiononline – self-funded treatment, assessed in writing. Weight loss, online prescriptions and contraception.
+113 | ro | https://www.reteta24.ro | Reteta24 – rețetă medicală online fără programare. Reînnoire rețetă, anticoncepționale, slăbit și altele – evaluate de un medic.
+114 | ro | https://www.retetaplus.ro | Retetaplus – medicamente pentru slăbit, rețetă online și anticoncepționale, cu preț afișat. Fiecare cerere este evaluată de un medic.
+115 | ro | https://www.retetadigital.ro | Retetadigital – rețetă online pentru tratamentul de lungă durată. Și anticoncepționale și medicamente pentru slăbit.
+116 | ro | https://www.prescriptie24.ro | Prescriptie24 – începe sau continuă anticoncepționalele fără așteptare. Și rețetă online și medicamente pentru slăbit.
+117 | ro | https://www.prescriptieonline.ro | Prescriptieonline – un medic citește chestionarul și decide. Reînnoire rețetă, slăbit și anticoncepționale, fără programare.
+118 | ro | https://www.retetamedicala24.ro | Retetamedicala24 – rețetă medicală online fără programare. Anticoncepționale și medicamente pentru slăbit, evaluate de un medic.
+119 | sk | https://www.recept24.sk | Recept24 – recept online bez objednania. Recepty, antikoncepcia, chudnutie a ďalšie – každú žiadosť posúdi lekár.
+120 | sk | https://www.receptonline.sk | Receptonline – opakovaný recept online bez objednania. Aj lieky na chudnutie a antikoncepcia, posúdi lekár.

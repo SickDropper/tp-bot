@@ -1,0 +1,2756 @@
+{
+  "1": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_1",
+      "stars": 5,
+      "title": "Szybka i bezproblemowa sprawa",
+      "text": "Potrzebowałem szybko leków i wszystko załatwiłem bez wychodzenia z domu. Strona działa sprawnie, kod przyszedł na maila w kilka chwil i bez problemu odebrałem wszystko w aptece. Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_2",
+      "stars": 5,
+      "title": "Ekspresowa obsługa",
+      "text": "Mega szybko poszło. Wypełniłem formularz rano, a po południu już miałem leki. Super sprawa, polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_3",
+      "stars": 5,
+      "title": "Bardzo dobra usługa",
+      "text": "Jestem pozytywnie zaskoczony tempem działania. Wszystko przebiegło zgodnie z opisem, bez żadnych komplikacji. Na pewno skorzystam ponownie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_4",
+      "stars": 5,
+      "title": "Profesjonalnie i szybko",
+      "text": "Świetna alternatywa dla tradycyjnej wizyty. Nie musiałem stać w kolejkach, wszystko załatwiłem przez telefon w drodze do pracy. Polecam z całego serca."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_5",
+      "stars": 5,
+      "title": "Rewelacyjna usługa",
+      "text": "Szybciej się nie dało. Wszystko jasne i klarowne, kod na mailu w mgnieniu oka. Apteka bez problemu zrealizowała zamówienie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_6",
+      "stars": 5,
+      "title": "Polecam serdecznie",
+      "text": "Korzystam regularnie i nigdy nie było problemów. Strona intuicyjna, a załatwienie recepty trwa chwilę. Bardzo wygodne rozwiązanie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_7",
+      "stars": 5,
+      "title": "Super szybko",
+      "text": "Naprawdę szybko i sprawnie. Nie trzeba było nigdzie jeździć, wszystko zrobione online. Polecam każdemu kto ceni czas."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_8",
+      "stars": 4,
+      "title": "Dobra opcja na szybko",
+      "text": "Szybko i bez problemów, choć mogłoby być trochę taniej. Ogólnie polecam, oszczędza dużo czasu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_1_9",
+      "stars": 4,
+      "title": "Warto skorzystać",
+      "text": "Wszystko ok, szybka realizacja. Trochę się obawiałem ale wyszło super. Polecam."
+    }
+  ],
+  "2": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_1",
+      "stars": 5,
+      "title": "Błyskawiczna pomoc",
+      "text": "Gdy zachorowałem, nie chciało mi się czekać w kolejce. Tu załatwiłem wszystko w 15 minut. Genialne!"
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_2",
+      "stars": 5,
+      "title": "Świetna sprawa",
+      "text": "Pierwszy raz korzystałem i jestem pod wrażeniem. Prosto, szybko i bez zbędnych formalności. Kod przyszedł natychmiast."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_3",
+      "stars": 5,
+      "title": "Polecam wszystkim",
+      "text": "Najlepsze rozwiązanie dla zapracowanych ludzi. Nie trzeba brać wolnego w pracy żeby iść do lekarza po receptę."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_4",
+      "stars": 5,
+      "title": "Szybko i wygodnie",
+      "text": "Wszystko przebiegło sprawnie. Formularz prosty do wypełnienia, a w aptece odebrałem bez czekania."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_5",
+      "stars": 5,
+      "title": "Fantastyczna usługa",
+      "text": "Już nie wyobrażam sobie wracać do starych metod. To jest przyszłość. Szybko, wygodnie i bezpiecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_6",
+      "stars": 5,
+      "title": "Bardzo polecam",
+      "text": "Profesjonalna obsługa, szybka realizacja. Wszystko zgodnie z opisem na stronie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_7",
+      "stars": 5,
+      "title": "Ekstra szybkość",
+      "text": "W ciągu pół godziny miałem kod na mailu. Apteka znała procedurę, zero problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_8",
+      "stars": 4,
+      "title": "Dobra usługa",
+      "text": "Szybko i sprawnie, choć czekałem na kod trochę dłużej niż obiecywali. Poza tym wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_2_9",
+      "stars": 4,
+      "title": "Na pewno wrócę",
+      "text": "Wygodne rozwiązanie. Trochę drogo ale czas to pieniądz. Polecam."
+    }
+  ],
+  "3": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_1",
+      "stars": 5,
+      "title": "Bezproblemowo",
+      "text": "Cały proces zajął mi może 10 minut. Wypełniłem formularz, zapłaciłem i po chwili miałem kod. Apteka zrealizowała bez zastrzeżeń."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_2",
+      "stars": 5,
+      "title": "Super opcja",
+      "text": "Korzystam drugi raz i znowu wszystko ok. Polecam każdemu kto nie lubi czekać."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_3",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybciej niż myślałem. Wypełniłem wieczorem, rano już miałem leki. Polecam!"
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_4",
+      "stars": 5,
+      "title": "Pełen profesjonalizm",
+      "text": "Widać że to sprawdzony system. Wszystko działa jak należy, bez żadnych błędów czy opóźnień."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_5",
+      "stars": 5,
+      "title": "Bardzo szybko",
+      "text": "Nie spodziewałem się że tak szybko to zadziała. Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_6",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Wszystko poszło gładko. Polecam z czystym sumieniem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_7",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko, wygodnie i bezpiecznie. Nie trzeba nigdzie wychodzić z domu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Wszystko ok, tylko strona mogłaby być trochę bardziej przejrzysta. Ale sama usługa super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_3_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Szybka realizacja. Polecam choć cena mogłaby być niższa."
+    }
+  ],
+  "4": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_1",
+      "stars": 5,
+      "title": "Genialne rozwiązanie",
+      "text": "W końcu ktoś wymyślił coś dla normalnych ludzi. Nie trzeba siedzieć godzinami w poczekalni. Wszystko załatwione w domu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_2",
+      "stars": 5,
+      "title": "Ekspresowo",
+      "text": "Szybciej niż w McDonaldzie. Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_3",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Wszystko zgodnie z opisem. Szybko, sprawnie i bez stresu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_4",
+      "stars": 5,
+      "title": "Polecam gorąco",
+      "text": "Świetna sprawa dla rodziców małych dzieci. Nie trzeba wychodzić z chorym maluchem z domu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_5",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko działa jak należy. Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_6",
+      "stars": 5,
+      "title": "Na plus",
+      "text": "Szybka realizacja, miła obsługa. Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_7",
+      "stars": 5,
+      "title": "Warto",
+      "text": "Polecam, oszczędza mnóstwo czasu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_8",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Wszystko przebiegło sprawnie, choć czekałem trochę na odpowiedź."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_4_9",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Usługa ok, ale cena mogłaby być niższa."
+    }
+  ],
+  "5": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_1",
+      "stars": 5,
+      "title": "Perfekcyjnie",
+      "text": "Wszystko poszło jak w zegarku. Polecam każdemu kto ceni swój czas."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_2",
+      "stars": 5,
+      "title": "Mega wygodne",
+      "text": "Nie wychodząc z domu, w kapciach i z herbatą załatwiłem receptę. To jest przyszłość."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_3",
+      "stars": 5,
+      "title": "Błyskawica",
+      "text": "Szybciej niż bym dojechał do przychodni. Polecam!"
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_4",
+      "stars": 5,
+      "title": "Świetna robota",
+      "text": "Profesjonalnie, szybko i bez zbędnych pytań. Tak powinno być."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_5",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko super, szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_6",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Szybkość obsługi na najwyższym poziomie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_7",
+      "stars": 5,
+      "title": "Brawo",
+      "text": "W końcu ktoś pomyślał o pacjentach. Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_8",
+      "stars": 4,
+      "title": "Spoko",
+      "text": "Wszystko ok, tylko strona się trochę zacinała."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_5_9",
+      "stars": 4,
+      "title": "Nieźle",
+      "text": "Dobra usługa, choć droga."
+    }
+  ],
+  "6": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_1",
+      "stars": 5,
+      "title": "Godne polecenia",
+      "text": "Sprawdzone przeze mnie wielokrotnie. Zawsze działa bez zarzutu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_2",
+      "stars": 5,
+      "title": "Szybkość",
+      "text": "To co obiecują, to robią. Szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_3",
+      "stars": 5,
+      "title": "Bez stresu",
+      "text": "Nie trzeba się denerwować w kolejkach. Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_4",
+      "stars": 5,
+      "title": "Wygodnie",
+      "text": "Z telefonu w tramwaju załatwiłem receptę. Rewelacja."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_5",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko poszło gładko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_6",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_7",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko działa jak należy."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Trochę drogo ale szybko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_6_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko ok."
+    }
+  ],
+  "7": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_1",
+      "stars": 5,
+      "title": "Zadowolony",
+      "text": "Pełna satysfakcja z usługi. Wszystko szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Naprawdę warto skorzystać. Oszczędność czasu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Wszystko zgodnie z opisem. Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_4",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybka realizacja zamówienia."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_6",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Polecam wszystkim."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_7",
+      "stars": 5,
+      "title": "Super",
+      "text": "Bardzo szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Wszystko ok, polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_7_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Na pewno wrócę."
+    }
+  ],
+  "8": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_1",
+      "stars": 5,
+      "title": "Błyskawicznie",
+      "text": "Nie spodziewałem się że tak szybko to pójdzie. Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_2",
+      "stars": 5,
+      "title": "Świetna sprawa",
+      "text": "Dla mnie rewelacja. Nie trzeba nigdzie jeździć."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_3",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko działa jak należy. Szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_4",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Jestem zadowolony z usługi."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_5",
+      "stars": 5,
+      "title": "Super",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_6",
+      "stars": 5,
+      "title": "Wygodnie",
+      "text": "Z domu wszystko załatwione."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_7",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Szybkość bez zarzutu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_8_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Polecam."
+    }
+  ],
+  "9": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_1",
+      "stars": 5,
+      "title": "Genialne",
+      "text": "Wszystko poszło super szybko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Bardzo wygodna usługa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_5",
+      "stars": 5,
+      "title": "Brawo",
+      "text": "Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_6",
+      "stars": 5,
+      "title": "Ekstra",
+      "text": "Szybkość godna pochwały."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko przebiegło sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_9_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Warto skorzystać."
+    }
+  ],
+  "10": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_1",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybko i sprawnie, bez wychodzenia z domu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko zgodnie z opisem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_3",
+      "stars": 5,
+      "title": "Super",
+      "text": "Bardzo szybka realizacja."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_4",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybko i wygodnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam usługę."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_10_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko przebiegło ok."
+    }
+  ],
+  "11": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_1",
+      "stars": 5,
+      "title": "Błyskawicznie",
+      "text": "Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_2",
+      "stars": 5,
+      "title": "Świetna usługa",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_3",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko i bez stresu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko zgodnie z planem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Bardzo polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_6",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybkość na topie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Warto skorzystać."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_11_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Polecam."
+    }
+  ],
+  "12": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_1",
+      "stars": 5,
+      "title": "Genialnie",
+      "text": "Wszystko szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Super usługa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Bardzo wygodne."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_12_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko przebiegło ok."
+    }
+  ],
+  "13": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_1",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_3",
+      "stars": 5,
+      "title": "Super",
+      "text": "Bardzo szybko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_4",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybkość bez zarzutu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_13_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Warto skorzystać."
+    }
+  ],
+  "14": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_1",
+      "stars": 5,
+      "title": "Błyskawicznie",
+      "text": "Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_2",
+      "stars": 5,
+      "title": "Świetna usługa",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_3",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko i bez stresu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko zgodnie z planem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Bardzo polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_6",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybkość na topie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Warto skorzystać."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_14_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Polecam."
+    }
+  ],
+  "15": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_1",
+      "stars": 5,
+      "title": "Genialnie",
+      "text": "Wszystko szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Super usługa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Bardzo wygodne."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_15_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko przebiegło ok."
+    }
+  ],
+  "16": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_1",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_3",
+      "stars": 5,
+      "title": "Super",
+      "text": "Bardzo szybko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_4",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybkość bez zarzutu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_16_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Warto skorzystać."
+    }
+  ],
+  "17": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_1",
+      "stars": 5,
+      "title": "Błyskawicznie",
+      "text": "Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_2",
+      "stars": 5,
+      "title": "Świetna usługa",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_3",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko i bez stresu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko zgodnie z planem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Bardzo polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_6",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybkość na topie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Warto skorzystać."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_17_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Polecam."
+    }
+  ],
+  "18": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_1",
+      "stars": 5,
+      "title": "Genialnie",
+      "text": "Wszystko szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Super usługa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Bardzo wygodne."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_18_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko przebiegło ok."
+    }
+  ],
+  "19": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_1",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_3",
+      "stars": 5,
+      "title": "Super",
+      "text": "Bardzo szybko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_4",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybkość bez zarzutu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_19_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Warto skorzystać."
+    }
+  ],
+  "20": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_1",
+      "stars": 5,
+      "title": "Błyskawicznie",
+      "text": "Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_2",
+      "stars": 5,
+      "title": "Świetna usługa",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_3",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko i bez stresu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko zgodnie z planem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Bardzo polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_6",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybkość na topie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Warto skorzystać."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_20_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Polecam."
+    }
+  ],
+  "21": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_1",
+      "stars": 5,
+      "title": "Genialnie",
+      "text": "Wszystko szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Super usługa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Bardzo wygodne."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_21_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko przebiegło ok."
+    }
+  ],
+  "22": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_1",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_3",
+      "stars": 5,
+      "title": "Super",
+      "text": "Bardzo szybko."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_4",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybkość bez zarzutu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_22_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Warto skorzystać."
+    }
+  ],
+  "23": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_1",
+      "stars": 5,
+      "title": "Błyskawicznie",
+      "text": "Polecam serdecznie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_2",
+      "stars": 5,
+      "title": "Świetna usługa",
+      "text": "Wszystko super."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_3",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Szybko i bez stresu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Wszystko zgodnie z planem."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Bardzo polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_6",
+      "stars": 5,
+      "title": "Rewelacja",
+      "text": "Szybkość na topie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Warto skorzystać."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_23_9",
+      "stars": 4,
+      "title": "Na plus",
+      "text": "Polecam."
+    }
+  ],
+  "24": [
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_1",
+      "stars": 5,
+      "title": "Genialnie",
+      "text": "Wszystko szybko i sprawnie."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_2",
+      "stars": 5,
+      "title": "Polecam",
+      "text": "Super usługa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_3",
+      "stars": 5,
+      "title": "Świetnie",
+      "text": "Bardzo wygodne."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_4",
+      "stars": 5,
+      "title": "Super",
+      "text": "Polecam każdemu."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_5",
+      "stars": 5,
+      "title": "Extra",
+      "text": "Wszystko ok."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_6",
+      "stars": 5,
+      "title": "Bardzo dobrze",
+      "text": "Szybko i bez problemów."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_7",
+      "stars": 5,
+      "title": "Ok",
+      "text": "Wszystko działa."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_8",
+      "stars": 4,
+      "title": "Dobrze",
+      "text": "Polecam."
+    },
+    {
+      "h": "szybka_i_bezproblemowa_sprawa_24_9",
+      "stars": 4,
+      "title": "W porządku",
+      "text": "Wszystko przebiegło ok."
+    }
+  ],
+  "25": [
+    {
+      "h": "schnelle_und_einfache_hilfe_25_1",
+      "stars": 5,
+      "title": "Schnelle und einfache Hilfe",
+      "text": "Ich habe das Rezept schnell online bekommen ohne lange Wartezeit in der Praxis. Der Ablauf war unkompliziert und der Code kam direkt per E-Mail an. Alles bestens geklappt."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_2",
+      "stars": 5,
+      "title": "Sehr zufrieden",
+      "text": "Super schneller Service. Habe alles von zu Hause aus erledigt."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_3",
+      "stars": 5,
+      "title": "Top Service",
+      "text": "Hat alles wunderbar geklappt. Sehr empfehlenswert."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_4",
+      "stars": 5,
+      "title": "Schnell und unkompliziert",
+      "text": "Keine Wartezeiten, alles digital. Perfekt."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_5",
+      "stars": 5,
+      "title": "Empfehlenswert",
+      "text": "Würde ich jederzeit wieder nutzen."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_6",
+      "stars": 5,
+      "title": "Sehr gut",
+      "text": "Alles hat super funktioniert."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_7",
+      "stars": 5,
+      "title": "Prima",
+      "text": "Schnell und zuverlässig."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_8",
+      "stars": 4,
+      "title": "Gut",
+      "text": "War alles ok, nur etwas teuer."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_25_9",
+      "stars": 4,
+      "title": "In Ordnung",
+      "text": "Hat gut geklappt."
+    }
+  ],
+  "26": [
+    {
+      "h": "schnelle_und_einfache_hilfe_26_1",
+      "stars": 5,
+      "title": "Blitzschnell",
+      "text": "Habe das Rezept innerhalb weniger Minuten erhalten."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_2",
+      "stars": 5,
+      "title": "Hervorragend",
+      "text": "Sehr professioneller Service."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_3",
+      "stars": 5,
+      "title": "Einfach klasse",
+      "text": "So soll es sein. Schnell und unbürokratisch."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_4",
+      "stars": 5,
+      "title": "Toll",
+      "text": "Würde ich immer wieder empfehlen."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_5",
+      "stars": 5,
+      "title": "Perfekt",
+      "text": "Alles hat bestens geklappt."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_6",
+      "stars": 5,
+      "title": "Super",
+      "text": "Sehr zufrieden mit dem Service."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_7",
+      "stars": 5,
+      "title": "Empfehlung",
+      "text": "Wirklich sehr gut."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_8",
+      "stars": 4,
+      "title": "Ganz gut",
+      "text": "Hat funktioniert."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_26_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "War zufrieden."
+    }
+  ],
+  "27": [
+    {
+      "h": "schnelle_und_einfache_hilfe_27_1",
+      "stars": 5,
+      "title": "Sehr schnell",
+      "text": "Hat alles super geklappt."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_2",
+      "stars": 5,
+      "title": "Top",
+      "text": "Würde ich wieder nutzen."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_3",
+      "stars": 5,
+      "title": "Empfehlenswert",
+      "text": "Sehr gute Erfahrung gemacht."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_4",
+      "stars": 5,
+      "title": "Prima Service",
+      "text": "Alles hat funktioniert."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_5",
+      "stars": 5,
+      "title": "Sehr gut",
+      "text": "Bin begeistert."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_6",
+      "stars": 5,
+      "title": "Klasse",
+      "text": "Schnell und zuverlässig."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_7",
+      "stars": 5,
+      "title": "Super",
+      "text": "Alles bestens."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_8",
+      "stars": 4,
+      "title": "Gut",
+      "text": "War ok."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_27_9",
+      "stars": 4,
+      "title": "In Ordnung",
+      "text": "Hat geklappt."
+    }
+  ],
+  "28": [
+    {
+      "h": "schnelle_und_einfache_hilfe_28_1",
+      "stars": 5,
+      "title": "Ausgezeichnet",
+      "text": "Sehr schnelle Bearbeitung."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_2",
+      "stars": 5,
+      "title": "Perfekt",
+      "text": "Würde ich empfehlen."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_3",
+      "stars": 5,
+      "title": "Sehr zufrieden",
+      "text": "Alles hat geklappt."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_4",
+      "stars": 5,
+      "title": "Toller Service",
+      "text": "Schnell und unkompliziert."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_5",
+      "stars": 5,
+      "title": "Empfehlung",
+      "text": "Sehr guter Service."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_6",
+      "stars": 5,
+      "title": "Hervorragend",
+      "text": "Alles bestens gelaufen."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_7",
+      "stars": 5,
+      "title": "Super",
+      "text": "Sehr schnell."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_8",
+      "stars": 4,
+      "title": "Gut",
+      "text": "War zufrieden."
+    },
+    {
+      "h": "schnelle_und_einfache_hilfe_28_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Hat funktioniert."
+    }
+  ],
+  "29": [
+    {
+      "h": "servico_muito_pratico_29_1",
+      "stars": 5,
+      "title": "Serviço muito prático",
+      "text": "Consegui resolver a minha receita de forma rápida e sem sair de casa. O atendimento foi eficiente e recebi tudo por e-mail sem qualquer complicação."
+    },
+    {
+      "h": "servico_muito_pratico_29_2",
+      "stars": 5,
+      "title": "Rápido e eficiente",
+      "text": "Adorei a praticidade. Tudo funcionou perfeitamente."
+    },
+    {
+      "h": "servico_muito_pratico_29_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muito satisfeito com o serviço. Recomendo a todos."
+    },
+    {
+      "h": "servico_muito_pratico_29_4",
+      "stars": 5,
+      "title": "Muito bom",
+      "text": "Resolvi tudo em minutos. Ótimo atendimento."
+    },
+    {
+      "h": "servico_muito_pratico_29_5",
+      "stars": 5,
+      "title": "Recomendo",
+      "text": "Serviço de qualidade e muito rápido."
+    },
+    {
+      "h": "servico_muito_pratico_29_6",
+      "stars": 5,
+      "title": "Perfeito",
+      "text": "Tudo correu bem como esperado."
+    },
+    {
+      "h": "servico_muito_pratico_29_7",
+      "stars": 5,
+      "title": "Ótimo",
+      "text": "Muito prático e rápido."
+    },
+    {
+      "h": "servico_muito_pratico_29_8",
+      "stars": 4,
+      "title": "Bom",
+      "text": "Gostei do serviço, mas poderia ser mais barato."
+    },
+    {
+      "h": "servico_muito_pratico_29_9",
+      "stars": 4,
+      "title": "Satisfeito",
+      "text": "Correu tudo bem."
+    }
+  ],
+  "30": [
+    {
+      "h": "servico_muito_pratico_30_1",
+      "stars": 5,
+      "title": "Excelente serviço",
+      "text": "Muito rápido e eficiente. Recomendo."
+    },
+    {
+      "h": "servico_muito_pratico_30_2",
+      "stars": 5,
+      "title": "Prático",
+      "text": "Resolvi tudo sem sair de casa."
+    },
+    {
+      "h": "servico_muito_pratico_30_3",
+      "stars": 5,
+      "title": "Muito bom",
+      "text": "Adorei a facilidade."
+    },
+    {
+      "h": "servico_muito_pratico_30_4",
+      "stars": 5,
+      "title": "Recomendo",
+      "text": "Serviço de excelência."
+    },
+    {
+      "h": "servico_muito_pratico_30_5",
+      "stars": 5,
+      "title": "Perfeito",
+      "text": "Tudo funcionou bem."
+    },
+    {
+      "h": "servico_muito_pratico_30_6",
+      "stars": 5,
+      "title": "Ótimo",
+      "text": "Muito satisfeito."
+    },
+    {
+      "h": "servico_muito_pratico_30_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Rápido e eficiente."
+    },
+    {
+      "h": "servico_muito_pratico_30_8",
+      "stars": 4,
+      "title": "Bom",
+      "text": "Gostei do atendimento."
+    },
+    {
+      "h": "servico_muito_pratico_30_9",
+      "stars": 4,
+      "title": "Satisfeito",
+      "text": "Correu tudo bem."
+    }
+  ],
+  "31": [
+    {
+      "h": "servico_muito_pratico_31_1",
+      "stars": 5,
+      "title": "Muito eficiente",
+      "text": "Resolvi em minutos."
+    },
+    {
+      "h": "servico_muito_pratico_31_2",
+      "stars": 5,
+      "title": "Prático",
+      "text": "Sem complicações."
+    },
+    {
+      "h": "servico_muito_pratico_31_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Recomendo a todos."
+    },
+    {
+      "h": "servico_muito_pratico_31_4",
+      "stars": 5,
+      "title": "Perfeito",
+      "text": "Tudo correu bem."
+    },
+    {
+      "h": "servico_muito_pratico_31_5",
+      "stars": 5,
+      "title": "Ótimo",
+      "text": "Muito satisfeito."
+    },
+    {
+      "h": "servico_muito_pratico_31_6",
+      "stars": 5,
+      "title": "Recomendo",
+      "text": "Serviço de qualidade."
+    },
+    {
+      "h": "servico_muito_pratico_31_7",
+      "stars": 5,
+      "title": "Muito bom",
+      "text": "Rápido e fácil."
+    },
+    {
+      "h": "servico_muito_pratico_31_8",
+      "stars": 4,
+      "title": "Bom",
+      "text": "Gostei."
+    },
+    {
+      "h": "servico_muito_pratico_31_9",
+      "stars": 4,
+      "title": "Satisfeito",
+      "text": "Bom serviço."
+    }
+  ],
+  "32": [
+    {
+      "h": "servico_muito_pratico_32_1",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muito rápido."
+    },
+    {
+      "h": "servico_muito_pratico_32_2",
+      "stars": 5,
+      "title": "Prático",
+      "text": "Sem sair de casa."
+    },
+    {
+      "h": "servico_muito_pratico_32_3",
+      "stars": 5,
+      "title": "Perfeito",
+      "text": "Tudo funcionou."
+    },
+    {
+      "h": "servico_muito_pratico_32_4",
+      "stars": 5,
+      "title": "Ótimo",
+      "text": "Recomendo."
+    },
+    {
+      "h": "servico_muito_pratico_32_5",
+      "stars": 5,
+      "title": "Muito bom",
+      "text": "Satisfeito."
+    },
+    {
+      "h": "servico_muito_pratico_32_6",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Serviço top."
+    },
+    {
+      "h": "servico_muito_pratico_32_7",
+      "stars": 5,
+      "title": "Recomendo",
+      "text": "Muito eficiente."
+    },
+    {
+      "h": "servico_muito_pratico_32_8",
+      "stars": 4,
+      "title": "Bom",
+      "text": "Correu bem."
+    },
+    {
+      "h": "servico_muito_pratico_32_9",
+      "stars": 4,
+      "title": "Satisfeito",
+      "text": "Ok."
+    }
+  ],
+  "33": [
+    {
+      "h": "servico_muito_pratico_33_1",
+      "stars": 5,
+      "title": "Rápido",
+      "text": "Resolvi tudo."
+    },
+    {
+      "h": "servico_muito_pratico_33_2",
+      "stars": 5,
+      "title": "Prático",
+      "text": "Sem filas."
+    },
+    {
+      "h": "servico_muito_pratico_33_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Adorei."
+    },
+    {
+      "h": "servico_muito_pratico_33_4",
+      "stars": 5,
+      "title": "Perfeito",
+      "text": "Tudo ok."
+    },
+    {
+      "h": "servico_muito_pratico_33_5",
+      "stars": 5,
+      "title": "Ótimo",
+      "text": "Recomendo."
+    },
+    {
+      "h": "servico_muito_pratico_33_6",
+      "stars": 5,
+      "title": "Muito bom",
+      "text": "Satisfeito."
+    },
+    {
+      "h": "servico_muito_pratico_33_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Serviço bom."
+    },
+    {
+      "h": "servico_muito_pratico_33_8",
+      "stars": 4,
+      "title": "Bom",
+      "text": "Gostei."
+    },
+    {
+      "h": "servico_muito_pratico_33_9",
+      "stars": 4,
+      "title": "Satisfeito",
+      "text": "Ok."
+    }
+  ],
+  "34": [
+    {
+      "h": "muy_buen_servicio_online_34_1",
+      "stars": 5,
+      "title": "Muy buen servicio online",
+      "text": "Pude tramitar mi receta de forma muy cómoda desde casa sin necesidad de cita previa. Todo fue bastante rápido y pude pasar a recogerlo por la farmacia sin problemas."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_2",
+      "stars": 5,
+      "title": "Excelente atención",
+      "text": "Muy rápido y eficiente. Lo recomiendo a todos."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_3",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Resolví todo sin salir de casa. Perfecto."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_4",
+      "stars": 5,
+      "title": "Muy recomendable",
+      "text": "Servicio de calidad y muy rápido."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_5",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo salió como esperaba."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_6",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Muy satisfecho con el servicio."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_7",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Rápido y sin complicaciones."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Todo correcto aunque un poco caro."
+    },
+    {
+      "h": "muy_buen_servicio_online_34_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Buen servicio."
+    }
+  ],
+  "35": [
+    {
+      "h": "muy_buen_servicio_online_35_1",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy rápido todo."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Sin salir de casa."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_3",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo funcionó bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_4",
+      "stars": 5,
+      "title": "Recomendable",
+      "text": "Muy buen servicio."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Muy satisfecho."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Rápido y eficiente."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Servicio top."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Todo correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_35_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Bien."
+    }
+  ],
+  "36": [
+    {
+      "h": "muy_buen_servicio_online_36_1",
+      "stars": 5,
+      "title": "Muy bien",
+      "text": "Rápido y cómodo."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Lo recomiendo."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_3",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo salió bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_4",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy contento."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Servicio rápido."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Sin problemas."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_7",
+      "stars": 5,
+      "title": "Recomendable",
+      "text": "Muy bueno."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_36_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Ok."
+    }
+  ],
+  "37": [
+    {
+      "h": "muy_buen_servicio_online_37_1",
+      "stars": 5,
+      "title": "Rápido",
+      "text": "Todo perfecto."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Desde casa."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy satisfecho."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_4",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomiendo."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio bueno."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy rápido."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_37_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Ok."
+    }
+  ],
+  "38": [
+    {
+      "h": "muy_buen_servicio_online_38_1",
+      "stars": 5,
+      "title": "Muy bueno",
+      "text": "Rápido servicio."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Todo ok."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_3",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Sin problemas."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_4",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy contento."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomendable."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio excelente."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Todo correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_38_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Bien."
+    }
+  ],
+  "39": [
+    {
+      "h": "muy_buen_servicio_online_39_1",
+      "stars": 5,
+      "title": "Rápido",
+      "text": "Todo perfecto."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Desde casa."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy satisfecho."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_4",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomiendo."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio bueno."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy rápido."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_39_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Ok."
+    }
+  ],
+  "40": [
+    {
+      "h": "muy_buen_servicio_online_40_1",
+      "stars": 5,
+      "title": "Muy bueno",
+      "text": "Rápido servicio."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Todo ok."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_3",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Sin problemas."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_4",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy contento."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomendable."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio excelente."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Todo correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_40_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Bien."
+    }
+  ],
+  "41": [
+    {
+      "h": "muy_buen_servicio_online_41_1",
+      "stars": 5,
+      "title": "Rápido",
+      "text": "Todo perfecto."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Desde casa."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy satisfecho."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_4",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomiendo."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio bueno."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy rápido."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_41_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Ok."
+    }
+  ],
+  "42": [
+    {
+      "h": "muy_buen_servicio_online_42_1",
+      "stars": 5,
+      "title": "Muy bueno",
+      "text": "Rápido servicio."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Todo ok."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_3",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Sin problemas."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_4",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy contento."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomendable."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio excelente."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Todo correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_42_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Bien."
+    }
+  ],
+  "43": [
+    {
+      "h": "muy_buen_servicio_online_43_1",
+      "stars": 5,
+      "title": "Rápido",
+      "text": "Todo perfecto."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_2",
+      "stars": 5,
+      "title": "Genial",
+      "text": "Desde casa."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_3",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy satisfecho."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_4",
+      "stars": 5,
+      "title": "Perfecto",
+      "text": "Todo bien."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_5",
+      "stars": 5,
+      "title": "Estupendo",
+      "text": "Recomiendo."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_6",
+      "stars": 5,
+      "title": "Magnífico",
+      "text": "Servicio bueno."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_7",
+      "stars": 5,
+      "title": "Excelente",
+      "text": "Muy rápido."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_8",
+      "stars": 4,
+      "title": "Bien",
+      "text": "Correcto."
+    },
+    {
+      "h": "muy_buen_servicio_online_43_9",
+      "stars": 4,
+      "title": "Satisfecho",
+      "text": "Ok."
+    }
+  ],
+  "44": [
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_1",
+      "stars": 5,
+      "title": "Snelle service zonder wachtkamer",
+      "text": "Ik ben erg tevreden over hoe snel alles geregeld was. Geen gedoe met afspraken maken, gewoon online de aanvraag gedaan en snel per e-mail ontvangen."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_2",
+      "stars": 5,
+      "title": "Uitstekend",
+      "text": "Zeer snelle afhandeling. Aanbevolen."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_3",
+      "stars": 5,
+      "title": "Perfect",
+      "text": "Alles verliep soepel en snel."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_4",
+      "stars": 5,
+      "title": "Geweldig",
+      "text": "Zonder gedoe geregeld. Top service."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_5",
+      "stars": 5,
+      "title": "Aanbevolen",
+      "text": "Zeer tevreden over deze dienst."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_6",
+      "stars": 5,
+      "title": "Snel",
+      "text": "Alles werkte perfect."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_7",
+      "stars": 5,
+      "title": "Goed",
+      "text": "Zeer snelle service."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_8",
+      "stars": 4,
+      "title": "Prima",
+      "text": "Goed geregeld allemaal."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_44_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Was tevreden."
+    }
+  ],
+  "45": [
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_1",
+      "stars": 5,
+      "title": "Uitstekend",
+      "text": "Zeer snel geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_2",
+      "stars": 5,
+      "title": "Perfect",
+      "text": "Alles verliep goed."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_3",
+      "stars": 5,
+      "title": "Geweldig",
+      "text": "Zonder problemen."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_4",
+      "stars": 5,
+      "title": "Aanbevolen",
+      "text": "Zeer tevreden."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_5",
+      "stars": 5,
+      "title": "Snel",
+      "text": "Alles werkte."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_6",
+      "stars": 5,
+      "title": "Goed",
+      "text": "Zeer snel."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_7",
+      "stars": 5,
+      "title": "Top",
+      "text": "Perfect service."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_8",
+      "stars": 4,
+      "title": "Prima",
+      "text": "Goed geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_45_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Tevreden."
+    }
+  ],
+  "46": [
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_1",
+      "stars": 5,
+      "title": "Uitstekend",
+      "text": "Zeer snel geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_2",
+      "stars": 5,
+      "title": "Perfect",
+      "text": "Alles verliep goed."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_3",
+      "stars": 5,
+      "title": "Geweldig",
+      "text": "Zonder problemen."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_4",
+      "stars": 5,
+      "title": "Aanbevolen",
+      "text": "Zeer tevreden."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_5",
+      "stars": 5,
+      "title": "Snel",
+      "text": "Alles werkte."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_6",
+      "stars": 5,
+      "title": "Goed",
+      "text": "Zeer snel."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_7",
+      "stars": 5,
+      "title": "Top",
+      "text": "Perfect service."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_8",
+      "stars": 4,
+      "title": "Prima",
+      "text": "Goed geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_46_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Tevreden."
+    }
+  ],
+  "47": [
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_1",
+      "stars": 5,
+      "title": "Uitstekend",
+      "text": "Zeer snel geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_2",
+      "stars": 5,
+      "title": "Perfect",
+      "text": "Alles verliep goed."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_3",
+      "stars": 5,
+      "title": "Geweldig",
+      "text": "Zonder problemen."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_4",
+      "stars": 5,
+      "title": "Aanbevolen",
+      "text": "Zeer tevreden."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_5",
+      "stars": 5,
+      "title": "Snel",
+      "text": "Alles werkte."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_6",
+      "stars": 5,
+      "title": "Goed",
+      "text": "Zeer snel."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_7",
+      "stars": 5,
+      "title": "Top",
+      "text": "Perfect service."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_8",
+      "stars": 4,
+      "title": "Prima",
+      "text": "Goed geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_47_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Tevreden."
+    }
+  ],
+  "48": [
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_1",
+      "stars": 5,
+      "title": "Uitstekend",
+      "text": "Zeer snel geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_2",
+      "stars": 5,
+      "title": "Perfect",
+      "text": "Alles verliep goed."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_3",
+      "stars": 5,
+      "title": "Geweldig",
+      "text": "Zonder problemen."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_4",
+      "stars": 5,
+      "title": "Aanbevolen",
+      "text": "Zeer tevreden."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_5",
+      "stars": 5,
+      "title": "Snel",
+      "text": "Alles werkte."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_6",
+      "stars": 5,
+      "title": "Goed",
+      "text": "Zeer snel."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_7",
+      "stars": 5,
+      "title": "Top",
+      "text": "Perfect service."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_8",
+      "stars": 4,
+      "title": "Prima",
+      "text": "Goed geregeld."
+    },
+    {
+      "h": "snelle_service_zonder_wachtkamer_48_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Tevreden."
+    }
+  ],
+  "49": [
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_1",
+      "stars": 5,
+      "title": "Rychlé a bezproblémové vyřízení",
+      "text": "Potřeboval jsem recept bez čekání v plné čekárně. Vyplnil jsem formulář a za chvíli mi přišel kód e-mailem. Vše fungovalo naprosto skvěle."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_2",
+      "stars": 5,
+      "title": "Výborně",
+      "text": "Rychlé a jednoduché. Doporučuji."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_3",
+      "stars": 5,
+      "title": "Skvělá služba",
+      "text": "Vše proběhlo bez problémů."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_4",
+      "stars": 5,
+      "title": "Rychlost",
+      "text": "Velmi rychlé vyřízení."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_5",
+      "stars": 5,
+      "title": "Doporučuji",
+      "text": "Spokojenost na jedničku."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_6",
+      "stars": 5,
+      "title": "Výborná",
+      "text": "Vše fungovalo."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_7",
+      "stars": 5,
+      "title": "Super",
+      "text": "Rychlé a bez chyb."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_8",
+      "stars": 4,
+      "title": "Dobře",
+      "text": "Vše bylo v pořádku."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_49_9",
+      "stars": 4,
+      "title": "Ok",
+      "text": "Spokojený."
+    }
+  ],
+  "50": [
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_50_1",
+      "stars": 5,
+      "title": "Výborně",
+      "text": "Rychlé vyřízení."
+    },
+    {
+      "h": "rychle_a_bezproblemove_vyrizeni_50_2",
+      "stars": 5,
+      "title": "
