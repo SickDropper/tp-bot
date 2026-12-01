@@ -2,14 +2,15 @@
 import datetime
 import json
 import os
+import random
 
-from playwright.async_api import async_playwright
+from patchright.async_api import async_playwright
 
-import config, db, fp_inject
+import config, db, devices, fp_inject
 
 _p = None
 _major = None
-DEBUG = "data/debug"
+_CTX = {}
 
 CODE_SELECTORS = [
     '#verification-code-input',
@@ -40,6 +41,19 @@ async def playwright():
     return _p
 
 
+async def reset_playwright():
+    global _p, _major
+    stary = _p
+    _p = None
+    _major = None
+    _CTX.clear()
+    if stary is not None:
+        try:
+            await stary.stop()
+        except Exception:
+            pass
+
+
 async def chrome_major():
     global _major
     if _major is None:
@@ -63,14 +77,14 @@ def bare(domain):
 
 
 async def _snap(page, name):
-    os.makedirs(DEBUG, exist_ok=True)
+    os.makedirs(config.DEBUG_DIR, exist_ok=True)
     try:
-        await page.screenshot(path=DEBUG + "/" + name + ".png")
+        await page.screenshot(path=config.DEBUG_DIR + "/" + name + ".png")
     except Exception:
         pass
     try:
         html = await page.content()
-        with open(DEBUG + "/" + name + ".html", "w", encoding="utf-8") as f:
+        with open(config.DEBUG_DIR + "/" + name + ".html", "w", encoding="utf-8") as f:
             f.write(html)
     except Exception:
         pass
@@ -84,6 +98,18 @@ async def _page_text(page):
         print("   [text]", " | ".join(t.split()))
     except Exception:
         pass
+
+
+async def _goto(page, url, **kw):
+    kw.setdefault("wait_until", "domcontentloaded")
+    kw.setdefault("timeout", 60000)
+    await page.goto(url, **kw)
+    script = _CTX.get(id(page.context))
+    if script:
+        try:
+            await page.evaluate(script)
+        except Exception:
+            pass
 
 
 async def _resolve(page, selectors, timeout=15000):
@@ -165,12 +191,11 @@ async def assert_target(page, target):
     raise WrongTarget("strona nie potwierdza " + want + ", URL: " + page.url)
 
 
-async def launch(ident, lease):
+async def _launch(ident, lease):
     p = await playwright()
     dev = ident["device"]
     major = await chrome_major()
-    ident["ua"] = ("Mozilla/5.0 (" + dev["ua_plat"] + ") AppleWebKit/537.36"
-                   " (KHTML, like Gecko) Chrome/" + major + ".0.0.0 Safari/537.36")
+    ident["ua"] = devices.ua_for(dev, major)
     ch_ua = ('"Chromium";v="' + major + '", "Google Chrome";v="' + major +
              '", "Not?A_Brand";v="24"')
 
@@ -210,6 +235,7 @@ async def launch(ident, lease):
         "canvas_seed": ident["canvas_seed"],
         "audio_seed": ident["audio_seed"],
     }
+    _CTX[id(ctx)] = script
     await ctx.add_init_script(script)
 
     page = ctx.pages[0] if ctx.pages else await ctx.new_page()
@@ -217,7 +243,7 @@ async def launch(ident, lease):
 
     obs = None
     for attempt in range(2):
-        await page.goto("https://example.com")
+        await _goto(page, "https://example.com")
         try:
             obs = await page.evaluate(fp_inject.PROBE)
             fp_inject.check(obs, ident)
@@ -241,17 +267,31 @@ async def launch(ident, lease):
     return ctx
 
 
+async def launch(ident, lease):
+    try:
+        return await _launch(ident, lease)
+    except Exception as e:
+        t = str(e)
+        if ("Connection closed" not in t
+                and "Target page, context or browser has been closed" not in t):
+            raise
+        print("   [drv] restart sterownika")
+        await reset_playwright()
+        return await _launch(ident, lease)
+
+
 async def signup(page, ident, code_task):
     email = page.locator('input[type="email"], input[name="email"]').first
     name = page.locator('input[name="name"], input[autocomplete="name"], '
                         'input[id*="name"]').first
+    code_sel = '#verification-code-input, input[inputmode="numeric"], input[name="code"]'
     state = "none"
+
     for round_ in range(5):
         if page.is_closed():
             pages = page.context.pages
             page = pages[-1] if pages else await page.context.new_page()
-        await page.goto("https://www.trustpilot.com/users/connect",
-                        wait_until="domcontentloaded", timeout=60000)
+        await _goto(page, "https://www.trustpilot.com/users/connect")
         await page.wait_for_timeout(2500)
         await dismiss_consent(page)
         banner = page.locator('button[data-country-banner-dismiss-button="true"]')
@@ -260,6 +300,14 @@ async def signup(page, ident, code_task):
                 await banner.first.click(force=True)
             except Exception:
                 pass
+
+        try:
+            if await page.locator(code_sel).count():
+                state = "code"
+                break
+        except Exception:
+            pass
+
         try:
             await _click(page, ['button[name="reveal-email-flow"]',
                                 'button:has-text("Continue with email")'])
@@ -317,23 +365,22 @@ async def signup(page, ident, code_task):
         await _click(page, ['button:has-text("Sign up")', 'button[type="submit"]'])
         await page.wait_for_timeout(2500)
         await _snap(page, "07-after-signup")
-    elif state != "logged":
+    elif state == "logged":
+        pass
+    elif state != "code":
         ids = await page.locator("input").evaluate_all(
             "els => els.map(e => e.id + '|' + e.name + '|' + e.type)")
         raise RuntimeError("rejestracja nie ruszyla; inputy: " + repr(ids))
 
-    code_sel = '#verification-code-input, input[inputmode="numeric"], input[name="code"]'
     filled = False
     for attempt in range(4):
         deadline = asyncio.get_event_loop().time() + 120
         while asyncio.get_event_loop().time() < deadline and not filled:
             print('   [code]', attempt, code_task.done(),
                   await page.locator(code_sel).count(), page.url)
-            if "/users/connect" not in page.url:
+            if "/users/connect" not in page.url and "/evaluate/" not in page.url:
                 filled = True
                 break
-            print('   [code]', attempt, code_task.done(),
-                  await page.locator(code_sel).count(), page.url)
             if code_task.done():
                 code = code_task.result()
                 try:
@@ -349,8 +396,7 @@ async def signup(page, ident, code_task):
         if filled:
             break
 
-        await page.goto("https://www.trustpilot.com/users/connect",
-                        wait_until="domcontentloaded", timeout=60000)
+        await _goto(page, "https://www.trustpilot.com/users/connect")
         await page.wait_for_timeout(2500)
         await dismiss_consent(page)
         try:
@@ -377,8 +423,7 @@ async def signup(page, ident, code_task):
 async def open_evaluate(page, target):
     for attempt in range(3):
         try:
-            await page.goto(target["evaluate"], wait_until="domcontentloaded",
-                            timeout=60000)
+            await _goto(page, target["evaluate"])
             break
         except Exception:
             if attempt == 2:
@@ -400,8 +445,8 @@ async def fill_review(page, stars, body):
                        'input[type="text"]'], body["title"])
     await _snap(page, "09-form-filled")
 
-
-    d = datetime.date.today().isoformat()
+    d = (datetime.date.today()
+         - datetime.timedelta(days=random.randint(1, 6))).isoformat()
     el = page.locator('input[data-date-of-experience-input="true"], '
                       '#review-date-of-experience')
     if await el.count():
@@ -416,7 +461,7 @@ async def submit(page):
 
     cb = page.locator('input[data-testid="incentivised-checkbox"]:visible, '
                       'form input[type="checkbox"]:visible')
-    if await cb.count():
+    if await cb.count() and random.random() < 0.5:
         try:
             await cb.first.check()
         except Exception:
@@ -448,7 +493,6 @@ async def submit(page):
         texts = await page.locator("button, div[role='button']").all_inner_texts()
         raise RuntimeError("brak przycisku submit; kontrolki: " + repr(texts[-25:]))
 
-    before = page.url
     await btn.scroll_into_view_if_needed()
     await page.wait_for_timeout(400)
     await btn.click(force=True)
@@ -462,7 +506,7 @@ async def submit(page):
                 break
         except Exception:
             break
-    await page.wait_for_timeout(2000)
+    await page.wait_for_timeout(10000)
     await _snap(page, "10-submitted")
 
     frames = page.locator("iframe[src*='recaptcha']")
@@ -479,6 +523,3 @@ async def submit(page):
         return a.length ? a[0].href : "";
     }""")
     return href or page.url
-
-
-

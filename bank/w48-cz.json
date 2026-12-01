@@ -1,0 +1,50 @@
+{
+ "49": [
+  {"h":"w48-49-01","lang":"cs","stars":5,"title":"Kod ráno","text":"Objednal jsem vecer a kod mel ráno. Bez volani a bez dotazovani, formular trva tri minuty."},
+  {"h":"w48-49-02","lang":"cs","stars":5,"title":"Bez cekarny","text":"Zadny termin ani cekarna. Vyresil jsem to z telefonu v tramvaji, kod byl driv nez ja doma."},
+  {"h":"w48-49-03","lang":"cs","stars":5,"title":"Bez komplikaci","text":"Kratky formular, potvrzeni mailem, zadne priplatky. Rychleji nez jsem cekal."},
+  {"h":"w48-49-04","lang":"cs","stars":5,"title":"Rychle a jasne","text":"Dosla mi krabicka, takze cas byl dulezity. Recept stejny den, v lekarne bez otazek."},
+  {"h":"w48-49-05","lang":"cs","stars":4,"title":"Dobre s cekanim","text":"Slo to dobre, ale na kod jsem cekal ctyricet minut. Formular vede dobre."},
+  {"h":"w48-49-06","lang":"cs","stars":5,"title":"Prakticke pri stale lecbe","text":"Dva leky dlouhodobe a kazdy mesic to same. Tady objednavam vecer a rano mam kod."},
+  {"h":"w48-49-07","lang":"cs","stars":4,"title":"Bez volani","text":"Nikam jsem nemusel volat, vse pres formular. Kod po pul hodine, rychleji by bylo lepsi."},
+  {"h":"w48-49-08","lang":"cs","stars":5,"title":"Vyreseno v minutach","text":"Potvrzeni hned, v lekarne zadna otazka. Presne to, co jsem potreboval."},
+  {"h":"w48-49-09","lang":"cs","stars":5,"title":"Podle popisu","text":"Cena bez prekvapeni a vse jak popsano. Vratim se, kdyz bude potreba."},
+  {"h":"w48-49-10","lang":"cs","stars":4,"title":"Funguje, ale pomalu","text":"Funguje, ale cekal jsem pres hodinu. Nespechal jsem, takze to nevadilo."}
+ ],
+ "50": [
+  {"h":"w48-50-01","lang":"cs","stars":5,"title":"Rychle jako nazev","text":"Objednavka v sedm, kod pred osmou. Rychleji nez na mnoha prepazkach."},
+  {"h":"w48-50-02","lang":"cs","stars":5,"title":"Nestihl jsem se rozcilovat","text":"Potvrzeni v minute, kod za pul hodiny. Nemusel jsem kontrolovat dvakrat."},
+  {"h":"w48-50-03","lang":"cs","stars":5,"title":"Rychleji nez jsem cekal","text":"Cekal jsem dlouhou cestu, vse bylo hotove za ctyri minuty."},
+  {"h":"w48-50-04","lang":"cs","stars":5,"title":"Tempo bez chyby","text":"Cas byl dulezity a vyslo to. Popis, odeslani, recept v jednom tahu."},
+  {"h":"w48-50-05","lang":"cs","stars":4,"title":"Rychle, ne hned","text":"Recept stejny den, ale ne za patnact minut. Tri ctvrte hodiny je furt dobry cas."},
+  {"h":"w48-50-06","lang":"cs","stars":5,"title":"Plynule od zacatku","text":"Stranka se cte dobre, formular neprekvapi, vyrizeni je rychle."},
+  {"h":"w48-50-07","lang":"cs","stars":5,"title":"Pred odjezdem","text":"Objednavka brzy, kod pred odchodem z domu. Zachranilo mi to den."},
+  {"h":"w48-50-08","lang":"cs","stars":4,"title":"Rychle s jednim zadrhnutim","text":"Vyrizeni bylo rychle, formular se jednou zasekl pri odeslani."},
+  {"h":"w48-50-09","lang":"cs","stars":5,"title":"Kod za pul hodiny","text":"Asi tricet minut mezi odeslanim a kodem. Na vzdalenou sluzbu velmi dobre."},
+  {"h":"w48-50-10","lang":"cs","stars":4,"title":"Nerovnomerne","text":"Prvni objednavka bleskova, druha skoro dve hodiny. Vysledek kolisa."}
+ ],
+ "51": [
+  {"h":"w48-51-01","lang":"cs","stars":5,"title":"Z telefonu cestou","text":"Udelal jsem to cestou, jednou rukou. Formular kratky, kod jeste dopoledne."},
+  {"h":"w48-51-02","lang":"cs","stars":5,"title":"Bez pocitace","text":"Stacil telefon. Vse citelne a pole velka."},
+  {"h":"w48-51-03","lang":"cs","stars":5,"title":"Mobilne a rychle","text":"Stranka se prizpusobi obrazovce, bez zvetsovani. Vyplneno ve dvou minutach."},
+  {"h":"w48-51-04","lang":"cs","stars":5,"title":"Pohodlne na ceste","text":"Byl jsem mimo domov a vyresil to z telefonu. Bez notebooku a bez problemu."},
+  {"h":"w48-51-05","lang":"cs","stars":4,"title":"Mobilne, tlacitka blizko","text":"Z telefonu jde vse, ale nektera tlacitka jsou moc blizko sebe."},
+  {"h":"w48-51-06","lang":"cs","stars":5,"title":"Bez sedani k pocitaci","text":"Nemusel jsem nic zapinat. Vse jasne a snadne."},
+  {"h":"w48-51-07","lang":"cs","stars":5,"title":"Kratke i na telefonu","text":"Formular dost kratky, aby na telefonu neunavil. Proslo hned."},
+  {"h":"w48-51-08","lang":"cs","stars":4,"title":"Funguje, pak pomalu","text":"Mobilni formular bez chyb, recept chvili trval."},
+  {"h":"w48-51-09","lang":"cs","stars":5,"title":"Prakticke","text":"Objednavka z kapsy o prestavce. Bez cestovani a bez front."},
+  {"h":"w48-51-10","lang":"cs","stars":4,"title":"Nepohodlne na telefonu","text":"Formular se pri zvetseni rozsype, clovek se musi posouvat. Jde to, ale unavi."}
+ ],
+ "52": [
+  {"h":"w48-52-01","lang":"cs","stars":5,"title":"Vse digitalne","text":"Bez papiru a bez telefonatu. Velmi pohodlne."},
+  {"h":"w48-52-02","lang":"cs","stars":5,"title":"Bez cesty","text":"Vyreseno z domova v nekolika minutach. Bez cekarny."},
+  {"h":"w48-52-03","lang":"cs","stars":5,"title":"Jednoduche","text":"Primy formular, bez divnych poli. Proslo napoprve."},
+  {"h":"w48-52-04","lang":"cs","stars":5,"title":"Dobra odezva","text":"Rychla odpoved na dotaz, pak vse bez problemu."},
+  {"h":"w48-52-05","lang":"cs","stars":4,"title":"Bylo to dobre, ale","text":"Vse fungovalo, kod prisel pozdeji. Jinak bez vyhrad."},
+  {"h":"w48-52-06","lang":"cs","stars":5,"title":"Bez volani","text":"Nikam jsem nevolal, vse pres formular. Kod rychly."},
+  {"h":"w48-52-07","lang":"cs","stars":5,"title":"Spolehlive","text":"Pouzil jsem nekolikrat a nikdy problem. Vzdy stejne."},
+  {"h":"w48-52-08","lang":"cs","stars":4,"title":"Korektni, formular dlouhy","text":"Vyrizeni korektni, formular ma ale moc poli."},
+  {"h":"w48-52-09","lang":"cs","stars":5,"title":"Bez komplikaci","text":"Zadost, potvrzeni a kod bez zamotani. Doporuuji."},
+  {"h":"w48-52-10","lang":"cs","stars":4,"title":"Pomalejsi ale ciste","text":"Trvalo dele nez bych chtel, ale bez chyb."}
+ ]
+}

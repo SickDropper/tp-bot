@@ -1,0 +1,50 @@
+{
+ "58": [
+  {"h":"w48-58-01","lang":"sv","stars":5,"title":"Kod på morgonen","text":"Beställde på kvällen och hade koden på morgonen. Inga samtal och inga frågor, formuläret tar tre minuter."},
+  {"h":"w48-58-02","lang":"sv","stars":5,"title":"Inget väntrum","text":"Inget väntrum och ingen tid. Fixade det från telefonen på bussen, koden kom före mig hem."},
+  {"h":"w48-58-03","lang":"sv","stars":5,"title":"Utan krångel","text":"Kort formulär, bekräftelse på mejl, inga extra avgifter. Snabbare än väntat."},
+  {"h":"w48-58-04","lang":"sv","stars":5,"title":"Snabbt och tydligt","text":"Paketet var nästan slut så tiden var viktig. Recept samma dag, apoteket utan frågor."},
+  {"h":"w48-58-05","lang":"sv","stars":4,"title":"Bra med väntan","text":"Det gick bra men jag väntade fyrtio minuter på koden. Formuläret guidar bra."},
+  {"h":"w48-58-06","lang":"sv","stars":5,"title":"Praktiskt vid fast medicin","text":"Två läkemedel löpande och samma sak varje månad. Här beställer jag på kvällen och har koden på morgonen."},
+  {"h":"w48-58-07","lang":"sv","stars":4,"title":"Utan samtal","text":"Behövde inte ringa någon, allt via formuläret. Kod efter en halvtimme."},
+  {"h":"w48-58-08","lang":"sv","stars":5,"title":"Löst på minuter","text":"Bekräftelse direkt, inga frågor på apoteket. Precis vad jag behövde."},
+  {"h":"w48-58-09","lang":"sv","stars":5,"title":"Enligt beskrivningen","text":"Kostnad utan överraskningar och allt som beskrivet. Kommer tillbaka vid behov."},
+  {"h":"w48-58-10","lang":"sv","stars":4,"title":"Fungerar men långsamt","text":"Fungerar men jag väntade över en timme. Hade inte bråttom så det gjorde inget."}
+ ],
+ "59": [
+  {"h":"w48-59-01","lang":"sv","stars":5,"title":"Snabbt som namnet","text":"Beställning klockan sju, kod före åtta. Snabbare än på många mottagningar."},
+  {"h":"w48-59-02","lang":"sv","stars":5,"title":"Hann inte bli irriterad","text":"Bekräftelse på en minut, kod på en halvtimme. Behövde inte kolla två gånger."},
+  {"h":"w48-59-03","lang":"sv","stars":5,"title":"Snabbare än jag trodde","text":"Väntade mig en lång väg, allt var klart på fyra minuter."},
+  {"h":"w48-59-04","lang":"sv","stars":5,"title":"Tempo utan anmärkning","text":"Tiden var viktig och det höll. Beskrivning, skicka, recept i ett svep."},
+  {"h":"w48-59-05","lang":"sv","stars":4,"title":"Snabbt men inte direkt","text":"Recept samma dag men inte på femton minuter. Tre kvart är fortfarande bra."},
+  {"h":"w48-59-06","lang":"sv","stars":5,"title":"Flyter hela vägen","text":"Sidan läses lätt, formuläret överraskar inte, handläggningen är snabb."},
+  {"h":"w48-59-07","lang":"sv","stars":5,"title":"Före avfärd","text":"Tidig beställning, kod före avfärd. Räddade min dag."},
+  {"h":"w48-59-08","lang":"sv","stars":4,"title":"Snabbt med en hake","text":"Handläggningen snabb, formuläret hängde sig en gång."},
+  {"h":"w48-59-09","lang":"sv","stars":5,"title":"Kod på en halvtimme","text":"Cirka trettio minuter mellan skicka och kod. Mycket bra för en distanstjänst."},
+  {"h":"w48-59-10","lang":"sv","stars":4,"title":"Ojämnt","text":"Första gången blixtsnabb, andra nästan två timmar. Resultatet varierar."}
+ ],
+ "60": [
+  {"h":"w48-60-01","lang":"sv","stars":5,"title":"Hjälp uppskattad","text":"Hade en fråga och fick svar direkt. Sedan flöt allt på."},
+  {"h":"w48-60-02","lang":"sv","stars":5,"title":"Inte lämnad ensam","text":"Blev inte lämnad ensam med formuläret. Konkreta frågor kom efteråt."},
+  {"h":"w48-60-03","lang":"sv","stars":5,"title":"Hjälp fanns","text":"Första gången, bad om hjälp och det var bra. Allt förklarades enkelt."},
+  {"h":"w48-60-04","lang":"sv","stars":5,"title":"Ledde mig rätt","text":"Fastnade vid beskrivningen och fick en konkret ledtråd. Utan den hade jag gett upp."},
+  {"h":"w48-60-05","lang":"sv","stars":4,"title":"Hjälp bra, svar dröjer","text":"Hjälpen bra innehållsmässigt, svaret dröjde."},
+  {"h":"w48-60-06","lang":"sv","stars":5,"title":"Artigt","text":"Två frågor, två svar. Artigt och sakligt."},
+  {"h":"w48-60-07","lang":"sv","stars":5,"title":"Bra att jag frågade","text":"Annars hade jag fyllt i fel. Nu blev det rätt direkt."},
+  {"h":"w48-60-08","lang":"sv","stars":4,"title":"Användbar ledtråd, stel ton","text":"Fick det jag bad om, meddelandena är rätt formella."},
+  {"h":"w48-60-09","lang":"sv","stars":5,"title":"Effektiv hjälp","text":"Snabbt och användbart svar, utan hänvisning till faq."},
+  {"h":"w48-60-10","lang":"sv","stars":4,"title":"Fick upprepa mig","text":"Fick upprepa frågan innan svar. Ledtråden var bra."}
+ ],
+ "61": [
+  {"h":"w48-61-01","lang":"sv","stars":5,"title":"Från telefonen i farten","text":"Gjorde det på språng, med en hand. Kort formulär, kod redan på förmiddagen."},
+  {"h":"w48-61-02","lang":"sv","stars":5,"title":"Utan dator","text":"Räckte med telefonen. Allt läsbart och stora fält."},
+  {"h":"w48-61-03","lang":"sv","stars":5,"title":"Mobilt och snabbt","text":"Sidan anpassar sig efter skärmen, utan att zooma. Ifyllt på två minuter."},
+  {"h":"w48-61-04","lang":"sv","stars":5,"title":"Bekvämt på resa","text":"Var bortrest och löste det från telefonen. Utan laptop och utan krångel."},
+  {"h":"w48-61-05","lang":"sv","stars":4,"title":"Mobilt, täta knappar","text":"Det går att göra allt i telefonen men knapparna sitter tätt."},
+  {"h":"w48-61-06","lang":"sv","stars":5,"title":"Utan att sätta mig vid datorn","text":"Behövde inte starta datorn. Allt tydligt och lätt."},
+  {"h":"w48-61-07","lang":"sv","stars":5,"title":"Kort även i telefon","text":"Formuläret tillräckligt kort för att inte trötta ut i telefonen."},
+  {"h":"w48-61-08","lang":"sv","stars":4,"title":"Fungerar, sedan långsamt","text":"Mobilt formulär utan fel, receptet dröjde."},
+  {"h":"w48-61-09","lang":"sv","stars":5,"title":"Praktiskt","text":"Beställning från fickan på rasten. Utan resor och köer."},
+  {"h":"w48-61-10","lang":"sv","stars":4,"title":"Obekvämt i telefon","text":"Formuläret faller isär vid zoom, man får scrolla. Det går men är jobbigt."}
+ ]
+}

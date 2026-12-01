@@ -1,4 +1,5 @@
 import csv
+
 import httpx
 
 SHEET_CSV = ("https://docs.google.com/spreadsheets/d/"
@@ -33,14 +34,23 @@ MARKETS = {
     "SK": dict(cc="sk", locale="sk-SK", lang="sk", tz="Europe/Bratislava"),
 }
 
-THIN = {"LU", "MT", "LV", "LT", "EE", "SI", "HR"}
+# rynki z małą pulą IP - zapasowe kraje, kolejność ma znaczenie
+FALLBACK = {
+    "LU": ("be", "fr", "de"),
+    "MT": ("it", "ie"),
+    "LV": ("lt", "ee"),
+    "LT": ("lv", "ee"),
+    "EE": ("lt", "lv"),
+    "SI": ("hr", "at"),
+    "HR": ("si", "at"),
+}
 
 
-def market_for(row):
-    rk = row["Rynek"].strip()
+def market_for(row, link):
+    rk = (row.get("Rynek") or "").strip()
     if rk == "BE":
-        return MARKETS["BE_FR" if "fr-be" in row["Link do napisania recenzji"] else "BE_NL"]
-    return MARKETS[rk]
+        return "BE_FR" if "fr-be" in link else "BE_NL"
+    return rk
 
 
 def cap_for(t):
@@ -54,20 +64,30 @@ def cap_for(t):
 async def load():
     async with httpx.AsyncClient(timeout=30, follow_redirects=True) as c:
         raw = (await c.get(SHEET_CSV)).text
+    raw = raw.lstrip("\ufeff")
     out = []
-    for row in csv.DictReader(raw.splitlines()):
-        if not row.get("Nr") or not row.get("Link do napisania recenzji"):
+    for i, row in enumerate(csv.DictReader(raw.splitlines()), start=2):
+        nr = (row.get("Nr") or "").strip()
+        link = (row.get("Link do napisania recenzji") or "").strip()
+        if not nr or not link:
             continue
-        if row.get("Uwagi", "").strip().lower() == "nie live":
+        if (row.get("Uwagi") or "").strip().lower() == "nie live":
+            continue
+        key = market_for(row, link)
+        if key not in MARKETS:
+            print("pomijam wiersz", i, "nr", nr, "- nieznany rynek:", repr(key))
             continue
         out.append({
-            "nr": int(row["Nr"]),
-            "market_key": row["Rynek"].strip(),
-            "market": market_for(row),
-            "domain": row["Strona e-recepty"].strip(),
-            "evaluate": row["Link do napisania recenzji"].strip(),
-            "profile": row["Profil Trustpilot"].strip(),
-            "desc": row["Opis Trustpilot"].strip(),
-            "core": row["CORE"].strip().upper() == "TAK",
+            "nr": int(nr),
+            "market_key": key,
+            "market": MARKETS[key],
+            "fallback_cc": FALLBACK.get(key, ()),
+            "domain": (row.get("Strona e-recepty") or "").strip(),
+            "evaluate": link,
+            "profile": (row.get("Profil Trustpilot") or "").strip(),
+            "desc": (row.get("Opis Trustpilot") or "").strip(),
+            "core": (row.get("CORE") or "").strip().upper() == "TAK",
         })
+    if not out:
+        raise SystemExit("loader: arkusz zwrocil 0 targetow - sprawdz naglowki i udostepnienie")
     return out

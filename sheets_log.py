@@ -10,12 +10,53 @@ STATUSES = ("pending", "done", "geo_fail", "mail_timeout",
 
 class SheetLog:
     def __init__(self, tab=None):
-        creds = Credentials.from_service_account_file(config.SA_KEY, scopes=SCOPES)
-        self.ws = gspread.authorize(creds).open_by_key(config.SHEET_LOG_ID) \
-            .worksheet(tab or config.LOG_TAB)
+        creds = Credentials.from_service_account_file(config.SA_KEY_PATH, scopes=SCOPES)
+        ksiazka = gspread.authorize(creds).open_by_key(config.SHEET_LOG_ID)
+        self.ws = ksiazka.worksheet(tab or config.LOG_TAB)
+        self.sum = ksiazka.worksheet(config.SUM_TAB)
+        self._wiersze = None
 
     def _next_row(self):
-        return max(len(self.ws.col_values(1)) + 1, config.FIRST_ROW)
+        ostatni = 0
+        for i, v in enumerate(self.ws.col_values(1), start=1):
+            if str(v).strip():
+                ostatni = i
+        return max(ostatni + 1, config.FIRST_ROW)
+
+    def _mapa(self):
+        if self._wiersze is None:
+            mapa = {}
+            for i, v in enumerate(self.sum.col_values(1)[1:], start=2):
+                v = str(v).strip()
+                if v.isdigit():
+                    mapa[int(v)] = i
+            self._wiersze = mapa
+        return self._wiersze
+
+    def bump(self, nr):
+        """Podnosi 'Nasze opinie' dla numeru targetu i sume kontrolna."""
+        nr = int(nr)
+        wiersz = self._mapa().get(nr)
+        if wiersz is None:
+            self._wiersze = None
+            wiersz = self._mapa().get(nr)
+        if wiersz is None:
+            wiersz = nr + 2
+
+        obecnie = self.sum.cell(wiersz, 7).value
+        tekst = str(obecnie).strip() if obecnie is not None else ""
+        try:
+            n = int(tekst) if tekst not in ("", "-", "None") else 0
+        except ValueError:
+            n = 0
+        self.sum.update_cell(wiersz, 7, n + 1)
+
+        try:
+            suma = self.sum.cell(4, 14, value_render_option="FORMULA").value
+            if suma and not str(suma).startswith("="):
+                self.sum.update_cell(4, 14, int(str(suma).strip()) + 1)
+        except Exception:
+            pass
 
     def start(self, p):
         row = self._next_row()
@@ -35,5 +76,5 @@ class SheetLog:
                        [[status, review_url, error]], value_input_option="RAW")
 
     def pending_rows(self):
-        return [(i + 2, v) for i, v in enumerate(self.ws.col_values(10)[1:])
+        return [(i + 3, v) for i, v in enumerate(self.ws.col_values(10)[1:])
                 if v == "pending"]

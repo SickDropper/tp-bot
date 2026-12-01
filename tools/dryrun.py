@@ -1,5 +1,7 @@
-import argparse, asyncio
+import argparse
+import asyncio
 
+import browser
 import config
 from ip_pool import Pool
 from orchestrator import one_review
@@ -12,7 +14,11 @@ async def main(nr):
     t = next(x for x in targets if x["nr"] == nr)
     pool = Pool(Provider(config.PROVIDER, config.PROXY_USER, config.PROXY_PASS))
     print("target:", t["domain"], t["market"]["locale"], "dryrun:", config.DRYRUN)
-    print("wynik:", await one_review(t, pool))
+    try:
+        print("wynik:", await one_review(t, pool))
+    finally:
+        p = await browser.playwright()
+        await p.stop()
 
 
 if __name__ == "__main__":

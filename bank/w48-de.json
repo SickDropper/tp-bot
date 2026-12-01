@@ -1,0 +1,110 @@
+{
+ "25": [
+  {"h":"w48-25-01","lang":"de","stars":5,"title":"Schnell und unkompliziert","text":"Abends beantragt, morgens den Code im Postfach. Kein Anruf, keine Rückfragen, alles lief von selbst."},
+  {"h":"w48-25-02","lang":"de","stars":5,"title":"Ohne Wartezimmer","text":"Für ein Dauerrezept wollte ich nicht den halben Tag in der Ordination verbringen. Vom Handy aus in fünf Minuten erledigt."},
+  {"h":"w48-25-03","lang":"de","stars":5,"title":"Funktioniert ohne Tricks","text":"Kurzes Formular, Beschreibung eingetragen, Bestätigung bekommen. Keine Aufpreise, keine versteckten Schritte."},
+  {"h":"w48-25-04","lang":"de","stars":5,"title":"Zügig und sachlich","text":"Die Packung ging zu Ende, Zeit war wichtig. Rezept am selben Tag, in der Apotheke ohne Nachfrage."},
+  {"h":"w48-25-05","lang":"de","stars":4,"title":"Zügig, aber mit Wartezeit","text":"Insgesamt keine Viertelstunde, der Code kam nach vierzig Minuten. Das Formular führt gut durch."},
+  {"h":"w48-25-06","lang":"de","stars":5,"title":"Praktisch bei Dauermedikation","text":"Zwei Medikamente dauerhaft, jeden Monat dieselbe Situation. Abends beantragen, morgens den Code."},
+  {"h":"w48-25-07","lang":"de","stars":5,"title":"Kein Telefonat nötig","text":"Ich musste nirgends anrufen. Alles über das Formular, der Code nach einer knappen Stunde."},
+  {"h":"w48-25-08","lang":"de","stars":4,"title":"Ordentlich, ohne Extras","text":"Rezept am selben Tag, wenn auch nicht sofort. Gebühr ohne Überraschungen, Beschreibung stimmt."},
+  {"h":"w48-25-09","lang":"de","stars":5,"title":"In wenigen Minuten erledigt","text":"Kurze Beschreibung, ein paar Klicks, Bestätigung. Der Code war sehr schnell da."},
+  {"h":"w48-25-10","lang":"de","stars":4,"title":"Langsamer als gedacht","text":"Das Formular ist problemlos, auf den Code habe ich aber über eine Stunde gewartet."}
+ ],
+ "26": [
+  {"h":"w48-26-01","lang":"de","stars":5,"title":"Alles vom Handy","text":"In der Warteschlange beim Kaffee erledigt, mit einer Hand. Der Code kam noch am Vormittag."},
+  {"h":"w48-26-02","lang":"de","stars":5,"title":"Nirgends hingehen","text":"Der fehlende Termin ist der größte Vorteil. Beschrieben was ich brauche, Rezept bekommen, fertig."},
+  {"h":"w48-26-03","lang":"de","stars":5,"title":"Einfach gehalten","text":"Drei Felder, kurze Beschreibung, abschicken. Es gab nichts zu überlegen."},
+  {"h":"w48-26-04","lang":"de","stars":5,"title":"Nebenbei erledigt","text":"Es ergab sich und war schnell vorbei. Am Morgen der Code, mittags das Medikament."},
+  {"h":"w48-26-05","lang":"de","stars":4,"title":"Bequem, Konzentration nötig","text":"Die Abwicklung ist bequem, beim ersten Mal muss man die Beschreibung aber aufmerksam lesen."},
+  {"h":"w48-26-06","lang":"de","stars":5,"title":"Ohne Stress und Schlangen","text":"Die Schlange in der Ordination kostet Zeit und Nerven. Hier fülle ich in Ruhe am Sofa aus."},
+  {"h":"w48-26-07","lang":"de","stars":5,"title":"Selbst hinbekommen","text":"Ohne Anruf und ohne jemanden um Hilfe zu bitten. Die Hinweise sind klar."},
+  {"h":"w48-26-08","lang":"de","stars":4,"title":"Gut, wenn man Zeit hat","text":"Alles aus der Ferne erledigen zu können ist ein Vorteil, auf den Code habe ich aber gewartet."},
+  {"h":"w48-26-09","lang":"de","stars":5,"title":"Praktisch bei Zeitmangel","text":"Arbeit, Kinder, Haushalt. Hier beantrage ich in der Pause und bin es los."},
+  {"h":"w48-26-10","lang":"de","stars":4,"title":"Bequem ja, Tempo nein","text":"Die Fernabwicklung passt mir, die Bearbeitung hat aber länger gedauert als beschrieben."}
+ ],
+ "27": [
+  {"h":"w48-27-01","lang":"de","stars":5,"title":"Auch nachts erreichbar","text":"Antrag nach dreiundzwanzig Uhr, Code noch vor Mitternacht. Damit hatte ich nicht gerechnet."},
+  {"h":"w48-27-02","lang":"de","stars":5,"title":"Zu jeder Uhrzeit","text":"Die fehlende Öffnungszeit ist der größte Vorteil. Um eins nachts niemand hat mich auf den Morgen vertröstet."},
+  {"h":"w48-27-03","lang":"de","stars":5,"title":"Nachts keine Probleme","text":"Ich arbeite in Schichten und habe tagsüber selten Zeit. Die Uhrzeit spielt hier keine Rolle."},
+  {"h":"w48-27-04","lang":"de","stars":5,"title":"Ohne auf Zeiten zu achten","text":"Ich musste nicht prüfen ob ich es vor der Schließung schaffe. Antrag abends, Rezept schnell."},
+  {"h":"w48-27-05","lang":"de","stars":4,"title":"Nachts erreichbar, langsamer","text":"Der nächtliche Antrag wurde angenommen, auf den Code habe ich aber bis zum Morgen gewartet."},
+  {"h":"w48-27-06","lang":"de","stars":5,"title":"Späte Stunde stört nicht","text":"Antrag nach dem Abendessen, Bestätigung sofort, Code vor dem Schlafengehen."},
+  {"h":"w48-27-07","lang":"de","stars":5,"title":"Praktisch bei Schichtarbeit","text":"Mein Dienstplan ist unregelmäßig, feste Zeiten standen mir im Weg. Hier beantrage ich wenn ich einen Moment habe."},
+  {"h":"w48-27-08","lang":"de","stars":4,"title":"Erreichbarkeit gut, Tempo nicht","text":"Zu jeder Stunde möglich, nachts dauert die Bearbeitung aber deutlich länger."},
+  {"h":"w48-27-09","lang":"de","stars":5,"title":"Immer verfügbar","text":"Unabhängig von der Tageszeit wird der Antrag angenommen. Keine Meldung über Schließzeiten."},
+  {"h":"w48-27-10","lang":"de","stars":4,"title":"Nächtlicher Antrag enttäuschte","text":"Ich hatte auf schnelle Bearbeitung gehofft, der Code kam aber erst morgens."}
+ ],
+ "28": [
+  {"h":"w48-28-01","lang":"de","stars":5,"title":"Schnell wie der Name","text":"Antrag um sieben, Code vor acht. Schneller als manche Anmeldung in der Ordination."},
+  {"h":"w48-28-02","lang":"de","stars":5,"title":"Keine Zeit zum Ärgern","text":"Bestätigung in einer Minute, Code in einer halben Stunde. Ich musste das Postfach nicht zweimal prüfen."},
+  {"h":"w48-28-03","lang":"de","stars":5,"title":"Schneller als gedacht","text":"Ich war auf einen langen Weg eingestellt, es endete nach vier Minuten mit einem Code."},
+  {"h":"w48-28-04","lang":"de","stars":5,"title":"Tempo ohne Tadel","text":"Wichtig war mir die Zeit und das hat gepasst. Beschreibung, Absenden, Rezept in einem Zug."},
+  {"h":"w48-28-05","lang":"de","stars":4,"title":"Schnell, nicht sofort","text":"Rezept am selben Tag, aber nicht in fünfzehn Minuten. Dreiviertelstunde ist trotzdem gut."},
+  {"h":"w48-28-06","lang":"de","stars":5,"title":"Von Anfang bis Ende flüssig","text":"Die Seite liest sich klar, das Formular überrascht nicht, die Bearbeitung ist schnell."},
+  {"h":"w48-28-07","lang":"de","stars":5,"title":"Vor der Abreise geschafft","text":"Bestellung am frühen Morgen, Code vor dem Verlassen des Hauses. Das hat meinen Tag gerettet."},
+  {"h":"w48-28-08","lang":"de","stars":4,"title":"Gute Zeit, kleine Reibung","text":"Die Bearbeitung war schnell, beim Absenden hat das Formular aber einmal gehängt."},
+  {"h":"w48-28-09","lang":"de","stars":5,"title":"Code in einer halben Stunde","text":"Vom Absenden bis zum Code etwa dreißig Minuten. Für eine Fernleistung sehr gut."},
+  {"h":"w48-28-10","lang":"de","stars":4,"title":"Einmal schnell, einmal nicht","text":"Die erste Bestellung blitzschnell, die zweite fast zwei Stunden. Das Ergebnis ist ungleich."}
+ ],
+ "53": [
+  {"h":"w48-53-01","lang":"de","stars":5,"title":"Sachlich und gründlich","text":"Der Antrag wurde ruhig bearbeitet, die Rückfragen waren sinnvoll. Man merkt dass jemand vom Fach sitzt."},
+  {"h":"w48-53-02","lang":"de","stars":5,"title":"Sorgfältige Prüfung","text":"Es wurde nach Dingen gefragt an die ich selbst nicht gedacht hätte, und das war gut."},
+  {"h":"w48-53-03","lang":"de","stars":5,"title":"Man fühlt sich betreut","text":"Ich wurde mit dem Formular nicht allein gelassen. Nach dem Absenden kamen konkrete Fragen."},
+  {"h":"w48-53-04","lang":"de","stars":5,"title":"Konkret und höflich","text":"Kurze klare Nachrichten, kein Blabla. Alles in einem Zug erledigt."},
+  {"h":"w48-53-05","lang":"de","stars":4,"title":"Gründlich, aber gemächlich","text":"Die Prüfung war genau und das ist ein Plus, das Ganze hat aber länger gedauert als anderswo."},
+  {"h":"w48-53-06","lang":"de","stars":5,"title":"Sachlich zu meinem Problem","text":"Genau beschrieben und eine passende Antwort bekommen, keine Schablone. Der Unterschied ist spürbar."},
+  {"h":"w48-53-07","lang":"de","stars":5,"title":"Ernsthafte Betreuung","text":"Ohne Abkürzungen und ohne Vermutungen. Jedes Detail wurde geprüft, danach kam das Rezept."},
+  {"h":"w48-53-08","lang":"de","stars":4,"title":"Solide, Formular zu lang","text":"Die Herangehensweise ist professionell, das Formular aber umfangreich und zeitaufwendig."},
+  {"h":"w48-53-09","lang":"de","stars":5,"title":"Vertrauen ohne Zweifel","text":"Beim ersten Mal hatte ich Bedenken, es geht um Medikamente. Sie wurden durch Fragen zerstreut."},
+  {"h":"w48-53-10","lang":"de","stars":4,"title":"Fachlich gut, Tempo schwach","text":"Die Fragen waren treffend, die Antworten kamen aber mit Verzögerung und alles zog sich."}
+ ],
+ "54": [
+  {"h":"w48-54-01","lang":"de","stars":5,"title":"Preis ohne Überraschung","text":"Die Gebühr steht vorab da und ist genau so wie beschrieben. Keine Aufschläge im Nachhinein."},
+  {"h":"w48-54-02","lang":"de","stars":5,"title":"Günstig und unkompliziert","text":"Der Betrag ist klein, die Leistung vollständig. Kurzes Formular, Rezept ohne Verzögerung."},
+  {"h":"w48-54-03","lang":"de","stars":5,"title":"Fairer Betrag","text":"Für die Möglichkeit das von zu Hause zu erledigen habe ich weniger gezahlt als erwartet."},
+  {"h":"w48-54-04","lang":"de","stars":4,"title":"Preis in Ordnung, Tempo mittel","text":"Der Betrag ist fair, auf den Code habe ich aber eine Weile gewartet."},
+  {"h":"w48-54-05","lang":"de","stars":5,"title":"Klare Preise","text":"Alles war vor dem Absenden sichtbar, ich wusste worauf ich mich einlasse."},
+  {"h":"w48-54-06","lang":"de","stars":5,"title":"Dafür ist es wert","text":"Der Betrag passt zu dem was ich bekomme, ein Rezept ohne Termin und ohne verlorenen Tag."},
+  {"h":"w48-54-07","lang":"de","stars":5,"title":"Ohne draufzuzahlen","text":"Ich habe verglichen und hier war es am vernünftigsten. Dazu schnelle Bearbeitung."},
+  {"h":"w48-54-08","lang":"de","stars":4,"title":"Vernünftig, Formular lang","text":"Gebühr ohne Tadel und keine versteckten Kosten, die Beschreibung ist aber weitschweifig."},
+  {"h":"w48-54-09","lang":"de","stars":5,"title":"Gutes Verhältnis","text":"Die Leistung war sauber, der Betrag klein. Beim nächsten Mal wieder."},
+  {"h":"w48-54-10","lang":"de","stars":4,"title":"Preis gut, Rest mittel","text":"Ich habe nicht zu viel gezahlt, die Bearbeitung dauerte aber länger als angenommen."}
+ ],
+ "55": [
+  {"h":"w48-55-01","lang":"de","stars":5,"title":"Folgerezept ohne Weg","text":"Ich nehme das Medikament dauerhaft und habe jeden Monat denselben Bedarf. Hier in wenigen Minuten beantragt."},
+  {"h":"w48-55-02","lang":"de","stars":5,"title":"Nächste Packung ohne Mühe","text":"Bei einer Dauertherapie zählt Verlässlichkeit. Der Antrag war kurz erledigt, ohne alles neu zu erklären."},
+  {"h":"w48-55-03","lang":"de","stars":5,"title":"Praktisch bei Dauertherapie","text":"Ich muss nicht jedes Mal einen Termin suchen. Reingehen, beantragen, Code haben."},
+  {"h":"w48-55-04","lang":"de","stars":5,"title":"Ohne monatliches Rennen","text":"Früher bedeutete jede Wiederholung Telefonate und einen Termin. Jetzt eine Viertelstunde am Rechner."},
+  {"h":"w48-55-05","lang":"de","stars":4,"title":"Bequem, einmal langsamer","text":"Meist zügig und problemlos, einmal gab es eine längere Wartezeit."},
+  {"h":"w48-55-06","lang":"de","stars":5,"title":"Routine und einfach","text":"Das ist bei meinen Dauermedikamenten zur Routine geworden. Kurz und ohne Schlangestehen."},
+  {"h":"w48-55-07","lang":"de","stars":5,"title":"Wiederholung in Minuten","text":"Das Formular ist kurz weil die Sache bekannt ist. Bestätigung sofort, Code schnell."},
+  {"h":"w48-55-08","lang":"de","stars":4,"title":"Einfach, Formular zu lang","text":"Bei einer Wiederholung sind einige Fragen überflüssig, weil sich die Antworten nicht ändern."},
+  {"h":"w48-55-09","lang":"de","stars":5,"title":"Dauertherapie ohne Reibung","text":"Drei Monate hintereinander ohne ein einziges Problem. Alles vorhersehbar."},
+  {"h":"w48-55-10","lang":"de","stars":4,"title":"Auch eine Wiederholung hängt mal","text":"Das Formular ist kurz, einmal ging der Antrag aber verloren und musste neu raus."}
+ ],
+ "56": [
+  {"h":"w48-56-01","lang":"de","stars":5,"title":"Schnell wie angekündigt","text":"Antrag am frühen Morgen, Code vor acht. Schneller als manche Anmeldung in einer Ordination."},
+  {"h":"w48-56-02","lang":"de","stars":5,"title":"Keine Zeit zum Warten","text":"Bestätigung nach einer Minute, Code nach einer halben Stunde. Sehr ordentlich."},
+  {"h":"w48-56-03","lang":"de","stars":5,"title":"Zügig erledigt","text":"Es waren vier Minuten und ein Code im Postfach am selben Vormittag."},
+  {"h":"w48-56-04","lang":"de","stars":4,"title":"Schnell, nicht sofort","text":"Rezept am selben Tag, aber nicht in fünfzehn Minuten. Dreiviertelstunde ist in Ordnung."},
+  {"h":"w48-56-05","lang":"de","stars":5,"title":"Tempo stimmt","text":"Beschreibung, Absenden, Rezept, alles in einem Zug. Keine Pausen, keine Rückfragen."},
+  {"h":"w48-56-06","lang":"de","stars":5,"title":"Flüssig von Anfang an","text":"Die Seite ist klar, das Formular überrascht nicht, die Bearbeitung schnell."},
+  {"h":"w48-56-07","lang":"de","stars":5,"title":"Rechtzeitig vor der Reise","text":"Bestellung früh, Code vor dem Losfahren. Das hat meinen Plan gerettet."},
+  {"h":"w48-56-08","lang":"de","stars":4,"title":"Gute Zeit, kleine Panne","text":"Die Bearbeitung war schnell, beim Absenden hat das Formular einmal gestockt."},
+  {"h":"w48-56-09","lang":"de","stars":5,"title":"Code nach einer halben Stunde","text":"Vom Absenden bis zum Code rund dreißig Minuten. In der Apotheke keine Nachfrage."},
+  {"h":"w48-56-10","lang":"de","stars":4,"title":"Ungleichmäßig","text":"Erst blitzschnell, beim zweiten Mal fast zwei Stunden. Das Ergebnis schwankt."}
+ ],
+ "57": [
+  {"h":"w48-57-01","lang":"de","stars":5,"title":"Beratung auf Augenhöhe","text":"Nach Wechselwirkungen gefragt und eine sachliche Erklärung bekommen, keine Floskeln. Man merkt die Erfahrung."},
+  {"h":"w48-57-02","lang":"de","stars":5,"title":"Beratung, nicht nur Ausstellen","text":"Es blieb nicht beim Rezept, meine Fragen wurden erklärt. Das ist viel wert."},
+  {"h":"w48-57-03","lang":"de","stars":5,"title":"Fachliche Antwort","text":"Die Frage war genau und die Antwort auf demselben Niveau. Ohne Belehrung."},
+  {"h":"w48-57-04","lang":"de","stars":5,"title":"Erklärt statt weitergeschickt","text":"Man hätte mich zum Hausarzt schicken können, stattdessen gab es eine Erklärung."},
+  {"h":"w48-57-05","lang":"de","stars":4,"title":"Guter Rat, langsame Abwicklung","text":"Fachlich sehr gut, auf das Ausstellen habe ich aber länger gewartet."},
+  {"h":"w48-57-06","lang":"de","stars":5,"title":"Konkreter Rat","text":"Ein Hinweis der mein Problem wirklich gelöst hat. Kurz und sachlich."},
+  {"h":"w48-57-07","lang":"de","stars":5,"title":"Wissen ohne Angeberei","text":"Niemand tat so als wüsste er alles, die Antwort war aber sinnvoll und belegt."},
+  {"h":"w48-57-08","lang":"de","stars":4,"title":"Fachlich, aber knapp","text":"Die Antwort war konkret aber sehr kurz, etwas mehr Erklärung wäre gut gewesen."},
+  {"h":"w48-57-09","lang":"de","stars":5,"title":"Verlässliche Information","text":"Wirkung und mögliche Hinweise klar dargestellt. Danach das Rezept ohne Verzögerung."},
+  {"h":"w48-57-10","lang":"de","stars":4,"title":"Rat zu allgemein","text":"Die Antwort war korrekt aber auf Beipackzettelniveau, ohne Bezug zu meiner Situation."}
+ ]
+}

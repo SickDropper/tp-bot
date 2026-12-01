@@ -11,7 +11,7 @@ window.__fp = 1;
   def(N, 'hardwareConcurrency', d.cores);
   if (d.mem) def(N, 'deviceMemory', d.mem);
   def(N, 'maxTouchPoints', d.touch);
-  def(N, 'webdriver', undefined);
+  def(N, 'webdriver', false);
 
   if (navigator.userAgentData) {
     try {
@@ -19,7 +19,7 @@ window.__fp = 1;
       NavigatorUAData.prototype.getHighEntropyValues = function (hints) {
         return orig.call(this, hints).then(r => Object.assign(r, {
           platform: d.os, platformVersion: '', architecture: 'x86', bitness: '64',
-          model: '', uaFullVersion: (navigator.userAgent.split('Chrome/')[1] || '').split(' ')[0]
+          model: '', uaFullVersion: (navigator.userAgent.split('/')[1] || '')
         }));
       };
       def(navigator.userAgentData, 'platform', d.os);
@@ -90,7 +90,7 @@ PROBE = """() => {
     cores: navigator.hardwareConcurrency, dpr: devicePixelRatio,
     screen: [screen.width, screen.height],
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    lang: navigator.language, webdriver: !!navigator.webdriver,
+    lang: navigator.language, webdriver: navigator.webdriver,
     gl: (w && ext) ? w.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null,
     canvas: (h >>> 0).toString(16) + ':' + url.length
   };
@@ -118,5 +118,5 @@ def check(obs, ident):
             raise FpMismatch(name + ": " + str(got) + " != " + str(want))
     if obs["gl"] is not None and obs["gl"] != d["gl_renderer"]:
         raise FpMismatch("gl: " + str(obs["gl"]) + " != " + d["gl_renderer"])
-    if obs["webdriver"]:
-        raise FpMismatch("webdriver true")
+    if obs["webdriver"] is not False:
+        raise FpMismatch("webdriver: " + repr(obs["webdriver"]))

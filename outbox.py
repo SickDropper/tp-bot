@@ -2,6 +2,7 @@
 """Kolejka wpisów do arkusza. Flow pisze tutaj, flusher przenosi do arkusza."""
 import asyncio
 import json
+import time
 from datetime import datetime
 
 import db
@@ -28,16 +29,19 @@ def start(ident, target, lease, body=None, market_key=""):
         "godzina": godzina,
         "name": _v(ident, "name"),
         "email": _v(ident, "email"),
-        "strona": _v(target, "marka"),
-        "tresc": _v(body, "text"),
+        "strona": _v(target, "domain") or _v(target, "marka"),
+        "text": _v(body, "text"),
         "ip": _v(lease, "ip"),
-        "kraj": market_key or _v(target, "rynek"),
-        "gwiazdki": _v(body, "stars", 5),
+        "country_actual": _v(lease, "country_actual"),
+        "stars": _v(body, "stars", 5),
         "status": "pending",
         "error": "",
         "review_url": "",
         "nr": _v(target, "nr", 0),
-        "rynek": _v(target, "rynek"),
+        "rynek": market_key or _v(target, "market_key"),
+        "provider": _v(ident, "mail_kind"),
+        "summary_done": False,
+        "next_check": 0,
     }
     cur = db.conn().execute(
         "INSERT INTO outbox (payload, status, tries) VALUES (?, 'queued', 0)",
@@ -68,11 +72,21 @@ def pending():
 
 async def flush(stop):
     log = await asyncio.to_thread(SheetLog)
+    db.conn().execute("UPDATE outbox SET status='queued' WHERE status='flushing'")
+    db.conn().commit()
     while not stop.is_set():
         rows = db.conn().execute(
-            "SELECT * FROM outbox WHERE status='queued' ORDER BY id LIMIT 20").fetchall()
+            "SELECT * FROM outbox WHERE status='queued' ORDER BY id LIMIT 200").fetchall()
         for row in rows:
             p = json.loads(row["payload"])
+            if p.get("status") == "pending" and p.get("next_check", 0) > time.time():
+                continue
+            cur = db.conn().execute(
+                "UPDATE outbox SET status='flushing' WHERE id=? AND status='queued'",
+                (row["id"],))
+            db.conn().commit()
+            if cur.rowcount == 0:
+                continue
             try:
                 rownum = row["rownum"]
                 if rownum is None:
@@ -82,18 +96,29 @@ async def flush(stop):
                     db.conn().commit()
                 await asyncio.to_thread(log.finish, rownum, p.get("status", "done"),
                                         p.get("error", ""), p.get("review_url", ""))
+                if p.get("status") == "done" and not p.get("summary_done"):
+                    await asyncio.to_thread(log.bump, p["nr"])
+                    update(row["id"], summary_done=True)
+                if p.get("status") == "pending":
+                    update(row["id"], next_check=time.time() + 30)
+                    db.conn().execute("UPDATE outbox SET status='queued' WHERE id=?",
+                                      (row["id"],))
+                    db.conn().commit()
+                    continue
                 db.conn().execute("UPDATE outbox SET status='sent' WHERE id=?",
                                   (row["id"],))
                 db.conn().commit()
                 print("OK", row["id"], "-> wiersz", rownum)
             except Exception as e:
                 print("BLAD", row["id"], type(e).__name__, e)
-                db.conn().execute("UPDATE outbox SET tries=tries+1 WHERE id=?",
-                                  (row["id"],))
                 db.conn().execute(
-                    "UPDATE outbox SET status='failed' WHERE id=? AND tries>=4",
+                    "UPDATE outbox SET tries=tries+1, status='queued' WHERE id=?",
+                    (row["id"],))
+                db.conn().execute(
+                    "UPDATE outbox SET status='failed' WHERE id=? AND tries>=8",
                     (row["id"],))
                 db.conn().commit()
+            await asyncio.sleep(0.6)
         await asyncio.sleep(5)
 
 

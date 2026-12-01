@@ -1,23 +1,28 @@
 # -*- coding: utf-8 -*-
 import asyncio, email, imaplib, json, re, secrets, string
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import httpx
 
 import config
+import db
+import tools.xoauth as xoauth
 
 TM_BASE = "https://api.mail.tm"
 MS_BASE = "https://api.mailslurp.com"
 ALPHABET = string.ascii_lowercase + string.digits
-ACCOUNTS = Path("data/gmail_accounts.json")
 LOCK_DAYS = 3
 
-CODE_RE = re.compile(r"(?:code|kod|verification|bestätig|kód)[^0-9]{0,60}(\d{4})", re.I)
-BARE_RE = re.compile(r"\b(\d{4})\b")
+CODE_RE = re.compile(r"(?:code|kod|verification|bestätig|kód)[^0-9]{0,60}(\d{4,8})", re.I)
+BARE_RE = re.compile(r"\b(\d{4,8})\b")
 
 
 class MailTimeout(Exception):
+    pass
+
+
+class MailPoolEmpty(Exception):
     pass
 
 
@@ -30,8 +35,11 @@ def _extract(text):
     m = CODE_RE.search(text)
     if m:
         return m.group(1)
-    m = BARE_RE.search(text)
-    return m.group(1) if m else None
+    best = None
+    for m in BARE_RE.finditer(text):
+        if best is None or len(m.group(1)) > len(best):
+            best = m.group(1)
+    return best
 
 
 def _alias(base):
@@ -43,28 +51,108 @@ def _alias(base):
     return local + "@" + dom
 
 
+def _pool_path():
+    return Path(config.MAIL_POOL)
+
+
+def _has_token(email):
+    try:
+        baza = json.loads(xoauth.STORE.read_text("utf-8"))
+    except Exception:
+        return False
+    return email.lower() in baza
+
+
+def _pool_pick(forbidden=()):
+    path = _pool_path()
+    if not path.exists():
+        raise SystemExit("brak pliku puli maili: " + str(path))
+    konta = json.loads(path.read_text("utf-8"))
+    wolne = [a for a in konta if not a.get("used_at") and not a.get("failed_at")]
+    wolne = [a for a in wolne if not a.get("oauth") or _has_token(a["email"])]
+    if not wolne:
+        raise MailPoolEmpty("pula maili wyczerpana")
+    filtr = [a for a in wolne
+             if a["email"].split("@", 1)[1].lower() not in forbidden]
+    return (filtr or wolne)[0]
+
+
+def _pool_mark(acc, pole):
+    path = _pool_path()
+    konta = json.loads(path.read_text("utf-8"))
+    for a in konta:
+        if a["email"] == acc["email"]:
+            a[pole] = datetime.now(timezone.utc).isoformat()
+    path.write_text(json.dumps(konta, ensure_ascii=False, indent=2), "utf-8")
+
+
 class Mailbox:
     def __init__(self, proxy=None):
         self.proxy = proxy
         self.address = None
         self._pwd = None
         self._cred = None
+        self._host = None
+        self._oauth = False
+        self._got_code = False
         self.provider = config.MAIL_PROVIDER
         self.inbox_id = None
         self._seen = set()
         if self.provider == "mailslurp":
             self.client = httpx.AsyncClient(
                 base_url=MS_BASE, timeout=25,
-                headers={"x-api-key": getattr(config, "MAILSLURP_KEY", "")},
-            )
+                headers={"x-api-key": config.MAILSLURP_KEY})
         else:
             self.client = httpx.AsyncClient(
                 base_url=TM_BASE, timeout=25, proxy=proxy,
-                headers={"User-Agent": "Mozilla/5.0"},
-            )
+                headers={"User-Agent": "Mozilla/5.0"})
+
+    def _pick_kind(self, forbidden):
+        dost = [k for k, w in config.MAIL_WEIGHTS.items() if w > 0]
+        if not dost:
+            raise SystemExit("MAIL_MIX pusty")
+        if "gmail" in dost and (db.provider_today("gmail") >= config.MAX_GMAIL_DAY
+                                or "gmail.com" in forbidden):
+            dost = [k for k in dost if k != "gmail"] or dost
+        wagi = [config.MAIL_WEIGHTS[k] for k in dost]
+        return secrets.choices(dost, weights=wagi)[0]
+
+    async def create(self, forbidden=()):
+        if self.provider == "mix":
+            self.provider = self._pick_kind(forbidden)
+        if self.provider == "pool":
+            acc = _pool_pick(forbidden)
+            self.address = acc["email"]
+            self._host = acc["host"]
+            self._cred = (acc["email"], acc["pass"])
+            self._oauth = bool(acc.get("oauth"))
+            _pool_mark(acc, "used_at")
+            await asyncio.to_thread(self._imap_clear)
+            return self.address
+        if self.provider == "gmail":
+            user, pwd = self._pick_account()
+            self._cred = (user, pwd)
+            self._host = "imap.gmail.com"
+            await asyncio.to_thread(self._imap_clear)
+            self.address = _alias(user)
+            return self.address
+        if self.provider == "manual":
+            base = config.GMAIL_USER or config.MAIL_FIXED_EMAIL
+            if not base:
+                raise SystemExit("manual: ustaw GMAIL_USER albo MAIL_FIXED_EMAIL")
+            self.address = _alias(base)
+            return self.address
+        if self.provider == "mailslurp":
+            return await self._ms_create()
+        return await self._tm_create(forbidden=forbidden)
 
     def _pick_account(self):
-        acc = json.loads(ACCOUNTS.read_text("utf-8"))
+        path = Path(config.GMAIL_ACCOUNTS)
+        if not path.exists():
+            raise SystemExit("brak pliku kont Gmail: " + str(path))
+        acc = json.loads(path.read_text("utf-8"))
+        if not acc:
+            raise SystemExit("plik kont Gmail jest pusty")
         today = date.today()
         wolne = []
         for a in acc:
@@ -77,22 +165,8 @@ class Mailbox:
                 wolne.append(a)
         wybor = secrets.choice(wolne or acc)
         wybor["last_used"] = today.isoformat()
-        ACCOUNTS.write_text(json.dumps(acc, ensure_ascii=False, indent=2), "utf-8")
+        path.write_text(json.dumps(acc, ensure_ascii=False, indent=2), "utf-8")
         return wybor["user"], wybor["pass"]
-
-    async def create(self, forbidden=()):
-        if self.provider == "gmail":
-            user, pwd = self._pick_account()
-            self._cred = (user, pwd)
-            await asyncio.to_thread(self._gmail_clear)
-            self.address = _alias(user)
-            return self.address
-        if self.provider == "manual":
-            self.address = _alias(config.GMAIL_USER or config.MAIL_FIXED_EMAIL)
-            return self.address
-        if self.provider == "mailslurp":
-            return await self._ms_create()
-        return await self._tm_create(forbidden=forbidden)
 
     async def _ms_create(self):
         local = "".join(secrets.choice(ALPHABET) for _ in range(10))
@@ -108,7 +182,7 @@ class Mailbox:
             r = await self.client.get("/domains")
             r.raise_for_status()
             domains = [d["domain"] for d in r.json()["hydra:member"]]
-            domains = [d for d in domains if d not in forbidden] or domains
+            domains = [d for d in domains if d.lower() not in forbidden] or domains
             local = "".join(secrets.choice(ALPHABET) for _ in range(12))
             addr = local + "@" + secrets.choice(domains)
             pwd = secrets.token_urlsafe(18)
@@ -129,17 +203,22 @@ class Mailbox:
         r.raise_for_status()
         self.client.headers["Authorization"] = "Bearer " + r.json()["token"]
 
-    def _gmail_login(self):
-        user, pwd = self._cred
-        box = imaplib.IMAP4_SSL("imap.gmail.com")
-        box.login(user, pwd)
+    def _login(self):
+        if self._oauth:
+            tok = asyncio.run(xoauth.token(self.address))
+            box = imaplib.IMAP4_SSL(self._host, 993, timeout=20)
+            box.authenticate("XOAUTH2", lambda _: (
+                "user=" + self.address + "\x01auth=Bearer " + tok + "\x01\x01").encode())
+        else:
+            box = imaplib.IMAP4_SSL(self._host, 993, timeout=20)
+            box.login(*self._cred)
         box.select("INBOX")
         return box
 
-    def _gmail_clear(self):
-        box = self._gmail_login()
+    def _imap_clear(self):
+        box = self._login()
         try:
-            typ, data = box.search(None, "UNSEEN", "FROM", "trustpilot")
+            typ, data = box.search(None, "UNSEEN")
             ids = data[0].split()
             if ids:
                 box.store(b",".join(ids), "+FLAGS", "\\Seen")
@@ -149,28 +228,34 @@ class Mailbox:
             except Exception:
                 pass
 
-    def _gmail_fetch(self):
-        box = self._gmail_login()
+    def _imap_fetch(self):
+        box = self._login()
         try:
-            typ, data = box.search(None, "UNSEEN", "FROM", "trustpilot")
-            ids = data[0].split()
-            for i in reversed(ids[-5:]):
-                typ, msg = box.fetch(i, "(RFC822)")
+            for folder in ("INBOX", "Junk", "Junk Email"):
+                typ, _ = box.select(folder)
                 if typ != "OK":
                     continue
-                parsed = email.message_from_bytes(msg[0][1])
-                parts = []
-                if parsed.is_multipart():
-                    for part in parsed.walk():
-                        if part.get_content_type() == "text/plain":
-                            payload = part.get_payload(decode=True) or b""
-                            parts.append(payload.decode("utf-8", "ignore"))
-                else:
-                    payload = parsed.get_payload(decode=True) or b""
-                    parts.append(payload.decode("utf-8", "ignore"))
-                code = _extract("\n".join(parts) + " " + (parsed.get("Subject") or ""))
-                if code:
-                    return code
+                typ, data = box.search(None, "UNSEEN")
+                if typ != "OK":
+                    continue
+                for i in reversed(data[0].split()[-5:]):
+                    typ, msg = box.fetch(i, "(RFC822)")
+                    if typ != "OK":
+                        continue
+                    parsed = email.message_from_bytes(msg[0][1])
+                    czesci = []
+                    if parsed.is_multipart():
+                        for part in parsed.walk():
+                            if part.get_content_type() == "text/plain":
+                                czesci.append((part.get_payload(decode=True) or b"")
+                                              .decode("utf-8", "ignore"))
+                    else:
+                        czesci.append((parsed.get_payload(decode=True) or b"")
+                                      .decode("utf-8", "ignore"))
+                    kod = _extract("\n".join(czesci) + " "
+                                   + (parsed.get("Subject") or ""))
+                    if kod:
+                        return kod
             return None
         finally:
             try:
@@ -178,31 +263,34 @@ class Mailbox:
             except Exception:
                 pass
 
-    async def _gmail_wait(self, timeout=180, interval=2.0):
+    async def _imap_wait(self, timeout=180, interval=3.0):
         deadline = asyncio.get_event_loop().time() + timeout
         while asyncio.get_event_loop().time() < deadline:
             try:
-                code = await asyncio.to_thread(self._gmail_fetch)
+                kod = await asyncio.to_thread(self._imap_fetch)
             except Exception:
-                code = None
-            if code:
-                return code
+                kod = None
+            if kod:
+                return kod
             await asyncio.sleep(interval)
         raise MailTimeout("brak kodu")
 
     async def wait_code(self, timeout=180, interval=4.0):
         if self.provider == "manual":
             return (await asyncio.to_thread(input, "kod z maila: ")).strip()
-        if self.provider == "gmail":
-            return await self._gmail_wait(timeout=timeout, interval=2.0)
+        if self.provider in ("pool", "gmail"):
+            kod = await self._imap_wait(timeout=timeout)
+            self._got_code = True
+            return kod
         deadline = asyncio.get_event_loop().time() + timeout
         while asyncio.get_event_loop().time() < deadline:
             try:
-                code = await self._check()
+                kod = await self._check()
             except Exception:
-                code = None
-            if code:
-                return code
+                kod = None
+            if kod:
+                self._got_code = True
+                return kod
             await asyncio.sleep(interval)
         raise MailTimeout("brak kodu")
 
@@ -220,7 +308,8 @@ class Mailbox:
                 if full.status_code != 200:
                     continue
                 body = full.json()
-                return _extract(_clean(body.get("body")) + " " + (body.get("subject") or ""))
+                return _extract(_clean(body.get("body")) + " "
+                                + (body.get("subject") or ""))
             return None
 
         r = await self.client.get("/messages")
@@ -234,13 +323,36 @@ class Mailbox:
             if full.status_code != 200:
                 continue
             body = full.json()
-            text = _clean(" ".join(body.get("html") or [])) + " " + (body.get("text") or "")
-            return _extract(text)
+            kod = _extract(_clean(" ".join(body.get("html") or [])) + " "
+                           + (body.get("text") or ""))
+            if kod:
+                return kod
         return None
 
     async def close(self):
+        try:
+            if self.provider == "pool" and self.address and not self._got_code:
+                _pool_mark({"email": self.address}, "failed_at")
+        except Exception:
+            pass
         try:
             if self.provider == "mailslurp" and self.inbox_id:
                 await self.client.delete("/inboxes/" + self.inbox_id)
         except Exception:
             pass
+        try:
+            await self.client.aclose()
+        except Exception:
+            pass
+
+
+def release(email):
+    path = _pool_path()
+    if not path.exists():
+        return
+    konta = json.loads(path.read_text("utf-8"))
+    for a in konta:
+        if a["email"].lower() == email.lower():
+            a.pop("used_at", None)
+            a.pop("failed_at", None)
+    path.write_text(json.dumps(konta, ensure_ascii=False, indent=2), "utf-8")
