@@ -6,3 +6,12 @@ __pycache__/
 logs/
 data/
 *.db
+.env
+data/oauth.json
+data/mail_accounts.json
+dostawa.txt
+order*.txt
+data/profiles
+data/debug
+data/log
+dead.txt
