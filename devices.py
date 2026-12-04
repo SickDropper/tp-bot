@@ -1,49 +1,127 @@
-UA = {
-    "win": ("Mozilla/5.0 ({plat}) AppleWebKit/537.36 (KHTML, like Gecko)"
-            " Chrome/{v}.0.0.0 Safari/537.36"),
-    "mac": ("Mozilla/5.0 ({plat}) AppleWebKit/537.36 (KHTML, like Gecko)"
-            " Chrome/{v}.0.0.0 Safari/537.36"),
-    "android": ("Mozilla/5.0 ({plat}) AppleWebKit/537.36 (KHTML, like Gecko)"
-                " Chrome/{v}.0.0.0 Mobile Safari/537.36"),
-    "ios": ("Mozilla/5.0 ({plat}) AppleWebKit/605.1.15 (KHTML, like Gecko)"
-            " CriOS/{v}.0.0.0 Mobile/15E148 Safari/604.1"),
+"""Generator profili urzadzen. Kazde zlozenie jest praktycznie jednorazowe."""
+import hashlib
+import random
+
+_SYS = {
+    "win": dict(
+        os="Windows",
+        ua_plat=["Windows NT 10.0; Win64; x64"],
+        platform="Win32",
+        ch_platform='"Windows"',
+        mobile="?0",
+        touch=0,
+        dpr=[1.0, 1.25, 1.5],
+        cores=[4, 6, 8, 12, 16],
+        screens=[(1366, 768), (1440, 900), (1536, 864), (1600, 900),
+                 (1680, 1050), (1920, 1080), (2560, 1440)],
+        gl=[
+            ("Google Inc. (NVIDIA)",
+             "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Direct3D11 vs_5_0 ps_5_0, D3D11)"),
+            ("Google Inc. (NVIDIA)",
+             "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)"),
+            ("Google Inc. (NVIDIA)",
+             "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Direct3D11 vs_5_0 ps_5_0, D3D11)"),
+            ("Google Inc. (Intel)",
+             "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"),
+            ("Google Inc. (Intel)",
+             "ANGLE (Intel, Intel(R) UHD Graphics 730 Direct3D11 vs_5_0 ps_5_0, D3D11)"),
+            ("Google Inc. (AMD)",
+             "ANGLE (AMD, AMD Radeon RX 6600 Direct3D11 vs_5_0 ps_5_0, D3D11)"),
+        ],
+    ),
+    "mac": dict(
+        os="macOS",
+        ua_plat=["Macintosh; Intel Mac OS X 10_15_7"],
+        platform="MacIntel",
+        ch_platform='"macOS"',
+        mobile="?0",
+        touch=0,
+        dpr=[2.0],
+        cores=[8, 10],
+        screens=[(1440, 900), (1512, 982), (1728, 1117), (2560, 1440)],
+        gl=[
+            ("Google Inc. (Apple)",
+             "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"),
+            ("Google Inc. (Apple)",
+             "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"),
+            ("Google Inc. (Apple)",
+             "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"),
+        ],
+    ),
+    "android": dict(
+        os="Android",
+        ua_plat=["Linux; Android 13; Pixel 7", "Linux; Android 14; Pixel 8",
+                 "Linux; Android 13; SM-S911B", "Linux; Android 14; SM-S921B",
+                 "Linux; Android 13; CPH2451"],
+        platform="Linux armv8l",
+        ch_platform='"Android"',
+        mobile="?1",
+        touch=5,
+        dpr=[2.625, 2.75, 3.0],
+        cores=[6, 8],
+        screens=[(360, 800), (384, 854), (393, 873), (411, 891), (412, 915)],
+        gl=[
+            ("Google Inc. (ARM)",
+             "ANGLE (ARM, Mali-G715, OpenGL ES 3.2)"),
+            ("Google Inc. (ARM)",
+             "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)"),
+            ("Qualcomm",
+             "ANGLE (Qualcomm, Adreno (TM) 740, OpenGL ES 3.2)"),
+            ("Qualcomm",
+             "ANGLE (Qualcomm, Adreno (TM) 730, OpenGL ES 3.2)"),
+        ],
+    ),
 }
 
-DEVICES = [
-    dict(id="win11-rtx3060", os="Windows", ua_kind="win",
-         ua_plat="Windows NT 10.0; Win64; x64",
-         platform="Win32", ch_platform='"Windows"', mobile="?0",
-         gl_vendor="Google Inc. (NVIDIA)",
-         gl_renderer="ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)",
-         screen=(1920, 1080), dpr=1.0, cores=8, mem=8, touch=0),
-    dict(id="win10-uhd620", os="Windows", ua_kind="win",
-         ua_plat="Windows NT 10.0; Win64; x64",
-         platform="Win32", ch_platform='"Windows"', mobile="?0",
-         gl_vendor="Google Inc. (Intel)",
-         gl_renderer="ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)",
-         screen=(1536, 864), dpr=1.25, cores=4, mem=8, touch=0),
-    dict(id="macbook-m2", os="macOS", ua_kind="mac",
-         ua_plat="Macintosh; Intel Mac OS X 10_15_7",
-         platform="MacIntel", ch_platform='"macOS"', mobile="?0",
-         gl_vendor="Google Inc. (Apple)",
-         gl_renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
-         screen=(1512, 982), dpr=2.0, cores=8, mem=8, touch=0),
-    dict(id="pixel8", os="Android", ua_kind="android",
-         ua_plat="Linux; Android 14; Pixel 8",
-         platform="Linux armv8l", ch_platform='"Android"', mobile="?1",
-         gl_vendor="Google Inc. (ARM)",
-         gl_renderer="ANGLE (ARM, Mali-G715, OpenGL ES 3.2)",
-         screen=(412, 915), dpr=2.625, cores=8, mem=8, touch=5),
-    dict(id="iphone15", os="iOS", ua_kind="ios",
-         ua_plat="iPhone; CPU iPhone OS 17_5 like Mac OS X",
-         platform="iPhone", ch_platform='"iOS"', mobile="?1",
-         gl_vendor="Apple Inc.", gl_renderer="Apple GPU",
-         screen=(393, 852), dpr=3.0, cores=6, mem=None, touch=5),
-]
+_RODZINY = ("win", "mac", "android")
+_WAGI = (55, 20, 25)
 
+_AWARYJNY = dict(
+    id="d-awaryjny", os="Windows",
+    ua_plat="Windows NT 10.0; Win64; x64", platform="Win32",
+    ch_platform='"Windows"', mobile="?0",
+    gl_vendor="Google Inc. (Intel)",
+    gl_renderer="ANGLE (Intel, Intel(R) UHD Graphics 630 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    screen=(1920, 1080), dpr=1.0, cores=8, mem=8, touch=0,
+)
+
+
+def _skrot(dev):
+    surowe = repr((dev["os"], dev["ua_plat"], dev["platform"],
+                   dev["gl_renderer"], dev["screen"], dev["dpr"],
+                   dev["cores"], dev["mem"]))
+    return "d" + hashlib.sha1(surowe.encode()).hexdigest()[:10]
+
+
+def build(rnd=None):
+    rnd = rnd or random
+    try:
+        rodzina = rnd.choices(_RODZINY, weights=_WAGI)[0]
+        s = _SYS[rodzina]
+        cores = rnd.choice(s["cores"])
+        mem = 4 if cores <= 4 else 8
+        gl_vendor, gl_renderer = rnd.choice(s["gl"])
+        dev = dict(
+            id="",
+            os=s["os"],
+            ua_plat=rnd.choice(s["ua_plat"]),
+            platform=s["platform"],
+            ch_platform=s["ch_platform"],
+            mobile=s["mobile"],
+            gl_vendor=gl_vendor,
+            gl_renderer=gl_renderer,
+            screen=rnd.choice(s["screens"]),
+            dpr=rnd.choice(s["dpr"]),
+            cores=cores,
+            mem=mem,
+            touch=s["touch"],
+        )
+        dev["id"] = _skrot(dev)
+        return dev
+    except Exception:
+        return dict(_AWARYJNY)
+
+
+DEVICES = [build(random.Random(i)) for i in range(12)]
 MOBILE = [d for d in DEVICES if d["touch"]]
 DESKTOP = [d for d in DEVICES if not d["touch"]]
-
-
-def ua_for(dev, major):
-    return UA[dev["ua_kind"]].format(plat=dev["ua_plat"], v=major)

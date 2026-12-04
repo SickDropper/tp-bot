@@ -1,10 +1,12 @@
-import asyncio, random, secrets, shutil
+import asyncio
+import random
+import secrets
+import shutil
 
-import browser, config, content, db, fp_inject, outbox
+import browser, config, content, db, fp_inject, outbox, unique_log
 from identity import build
 from ip_pool import IpDrift
 from mailbox import MailPoolEmpty, MailTimeout, Mailbox
-from mailbox import release as mailbox_release
 from targets import MARKETS
 
 
@@ -27,20 +29,21 @@ def next_market(target):
 
 async def one_review(target, pool, attempt=0):
     market, market_key = next_market(target)
-    hist = db.last_identities(target["nr"], 2)
+    hist = db.last_identities(target["nr"], 5)
     avoid = {r["device_id"] for r in hist}
     forbidden = {r["asn"] for r in hist}
+    forbidden_domains = {r["email_domain"] for r in hist}
 
-    ident = build(target["nr"], market, avoid)
+    ident = build(target["nr"], market, avoid, db.names_on_target(target["nr"]))
     lease = await pool.acquire(ident["cc"], ident["id"], forbidden,
-                               fallback=target.get("fallback_cc", ()))
+                               target.get("fallback_cc", ()))
     ident["ip"] = lease.ip
     box = Mailbox(proxy=lease.url)
     ctx = None
     oid = None
     code_task = None
     try:
-        await box.create()
+        await box.create(forbidden=forbidden_domains)
         ident["email"] = box.address
         ident["email_domain"] = box.address.split("@", 1)[1].lower()
         ident["mail_kind"] = box.provider
@@ -56,29 +59,37 @@ async def one_review(target, pool, attempt=0):
             raise
 
         db.save_identity(ident)
-        body = content.pick(target, db.used_hashes(target["nr"]), _rnd())
+        body = content.pick(target, db.seen(), _rnd())
+        if not body.get("days_back"):
+            body["days_back"] = _rnd().randint(*config.EXP_DAYS)
+        if "incentivized" not in body:
+            body["incentivized"] = _rnd().random() < config.INCENTIVE_P
         oid = outbox.start(ident, target, lease, body, market_key)
 
         ctx = await browser.launch(ident, lease)
         page = ctx.pages[0]
 
-        code_task = asyncio.create_task(box.wait_code(timeout=100))
+        code_task = asyncio.create_task(box.wait_code())
         page = await browser.signup(page, ident, code_task)
+        await browser.warmup(page, target)
         await browser.open_evaluate(page, target)
         await browser.assert_target(page, target)
-        await browser.fill_review(page, body.get("stars") or content.stars(), body)
+        await browser.fill_review(page, body.get("stars") or content.stars(), body,
+                                  body["days_back"], body["incentivized"])
 
         await pool.confirm(lease)
         if config.DRYRUN:
             outbox.finish(oid, "pending", "dryrun")
-            mailbox_release(box.address)
             return None
 
         url = await browser.submit(page)
-        outbox.finish(oid, "done", review_url=url)
-        db.mark_hash(target["nr"], body["h"])
-        db.mark_done(target["nr"])
+        pid = db.note_posted(target["nr"], body, url)
+        outbox.finish(oid, "done", review_url=url, post_id=pid)
         db.record_identity(target["nr"], ident, lease, market_key)
+        try:
+            await asyncio.to_thread(unique_log.bump, target["domain"], 1)
+        except Exception as e:
+            print("   [licznik]", type(e).__name__, str(e)[:120])
         return url
     except IpDrift:
         if oid: outbox.finish(oid, "geo_fail", "ip drift")
@@ -96,11 +107,8 @@ async def one_review(target, pool, attempt=0):
         if oid: outbox.finish(oid, "geo_fail", "leak: " + str(e))
         raise RetryNewIdentity
     except browser.WrongTarget as e:
-        if oid: outbox.finish(oid, "geo_fail", "target: " + str(e)[:150])
+        if oid: outbox.finish(oid, "wrong_target", str(e)[:180])
         raise RetryNewIdentity
-    except content.WrongLanguage as e:
-        if oid: outbox.finish(oid, "abandoned", "jezyk: " + str(e)[:150])
-        raise
     except content.ContentExhausted as e:
         if oid: outbox.finish(oid, "abandoned", "bank wyczerpany: " + str(e))
         raise

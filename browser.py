@@ -6,20 +6,43 @@ import random
 
 from patchright.async_api import async_playwright
 
-import config, db, devices, fp_inject
+import config
+import db
+import devices
+import fp_inject
+from mailbox import MailTimeout
 
 _p = None
 _major = None
-_CTX = {}
 
 CODE_SELECTORS = [
-    '#verification-code-input',
+    "#verification-code-input",
     'input[name="verification-code-input"]',
     'input[autocomplete="one-time-code"]',
     'input[inputmode="numeric"]',
     'input[maxlength="1"]',
     'input[type="tel"]',
 ]
+CODE_SEL = ", ".join(CODE_SELECTORS)
+
+EMAIL_SEL = "#signup-email-input, #email-lookup"
+
+JS_STAN = """() => {
+    if (document.querySelector('#signup-name-input')) return 'imie';
+    if (document.querySelector('#verification-code-input')) return 'kod';
+    if (document.querySelector('button[name="email-lookup"]')) return 'dalej';
+    return '';
+}"""
+
+JS_DALEJ = """() => {
+    const b = document.querySelector('button[name="email-lookup"]');
+    if (b) b.click();
+}"""
+
+KOD_PROBY = 2
+KOD_SEK = 90
+
+_SCRIPTS = {}
 
 
 class Captcha(Exception):
@@ -34,24 +57,15 @@ class WrongTarget(Exception):
     pass
 
 
+class DriverDead(Exception):
+    pass
+
+
 async def playwright():
     global _p
     if _p is None:
         _p = await async_playwright().start()
     return _p
-
-
-async def reset_playwright():
-    global _p, _major
-    stary = _p
-    _p = None
-    _major = None
-    _CTX.clear()
-    if stary is not None:
-        try:
-            await stary.stop()
-        except Exception:
-            pass
 
 
 async def chrome_major():
@@ -76,6 +90,27 @@ def bare(domain):
     return d[4:] if d.startswith("www.") else d
 
 
+def _bind(page, script):
+    if not script:
+        return
+    _SCRIPTS[id(page)] = script
+
+
+async def _retouch(page):
+    s = _SCRIPTS.get(id(page))
+    if not s:
+        return
+    try:
+        await page.evaluate(s)
+    except Exception:
+        pass
+
+
+async def _goto(page, url, **kw):
+    await page.goto(url, **kw)
+    await _retouch(page)
+
+
 async def _snap(page, name):
     os.makedirs(config.DEBUG_DIR, exist_ok=True)
     try:
@@ -84,44 +119,79 @@ async def _snap(page, name):
         pass
     try:
         html = await page.content()
-        with open(config.DEBUG_DIR + "/" + name + ".html", "w", encoding="utf-8") as f:
+        with open(config.DEBUG_DIR + "/" + name + ".html", "w",
+                  encoding="utf-8") as f:
             f.write(html)
     except Exception:
         pass
-    print("   [snap]", name, "->", page.url)
+
+
+async def _describe(page):
+    try:
+        data = await page.evaluate("""() => {
+            const ins = [...document.querySelectorAll('input')].map(e => ({
+                type: e.type, name: e.name, id: e.id, ph: e.placeholder,
+                val: (e.value || '').length,
+                vis: !!(e.offsetWidth || e.offsetHeight)}));
+            const bs = [...document.querySelectorAll('button, [role="button"]')]
+                .map(e => (e.innerText || '').trim()).filter(t => t).slice(0, 25);
+            return {ins, bs, url: location.href};
+        }""")
+        print("   [inputs]", data["ins"])
+        print("   [buttons]", data["bs"])
+    except Exception as e:
+        print("   [describe]", e)
+
+
+async def _signup_btns(page):
+    try:
+        info = await page.evaluate("""() => {
+            return [...document.querySelectorAll('button, a, [role="button"]')]
+              .filter(e => /sign\\s*up/i.test(e.innerText || ''))
+              .map(e => ({tag: e.tagName.toLowerCase(), name: e.name || '',
+                          type: e.type || '', dis: !!e.disabled,
+                          href: e.getAttribute('href') || '',
+                          txt: (e.innerText || '').trim().slice(0, 30),
+                          vis: !!(e.offsetWidth || e.offsetHeight)}));
+        }""")
+        print("   [signup-btns]", info)
+    except Exception as e:
+        print("   [signup-btns]", e)
 
 
 async def _page_text(page):
     try:
         t = await page.evaluate(
-            "() => (document.body && document.body.innerText || '').slice(0, 400)")
+            "() => (document.body && document.body.innerText || '').slice(0, 300)")
         print("   [text]", " | ".join(t.split()))
     except Exception:
         pass
 
 
-async def _goto(page, url, **kw):
-    kw.setdefault("wait_until", "domcontentloaded")
-    kw.setdefault("timeout", 60000)
-    await page.goto(url, **kw)
-    script = _CTX.get(id(page.context))
-    if script:
+async def _zyje(page):
+    for _ in range(3):
         try:
-            await page.evaluate(script)
-        except Exception:
-            pass
+            await page.evaluate("1")
+            return
+        except Exception as e:
+            msg = str(e)
+            if ("Execution context was destroyed" in msg
+                    or "navigat" in msg.lower()):
+                await page.wait_for_timeout(1500)
+                continue
+            raise DriverDead("driver padl: " + msg[:120])
+    raise DriverDead("strona nie odpowiada")
 
 
 async def _resolve(page, selectors, timeout=15000):
     last = None
-    for base in selectors:
-        for sel in (base + ":visible", base):
-            try:
-                loc = page.locator(sel).first
-                await loc.wait_for(state="visible", timeout=timeout)
-                return loc
-            except Exception as e:
-                last = e
+    for sel in selectors:
+        loc = page.locator(sel).first
+        try:
+            await loc.wait_for(state="visible", timeout=timeout)
+            return loc
+        except Exception as e:
+            last = e
     raise last
 
 
@@ -154,11 +224,11 @@ async def _wait_any(page, selectors, timeout=60000, step=500):
 
 
 async def dismiss_consent(page):
-    for sel in ('#onetrust-accept-btn-handler',
+    for sel in ("#onetrust-accept-btn-handler",
                 'button:has-text("Accept all")',
                 'button:has-text("Allow all")',
                 'button:has-text("Akceptuj")',
-                '.onetrust-close-btn-handler'):
+                ".onetrust-close-btn-handler"):
         try:
             loc = page.locator(sel).first
             await loc.wait_for(state="visible", timeout=2500)
@@ -167,15 +237,6 @@ async def dismiss_consent(page):
             return
         except Exception:
             continue
-
-
-async def enter_code(page, code):
-    loc = page.locator('#verification-code-input').first
-    await loc.wait_for(state="visible", timeout=20000)
-    await loc.click()
-    await loc.fill(code)
-    await page.wait_for_timeout(500)
-    await page.keyboard.press("Enter")
 
 
 async def assert_target(page, target):
@@ -191,11 +252,13 @@ async def assert_target(page, target):
     raise WrongTarget("strona nie potwierdza " + want + ", URL: " + page.url)
 
 
-async def _launch(ident, lease):
+async def launch(ident, lease):
     p = await playwright()
     dev = ident["device"]
     major = await chrome_major()
-    ident["ua"] = devices.ua_for(dev, major)
+    ident["ua"] = ("Mozilla/5.0 (" + dev["ua_plat"] + ") AppleWebKit/537.36"
+                   " (KHTML, like Gecko) Chrome/" + major +
+                   ".0.0.0 Safari/537.36")
     ch_ua = ('"Chromium";v="' + major + '", "Google Chrome";v="' + major +
              '", "Not?A_Brand";v="24"')
 
@@ -221,7 +284,6 @@ async def _launch(ident, lease):
             "--lang=" + ident["locale"],
             "--use-angle=swiftshader",
             "--enable-unsafe-swiftshader",
-            "--enable-gpu",
             "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
             "--disable-quic",
             "--disable-features=AsyncDns,DnsOverHttps,NetworkPrediction",
@@ -235,10 +297,13 @@ async def _launch(ident, lease):
         "canvas_seed": ident["canvas_seed"],
         "audio_seed": ident["audio_seed"],
     }
-    _CTX[id(ctx)] = script
-    await ctx.add_init_script(script)
+    try:
+        await ctx.add_init_script(script)
+    except Exception:
+        pass
 
     page = ctx.pages[0] if ctx.pages else await ctx.new_page()
+    _bind(page, script)
     await page.add_init_script(script)
 
     obs = None
@@ -267,163 +332,283 @@ async def _launch(ident, lease):
     return ctx
 
 
-async def launch(ident, lease):
+async def warmup(page, target):
+    prof = target.get("profile") or ""
+    if prof:
+        try:
+            await _goto(page, prof, wait_until="domcontentloaded", timeout=45000)
+            await page.wait_for_timeout(1200)
+            for _ in range(2):
+                await page.mouse.wheel(0, 700)
+                await page.wait_for_timeout(900)
+        except Exception:
+            pass
+    await page.wait_for_timeout(random.randint(20000, 50000))
+
+
+async def _wpisz(page, sel, tekst):
     try:
-        return await _launch(ident, lease)
-    except Exception as e:
-        t = str(e)
-        if ("Connection closed" not in t
-                and "Target page, context or browser has been closed" not in t):
-            raise
-        print("   [drv] restart sterownika")
-        await reset_playwright()
-        return await _launch(ident, lease)
+        await page.evaluate("""(s) => {
+            const e = document.querySelector(s);
+            if (!e) return;
+            e.focus();
+            try { e.select(); } catch (x) {}
+        }""", sel)
+    except Exception:
+        pass
+    try:
+        await page.keyboard.type(tekst, delay=30)
+    except Exception:
+        pass
+
+
+async def _blur(page, sel):
+    try:
+        await page.evaluate("""(s) => {
+            const e = document.querySelector(s);
+            if (e) e.blur();
+        }""", sel)
+    except Exception:
+        pass
+
+
+async def _pola(page):
+    try:
+        return await page.evaluate("""() => ({
+            e: (document.querySelector('#signup-email-input, #email-lookup')
+                || {}).value || '',
+            n: (document.querySelector('#signup-name-input') || {}).value || ''
+        })""")
+    except Exception:
+        return {"e": "", "n": ""}
+
+
+async def _po_kodzie(page, name, ident):
+    try:
+        if await name.count() and await name.first.is_visible():
+            await name.fill(ident["name"])
+            cb = page.locator('input[type="checkbox"]:visible')
+            if await cb.count():
+                await cb.first.check()
+            await _click(page, ['button[name="signup"]',
+                                'button[type="submit"]'])
+            await page.wait_for_timeout(2500)
+            await _snap(page, "07-name-po-kodzie")
+    except Exception:
+        pass
+
+
+async def _wyslij_signup(page):
+    js = """() => {
+        const c = [...document.querySelectorAll('button')]
+          .filter(e => /^\\s*sign\\s*up\\s*$/i.test(e.innerText || ''))
+          .filter(e => !e.disabled && (e.offsetWidth || e.offsetHeight));
+        if (!c.length) return false;
+        c[c.length - 1].click();
+        return true;
+    }"""
+    for _ in range(15):
+        try:
+            if await page.evaluate(js):
+                return True
+        except Exception:
+            pass
+        await page.wait_for_timeout(1000)
+    return False
 
 
 async def signup(page, ident, code_task):
-    email = page.locator('input[type="email"], input[name="email"]').first
-    name = page.locator('input[name="name"], input[autocomplete="name"], '
-                        'input[id*="name"]').first
-    code_sel = '#verification-code-input, input[inputmode="numeric"], input[name="code"]'
+    email = page.locator(EMAIL_SEL).first
+    name = page.locator('#signup-name-input, input[name="name"], '
+                        'input[autocomplete="name"]').first
     state = "none"
 
     for round_ in range(5):
         if page.is_closed():
             pages = page.context.pages
+            stara = id(page)
             page = pages[-1] if pages else await page.context.new_page()
-        await _goto(page, "https://www.trustpilot.com/users/connect")
-        await page.wait_for_timeout(2500)
-        await dismiss_consent(page)
-        banner = page.locator('button[data-country-banner-dismiss-button="true"]')
-        if await banner.count():
-            try:
-                await banner.first.click(force=True)
-            except Exception:
-                pass
+            _bind(page, _SCRIPTS.get(stara, ""))
+
+        await _zyje(page)
 
         try:
-            if await page.locator(code_sel).count():
-                state = "code"
-                break
+            await _goto(page, "https://www.trustpilot.com/users/connect",
+                        wait_until="domcontentloaded", timeout=90000)
         except Exception:
-            pass
-
-        try:
-            await _click(page, ['button[name="reveal-email-flow"]',
-                                'button:has-text("Continue with email")'])
-        except Exception:
-            await _snap(page, "05-no-reveal-" + str(round_))
             continue
-        await page.wait_for_timeout(2000)
+        await page.wait_for_timeout(3000)
         await dismiss_consent(page)
-        try:
-            await email.wait_for(state="visible", timeout=12000)
-        except Exception:
-            await _snap(page, "05-no-email-" + str(round_))
+
+        if "signup.business" in page.url:
+            await _snap(page, "05b-business-" + str(round_))
             continue
-        await email.fill(ident["email"])
-        await page.wait_for_timeout(800)
 
-        btn = page.locator('button[data-email-lookup-button="true"], '
-                           'button[name="email-lookup"]').first
-        try:
-            await btn.evaluate("e => e.click()")
-        except Exception:
-            pass
-        await page.wait_for_timeout(1200)
-        await _snap(page, "06b-after-continue-" + str(round_))
-
-        for _ in range(18):
-            if page.is_closed():
-                pages = page.context.pages
-                page = pages[-1] if pages else await page.context.new_page()
-            if "/users/connect" not in page.url:
-                state = "logged"
-                break
+        for sel in ('button[data-country-banner-dismiss-button="true"]',
+                    'button[aria-label="Dismiss"]'):
             try:
-                if await name.count() and await name.first.is_visible():
-                    state = "name"
+                loc = page.locator(sel).first
+                if await loc.count():
+                    await loc.click(force=True, timeout=2000)
+                    await page.wait_for_timeout(400)
                     break
             except Exception:
                 pass
-            await page.wait_for_timeout(1000)
-        if state != "none":
-            break
 
-        try:
-            await name.wait_for(state="visible", timeout=6000)
-            state = "name"
-            break
-        except Exception:
-            continue
+        if "end-of-the-line" in page.url:
+            await _snap(page, "07-end-of-line-" + str(round_))
+            raise Captcha("end-of-the-line")
 
-    if state == "name":
-        await name.fill(ident["name"])
-        cb = page.locator('input[type="checkbox"]:visible')
-        if await cb.count():
-            await cb.first.check()
-        await _click(page, ['button:has-text("Sign up")', 'button[type="submit"]'])
-        await page.wait_for_timeout(2500)
-        await _snap(page, "07-after-signup")
-    elif state == "logged":
-        pass
-    elif state != "code":
-        ids = await page.locator("input").evaluate_all(
-            "els => els.map(e => e.id + '|' + e.name + '|' + e.type)")
-        raise RuntimeError("rejestracja nie ruszyla; inputy: " + repr(ids))
+        if await page.locator(CODE_SEL).count():
+            state = "code"
 
-    filled = False
-    for attempt in range(4):
-        deadline = asyncio.get_event_loop().time() + 120
-        while asyncio.get_event_loop().time() < deadline and not filled:
-            print('   [code]', attempt, code_task.done(),
-                  await page.locator(code_sel).count(), page.url)
-            if "/users/connect" not in page.url and "/evaluate/" not in page.url:
-                filled = True
-                break
-            if code_task.done():
-                code = code_task.result()
+        if state != "code":
+            if not await page.evaluate(
+                    "() => !!document.querySelector('#signup-email-input, "
+                    "#email-lookup')"):
                 try:
-                    if await page.locator(code_sel).count():
-                        await page.locator(code_sel).first.fill(code, timeout=6000)
-                        await page.locator(code_sel).first.press("Enter")
-                        filled = True
+                    await _click(page, ['button[name="reveal-email-flow"]',
+                                        'button:has-text("Continue with email")'],
+                                 timeout=8000)
                 except Exception:
                     pass
-                if filled:
+                await page.wait_for_timeout(2000)
+
+            if not await page.evaluate(
+                    "() => !!document.querySelector('#signup-email-input, "
+                    "#email-lookup')"):
+                await _describe(page)
+                await _snap(page, "05-no-email-" + str(round_))
+                continue
+
+            await _wpisz(page, EMAIL_SEL, ident["email"])
+            await page.wait_for_timeout(300)
+            await _blur(page, EMAIL_SEL)
+
+            cel = ""
+            for _krok in range(3):
+                cel = ""
+                for _ in range(16):
+                    cel = await page.evaluate(JS_STAN)
+                    if cel in ("imie", "kod"):
+                        break
+                    await page.wait_for_timeout(500)
+                if cel in ("imie", "kod"):
                     break
-            await page.wait_for_timeout(2000)
-        if filled:
+                if cel == "dalej":
+                    try:
+                        await page.evaluate(JS_DALEJ)
+                        print("   [wyslij] continue with email")
+                    except Exception:
+                        pass
+                    await page.wait_for_timeout(1500)
+                else:
+                    break
+
+            if cel == "imie":
+                await _wpisz(page, "#signup-name-input", ident["name"])
+                await page.wait_for_timeout(200)
+                await _blur(page, "#signup-name-input")
+                if not (await _pola(page))["n"]:
+                    await _wpisz(page, "#signup-name-input", ident["name"])
+                    await _blur(page, "#signup-name-input")
+
+            await page.wait_for_timeout(800)
+
+            stan = await _pola(page)
+            print("   [pola] email", len(stan["e"]), "name", len(stan["n"]),
+                  "cel", cel or "brak")
+            if not stan["e"]:
+                await _snap(page, "05-puste-pola-" + str(round_))
+                await _describe(page)
+                continue
+
+            if cel == "kod":
+                state = "code"
+            else:
+                wyslane = await _wyslij_signup(page)
+                if wyslane:
+                    print("   [wyslij] js sign up")
+                else:
+                    print("   [wyslij] brak przycisku signup")
+                    try:
+                        await email.press("Enter")
+                        await page.wait_for_timeout(800)
+                        wyslane = "users/connect" not in page.url
+                        print("   [wyslij] enter w polu e-mail")
+                    except Exception:
+                        pass
+
+                await page.wait_for_timeout(1500)
+                await _snap(page, "06b-after-continue-" + str(round_))
+
+                if "signup.business" in page.url:
+                    await _signup_btns(page)
+                    continue
+
+                if not wyslane:
+                    await _signup_btns(page)
+                    await _describe(page)
+                    continue
+
+                if await _wait_any(page, CODE_SELECTORS,
+                                   timeout=25000) is not None:
+                    state = "code"
+                else:
+                    await _snap(page, "06c-brak-kodu-" + str(round_))
+                    await _page_text(page)
+
+        if state != "code":
+            continue
+
+        for _ in range(KOD_PROBY):
+            if code_task.done():
+                try:
+                    code = code_task.result()
+                except Exception:
+                    code = None
+            else:
+                try:
+                    code = await asyncio.wait_for(asyncio.shield(code_task),
+                                                  timeout=KOD_SEK)
+                except (asyncio.TimeoutError, MailTimeout):
+                    code = None
+                except Exception:
+                    code = None
+            if not code:
+                break
+            print("   [code]", code)
+            try:
+                await _click(page, [CODE_SEL])
+                await page.keyboard.type(code, delay=70)
+                await page.keyboard.press("Enter")
+                await page.wait_for_timeout(5000)
+            except Exception:
+                pass
+            if "users/connect" not in page.url:
+                await _po_kodzie(page, name, ident)
+                state = "logged"
+                break
+        if state == "logged":
             break
 
-        await _goto(page, "https://www.trustpilot.com/users/connect")
-        await page.wait_for_timeout(2500)
-        await dismiss_consent(page)
-        try:
-            await _click(page, ['button[name="reveal-email-flow"]',
-                                'button:has-text("Continue with email")'])
-            await page.wait_for_timeout(1500)
-            await email.fill(ident["email"])
-            await page.wait_for_timeout(800)
-            btn = page.locator('button[data-email-lookup-button="true"], '
-                               'button[name="email-lookup"]').first
-            await btn.evaluate("e => e.click()")
-            await page.wait_for_timeout(4000)
-            await _snap(page, "07b-code-retry-" + str(attempt))
-        except Exception:
-            pass
-
-    if filled:
-        await page.wait_for_timeout(3000)
-        await _snap(page, "07-after-code")
-
+    if state != "logged":
+        if code_task.done():
+            try:
+                code_task.exception()
+            except Exception:
+                pass
+        await _snap(page, "07-fail")
+        raise RuntimeError("signup nieudany, URL: " + page.url)
+    await _snap(page, "08-signed")
     return page
 
 
 async def open_evaluate(page, target):
     for attempt in range(3):
         try:
-            await _goto(page, target["evaluate"])
+            await _goto(page, target["evaluate"], wait_until="domcontentloaded",
+                        timeout=60000)
             break
         except Exception:
             if attempt == 2:
@@ -433,7 +618,58 @@ async def open_evaluate(page, target):
     await dismiss_consent(page)
 
 
-async def fill_review(page, stars, body):
+OSWIADCZENIE = "Przesyłając tę recenzję"
+
+
+async def _zaznacz(loc, label=None):
+    """Klika checkbox i weryfikuje stan. True, gdy zaznaczony."""
+    if loc is None:
+        return False
+    try:
+        if await loc.is_checked():
+            return True
+    except Exception:
+        pass
+    proby = [
+        lambda: loc.check(timeout=3000),
+        lambda: loc.click(force=True, timeout=3000),
+        lambda: (label.click(timeout=3000) if label is not None
+                 else asyncio.sleep(0)),
+        lambda: loc.evaluate("e => e.click()"),
+    ]
+    for akcja in proby:
+        try:
+            await akcja()
+        except Exception:
+            pass
+        await asyncio.sleep(0.25)
+        try:
+            if await loc.is_checked():
+                return True
+        except Exception:
+            pass
+    return False
+
+
+async def _oswiadczenie(page):
+    """Locator (input, label) obowiązkowego potwierdzenia nad przyciskiem."""
+    try:
+        lab = page.locator('label:has-text("' + OSWIADCZENIE + '")').first
+        if await lab.count():
+            inp = lab.locator('input[type="checkbox"]')
+            if await inp.count():
+                return inp.first, lab
+            return None, lab
+    except Exception:
+        pass
+    boxes = page.locator('form input[type="checkbox"]')
+    n = await boxes.count()
+    if n:
+        return boxes.nth(n - 1), None
+    return None, None
+
+
+async def fill_review(page, stars, body, days_back=2, incentive=False):
     el = page.locator('[class*="star-rating"] button, [data-star-rating] button')
     if await el.count() >= stars:
         await el.nth(stars - 1).click()
@@ -443,10 +679,8 @@ async def fill_review(page, stars, body):
     await _fill(page, ["textarea"], body["text"])
     await _fill(page, ['input[name="title"]', 'input[placeholder*="tytu"]',
                        'input[type="text"]'], body["title"])
-    await _snap(page, "09-form-filled")
 
-    d = (datetime.date.today()
-         - datetime.timedelta(days=random.randint(1, 6))).isoformat()
+    d = (datetime.date.today() - datetime.timedelta(days=days_back)).isoformat()
     el = page.locator('input[data-date-of-experience-input="true"], '
                       '#review-date-of-experience')
     if await el.count():
@@ -454,19 +688,52 @@ async def fill_review(page, stars, body):
         await el.first.dispatch_event("change")
     await page.wait_for_timeout(500)
 
+    if incentive:
+        loc = page.locator('input[data-testid="incentivised-checkbox"]').first
+        try:
+            if await loc.count():
+                await _zaznacz(loc)
+        except Exception:
+            pass
+
+    await _snap(page, "09-form-filled")
+
+    inp, lab = await _oswiadczenie(page)
+    if not await _zaznacz(inp, lab):
+        await _snap(page, "09a-brak-oswiadczenia")
+        raise RuntimeError("nie zaznaczono oswiadczenia")
+    await _snap(page, "09b-oswiadczenie")
+
+
+async def _review_link(page):
+    try:
+        return await page.evaluate("""() => {
+            const a = [...document.querySelectorAll('a[href*="/reviews/"]')];
+            return a.length ? a[0].href : "";
+        }""")
+    except Exception:
+        return ""
+
+
+async def _big_recaptcha(page):
+    frames = page.locator("iframe[src*='recaptcha']")
+    for i in range(await frames.count()):
+        try:
+            box = await frames.nth(i).bounding_box()
+        except Exception:
+            continue
+        if box and box["height"] > 120 and box["width"] > 200:
+            return True
+    return False
+
 
 async def submit(page):
     await dismiss_consent(page)
     await page.wait_for_timeout(1200)
 
-    cb = page.locator('input[data-testid="incentivised-checkbox"]:visible, '
-                      'form input[type="checkbox"]:visible')
-    if await cb.count() and random.random() < 0.5:
-        try:
-            await cb.first.check()
-        except Exception:
-            await cb.first.click(force=True)
-        await page.wait_for_timeout(600)
+    inp, lab = await _oswiadczenie(page)
+    if inp is not None and not await _zaznacz(inp, lab):
+        raise RuntimeError("oswiadczenie odznaczone przed wysylka")
 
     await page.keyboard.press("End")
     await page.wait_for_timeout(1000)
@@ -506,20 +773,41 @@ async def submit(page):
                 break
         except Exception:
             break
-    await page.wait_for_timeout(10000)
+    await page.wait_for_timeout(2000)
     await _snap(page, "10-submitted")
 
-    frames = page.locator("iframe[src*='recaptcha']")
-    for i in range(await frames.count()):
-        box = await frames.nth(i).bounding_box()
-        if box and box["height"] > 60 and box["width"] > 100:
-            raise Captcha("captcha")
+    if "/evaluate/" in page.url:
+        try:
+            inp, lab = await _oswiadczenie(page)
+            if inp is not None and not await inp.is_checked():
+                await _zaznacz(inp, lab)
+                await page.wait_for_timeout(600)
+                await btn.click(force=True)
+                for _ in range(15):
+                    await page.wait_for_timeout(2000)
+                    if "/evaluate/" not in page.url:
+                        break
+                await page.wait_for_timeout(1500)
+                await _snap(page, "10b-submitted-retry")
+        except Exception:
+            pass
+
+    href = await _review_link(page)
 
     if "/evaluate/" in page.url:
+        if await _big_recaptcha(page):
+            raise Captcha("captcha")
         raise RuntimeError("submit nie przeszedl, URL: " + page.url)
 
-    href = await page.evaluate("""() => {
-        const a = [...document.querySelectorAll('a[href*="/reviews/"]')];
-        return a.length ? a[0].href : "";
-    }""")
+    for _ in range(12):
+        await page.wait_for_timeout(3000)
+        href = await _review_link(page) or href
+        try:
+            if await page.get_by_text("Dziękujemy").count() and href:
+                break
+        except Exception:
+            pass
+    await page.wait_for_timeout(6000)
+    await _snap(page, "11-settled")
+
     return href or page.url

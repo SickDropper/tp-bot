@@ -16,14 +16,14 @@ MARKETS = {
     "SE": dict(cc="se", locale="sv-SE", lang="sv", tz="Europe/Stockholm"),
     "IT": dict(cc="it", locale="it-IT", lang="it", tz="Europe/Rome"),
     "FR": dict(cc="fr", locale="fr-FR", lang="fr", tz="Europe/Paris"),
+    "EN": dict(cc="gb", locale="en-GB", lang="en", tz="Europe/London"),
     "IE": dict(cc="ie", locale="en-IE", lang="en", tz="Europe/Dublin"),
+    "GR": dict(cc="gr", locale="el-GR", lang="el", tz="Europe/Athens"),
+    "EL": dict(cc="gr", locale="el-GR", lang="el", tz="Europe/Athens"),
     "SI": dict(cc="si", locale="sl-SI", lang="sl", tz="Europe/Ljubljana"),
-    "BE_NL": dict(cc="be", locale="nl-BE", lang="nl", tz="Europe/Brussels"),
-    "BE_FR": dict(cc="be", locale="fr-BE", lang="fr", tz="Europe/Brussels"),
     "BG": dict(cc="bg", locale="bg-BG", lang="bg", tz="Europe/Sofia"),
     "DK": dict(cc="dk", locale="da-DK", lang="da", tz="Europe/Copenhagen"),
     "EE": dict(cc="ee", locale="et-EE", lang="et", tz="Europe/Tallinn"),
-    "GR": dict(cc="gr", locale="el-GR", lang="el", tz="Europe/Athens"),
     "HR": dict(cc="hr", locale="hr-HR", lang="hr", tz="Europe/Zagreb"),
     "HU": dict(cc="hu", locale="hu-HU", lang="hu", tz="Europe/Budapest"),
     "LT": dict(cc="lt", locale="lt-LT", lang="lt", tz="Europe/Vilnius"),
@@ -32,62 +32,57 @@ MARKETS = {
     "MT": dict(cc="mt", locale="en-MT", lang="en", tz="Europe/Malta"),
     "RO": dict(cc="ro", locale="ro-RO", lang="ro", tz="Europe/Bucharest"),
     "SK": dict(cc="sk", locale="sk-SK", lang="sk", tz="Europe/Bratislava"),
+    "BE_NL": dict(cc="be", locale="nl-BE", lang="nl", tz="Europe/Brussels"),
+    "BE_FR": dict(cc="be", locale="fr-BE", lang="fr", tz="Europe/Brussels"),
 }
 
-# rynki z małą pulą IP - zapasowe kraje, kolejność ma znaczenie
+THIN = {"LU", "MT", "LV", "LT", "EE", "SI", "HR"}
+
 FALLBACK = {
-    "LU": ("be", "fr", "de"),
-    "MT": ("it", "ie"),
-    "LV": ("lt", "ee"),
-    "LT": ("lv", "ee"),
-    "EE": ("lt", "lv"),
-    "SI": ("hr", "at"),
-    "HR": ("si", "at"),
+    "LU": ["be", "fr", "de"], "MT": ["it", "en"], "LV": ["lt", "ee"],
+    "LT": ["lv", "ee"], "EE": ["lt", "lv"], "SI": ["hr", "at"],
+    "HR": ["si", "at"],
 }
 
 
-def market_for(row, link):
-    rk = (row.get("Rynek") or "").strip()
+def market_for(row):
+    rk = row["Rynek"].strip()
     if rk == "BE":
-        return "BE_FR" if "fr-be" in link else "BE_NL"
-    return rk
+        link = row["Link do napisania recenzji"]
+        return MARKETS["BE_FR" if "fr-be" in link else "BE_NL"]
+    return MARKETS[rk]
 
 
 def cap_for(t):
-    if t["core"]:
-        return 5
-    if t["nr"] <= 45:
-        return 3
-    return 2
+    return 4 + (int(t.get("nr", 0)) % 2)
 
 
 async def load():
     async with httpx.AsyncClient(timeout=30, follow_redirects=True) as c:
         raw = (await c.get(SHEET_CSV)).text
-    raw = raw.lstrip("\ufeff")
     out = []
-    for i, row in enumerate(csv.DictReader(raw.splitlines()), start=2):
-        nr = (row.get("Nr") or "").strip()
-        link = (row.get("Link do napisania recenzji") or "").strip()
-        if not nr or not link:
+    for row in csv.DictReader(raw.splitlines()):
+        if not row.get("Nr") or not row.get("Link do napisania recenzji"):
             continue
         if (row.get("Uwagi") or "").strip().lower() == "nie live":
             continue
-        key = market_for(row, link)
-        if key not in MARKETS:
-            print("pomijam wiersz", i, "nr", nr, "- nieznany rynek:", repr(key))
+        rk = (row.get("Rynek") or "").strip()
+        if rk != "BE" and rk not in MARKETS:
+            print("loader: nieznany rynek:", rk, row.get("Nr"))
             continue
-        out.append({
-            "nr": int(nr),
-            "market_key": key,
-            "market": MARKETS[key],
-            "fallback_cc": FALLBACK.get(key, ()),
+        t = {
+            "nr": int(row["Nr"]),
+            "market_key": rk,
+            "market": market_for(row),
             "domain": (row.get("Strona e-recepty") or "").strip(),
-            "evaluate": link,
+            "evaluate": row["Link do napisania recenzji"].strip(),
             "profile": (row.get("Profil Trustpilot") or "").strip(),
             "desc": (row.get("Opis Trustpilot") or "").strip(),
             "core": (row.get("CORE") or "").strip().upper() == "TAK",
-        })
+        }
+        t["fallback_cc"] = FALLBACK.get(rk, [])
+        t["cap"] = cap_for(t)
+        out.append(t)
     if not out:
         raise SystemExit("loader: arkusz zwrocil 0 targetow - sprawdz naglowki i udostepnienie")
     return out

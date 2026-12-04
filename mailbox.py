@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import asyncio, email, imaplib, json, re, secrets, string
+import asyncio, email, imaplib, json, random, re, secrets, string
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -13,6 +13,14 @@ TM_BASE = "https://api.mail.tm"
 MS_BASE = "https://api.mailslurp.com"
 ALPHABET = string.ascii_lowercase + string.digits
 LOCK_DAYS = 3
+
+USER_KEYS = ("email", "user", "login", "username", "mail", "adres")
+PASS_KEYS = ("pass", "password", "haslo", "hasło", "pwd", "app_pass",
+             "app_password", "haslo_aplikacji")
+
+HOSTS = {"outlook.com": "imap.outlook.com", "hotmail.com": "imap.outlook.com",
+         "live.com": "imap.outlook.com", "msn.com": "imap.outlook.com",
+         "gmail.com": "imap.gmail.com", "googlemail.com": "imap.gmail.com"}
 
 CODE_RE = re.compile(r"(?:code|kod|verification|bestätig|kód)[^0-9]{0,60}(\d{4,8})", re.I)
 BARE_RE = re.compile(r"\b(\d{4,8})\b")
@@ -51,29 +59,93 @@ def _alias(base):
     return local + "@" + dom
 
 
+def _rand_local(n=12):
+    return "".join(secrets.choice(ALPHABET) for _ in range(n))
+
+
+def _read_json(path):
+    txt = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    txt = re.sub(r",(\s*[}\]]\s*)", r"\1", txt)
+    data = json.loads(txt)
+    if isinstance(data, dict):
+        for v in data.values():
+            if isinstance(v, list):
+                return v
+        return []
+    return data if isinstance(data, list) else []
+
+
+def _pick(d, keys):
+    for k in keys:
+        v = d.get(k)
+        if isinstance(v, str) and v.strip():
+            return k, v.strip()
+    low = {str(k).lower(): k for k in d}
+    for k in keys:
+        real = low.get(k)
+        if real is not None:
+            v = d.get(real)
+            if isinstance(v, str) and v.strip():
+                return real, v.strip()
+    return None, ""
+
+
+def _accounts_path():
+    return Path(getattr(config, "GMAIL_ACCOUNTS", "data/gmail_accounts.json"))
+
+
 def _pool_path():
-    return Path(config.MAIL_POOL)
+    return Path(getattr(config, "MAIL_POOL", "data/mail_accounts.json"))
 
 
-def _has_token(email):
+def _has_token(adres):
     try:
         baza = json.loads(xoauth.STORE.read_text("utf-8"))
     except Exception:
         return False
-    return email.lower() in baza
+    return adres.lower() in baza
+
+
+def _host_for(acc):
+    h = (acc.get("host") or "").strip()
+    if h:
+        return h
+    dom = str(acc.get("email", "")).split("@")[-1].lower()
+    return HOSTS.get(dom, "imap." + dom)
+
+
+def _pool_ma_domene(bad):
+    """Czy pula ma jeszcze nieużyte konto. Domena nie wyklucza puli."""
+    path = _pool_path()
+    if not path.exists():
+        return False
+    try:
+        konta = _read_json(path)
+    except Exception:
+        return False
+    for a in konta:
+        if not isinstance(a, dict):
+            continue
+        if a.get("used_at") or a.get("failed_at"):
+            continue
+        if a.get("oauth") and not _has_token(a.get("email", "")):
+            continue
+        return True
+    return False
 
 
 def _pool_pick(forbidden=()):
     path = _pool_path()
     if not path.exists():
-        raise SystemExit("brak pliku puli maili: " + str(path))
-    konta = json.loads(path.read_text("utf-8"))
+        raise MailPoolEmpty("brak pliku puli maili: " + str(path))
+    konta = [a for a in _read_json(path) if isinstance(a, dict)]
     wolne = [a for a in konta if not a.get("used_at") and not a.get("failed_at")]
-    wolne = [a for a in wolne if not a.get("oauth") or _has_token(a["email"])]
+    wolne = [a for a in wolne if not a.get("oauth") or _has_token(a.get("email", ""))]
     if not wolne:
         raise MailPoolEmpty("pula maili wyczerpana")
+    bad = {d.lower() for d in forbidden}
     filtr = [a for a in wolne
-             if a["email"].split("@", 1)[1].lower() not in forbidden]
+             if str(a.get("email", "")).split("@")[-1].lower() not in bad]
     return (filtr or wolne)[0]
 
 
@@ -108,34 +180,49 @@ class Mailbox:
                 headers={"User-Agent": "Mozilla/5.0"})
 
     def _pick_kind(self, forbidden):
-        dost = [k for k, w in config.MAIL_WEIGHTS.items() if w > 0]
-        if not dost:
-            raise SystemExit("MAIL_MIX pusty")
-        if "gmail" in dost and (db.provider_today("gmail") >= config.MAX_GMAIL_DAY
-                                or "gmail.com" in forbidden):
-            dost = [k for k in dost if k != "gmail"] or dost
-        wagi = [config.MAIL_WEIGHTS[k] for k in dost]
-        return secrets.choices(dost, weights=wagi)[0]
+        mix = getattr(config, "MAIL_MIX", "pool:3,gmail:1")
+        pary = []
+        for cz in str(mix).split(","):
+            if ":" not in cz:
+                continue
+            k, w = cz.split(":", 1)
+            try:
+                w = int(w)
+            except ValueError:
+                continue
+            if k.strip() and w > 0:
+                pary.append((k.strip(), w))
+        if not pary:
+            return "pool"
+
+        bad = {d.lower() for d in forbidden}
+        limit = int(getattr(config, "MAX_GMAIL_DAY", 0) or 0)
+        if limit:
+            try:
+                if db.provider_today("gmail") >= limit:
+                    bad.add("gmail.com")
+            except Exception:
+                pass
+
+        dobre = []
+        for k, w in pary:
+            if k == "gmail" and "gmail.com" in bad:
+                continue
+            if k == "pool" and not _pool_ma_domene(bad):
+                continue
+            dobre.append((k, w))
+        if not dobre:
+            dobre = pary
+        return random.choices([k for k, _ in dobre],
+                              weights=[w for _, w in dobre])[0]
 
     async def create(self, forbidden=()):
         if self.provider == "mix":
             self.provider = self._pick_kind(forbidden)
         if self.provider == "pool":
-            acc = _pool_pick(forbidden)
-            self.address = acc["email"]
-            self._host = acc["host"]
-            self._cred = (acc["email"], acc["pass"])
-            self._oauth = bool(acc.get("oauth"))
-            _pool_mark(acc, "used_at")
-            await asyncio.to_thread(self._imap_clear)
-            return self.address
+            return await self._pool_create(forbidden)
         if self.provider == "gmail":
-            user, pwd = self._pick_account()
-            self._cred = (user, pwd)
-            self._host = "imap.gmail.com"
-            await asyncio.to_thread(self._imap_clear)
-            self.address = _alias(user)
-            return self.address
+            return await self._gmail_create(forbidden)
         if self.provider == "manual":
             base = config.GMAIL_USER or config.MAIL_FIXED_EMAIL
             if not base:
@@ -146,16 +233,43 @@ class Mailbox:
             return await self._ms_create()
         return await self._tm_create(forbidden=forbidden)
 
-    def _pick_account(self):
-        path = Path(config.GMAIL_ACCOUNTS)
+    async def _pool_create(self, forbidden):
+        acc = _pool_pick(forbidden)
+        user, pw = _pick(acc, USER_KEYS)[1], _pick(acc, PASS_KEYS)[1]
+        self.address = acc.get("email") or user
+        self._host = _host_for(acc)
+        self._cred = (user, pw)
+        self._oauth = bool(acc.get("oauth"))
+        _pool_mark(acc, "used_at")
+        await asyncio.to_thread(self._imap_clear)
+
+    async def _gmail_create(self, forbidden):
+        acc = self._accounts_pick(forbidden)
+        user, pw = _pick(acc, USER_KEYS)[1], _pick(acc, PASS_KEYS)[1]
+        if not user or not pw:
+            raise RuntimeError("konto gmail bez loginu/hasla w pliku: "
+                               + str(acc.get("email") or acc.get("user")))
+        self.address = _alias(user)
+        self._host = "imap.gmail.com"
+        self._cred = (user, pw)
+        await asyncio.to_thread(self._imap_clear)
+
+    def _accounts_pick(self, forbidden=()):
+        path = _accounts_path()
         if not path.exists():
             raise SystemExit("brak pliku kont Gmail: " + str(path))
-        acc = json.loads(path.read_text("utf-8"))
+        acc = [a for a in _read_json(path) if isinstance(a, dict)]
         if not acc:
             raise SystemExit("plik kont Gmail jest pusty")
+        bad = {d.lower() for d in forbidden}
         today = date.today()
         wolne = []
         for a in acc:
+            adres = _pick(a, USER_KEYS)[1]
+            if not adres:
+                continue
+            if adres.split("@")[-1].lower() in bad:
+                continue
             try:
                 d = date.fromisoformat(a.get("last_used") or "")
             except ValueError:
@@ -163,13 +277,15 @@ class Mailbox:
                 continue
             if (today - d).days >= LOCK_DAYS:
                 wolne.append(a)
-        wybor = secrets.choice(wolne or acc)
+        if not wolne:
+            wolne = [a for a in acc if _pick(a, USER_KEYS)[1]]
+        wybor = secrets.choice(wolne)
         wybor["last_used"] = today.isoformat()
         path.write_text(json.dumps(acc, ensure_ascii=False, indent=2), "utf-8")
-        return wybor["user"], wybor["pass"]
+        return wybor
 
     async def _ms_create(self):
-        local = "".join(secrets.choice(ALPHABET) for _ in range(10))
+        local = _rand_local(10)
         r = await self.client.post("/inboxes", json={"name": "tp-" + local})
         r.raise_for_status()
         data = r.json()
@@ -183,8 +299,7 @@ class Mailbox:
             r.raise_for_status()
             domains = [d["domain"] for d in r.json()["hydra:member"]]
             domains = [d for d in domains if d.lower() not in forbidden] or domains
-            local = "".join(secrets.choice(ALPHABET) for _ in range(12))
-            addr = local + "@" + secrets.choice(domains)
+            addr = _rand_local() + "@" + secrets.choice(domains)
             pwd = secrets.token_urlsafe(18)
             r = await self.client.post("/accounts", json={"address": addr, "password": pwd})
             if r.status_code in (200, 201):
@@ -210,8 +325,11 @@ class Mailbox:
             box.authenticate("XOAUTH2", lambda _: (
                 "user=" + self.address + "\x01auth=Bearer " + tok + "\x01\x01").encode())
         else:
+            user, pw = (self._cred or ("", ""))
+            if not user or not pw:
+                raise RuntimeError("brak loginu/hasla dla " + str(self.address))
             box = imaplib.IMAP4_SSL(self._host, 993, timeout=20)
-            box.login(*self._cred)
+            box.login(user, pw)
         box.select("INBOX")
         return box
 
@@ -231,8 +349,11 @@ class Mailbox:
     def _imap_fetch(self):
         box = self._login()
         try:
-            for folder in ("INBOX", "Junk", "Junk Email"):
-                typ, _ = box.select(folder)
+            for folder in ('INBOX', '"Junk Email"', '"Junk"'):
+                try:
+                    typ, _ = box.select(folder)
+                except Exception:
+                    continue
                 if typ != "OK":
                     continue
                 typ, data = box.search(None, "UNSEEN")

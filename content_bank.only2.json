@@ -1,0 +1,482 @@
+{
+ "85": [
+  {"h":"w49-85-11","lang":"bg","stars":3,"title":"Става, без възторг","text":"Поръчах тук и чаках кода повече от обещаното, стана чак след като писах пак."},
+  {"h":"w49-85-12","lang":"bg","stars":2,"title":"Слабо","text":"Кодът не дойде и трябваше да пиша наново. Слабо."}
+ ],
+ "49": [
+  {"h":"w49-49-11","lang":"cs","stars":3,"title":"Prumer","text":"Objednal jsem tu a na kod jsem cekal dele nez psali, prisel az po urgenci."},
+  {"h":"w49-49-12","lang":"cs","stars":2,"title":"Slabe","text":"Kod neprisel vubec a musel jsem psat znovu. Slabe."}
+ ],
+ "50": [
+  {"h":"w49-50-11","lang":"cs","stars":3,"title":"S vyhradou","text":"Recept prisel, ale potvrzeni az po dvou hodinach. Da se, vic ne."},
+  {"h":"w49-50-12","lang":"cs","stars":2,"title":"Na pul","text":"Formular spadl pri odesilani a musel jsem zacit znovu. Na pul."}
+ ],
+ "51": [
+  {"h":"w49-51-11","lang":"cs","stars":3,"title":"Jedno pole nejasne","text":"Na mobilu to slo, ale jedno pole nebylo jasne a kod prisel pozde."},
+  {"h":"w49-51-12","lang":"cs","stars":2,"title":"Zdlouhave","text":"Cekal jsem na odpoved pul dne, mezitim vyprsel cas. Zdlouhave."}
+ ],
+ "52": [
+  {"h":"w49-52-11","lang":"cs","stars":3,"title":"Prumerne","text":"Vyrizene, ale kod prisel az po druhem pokusu. Prumerne."},
+  {"h":"w49-52-12","lang":"cs","stars":2,"title":"Chyba v receptu","text":"Recept prisel s nespravnou davkou, oprava trvala do druheho dne."}
+ ],
+ "86": [
+  {"h":"w49-86-11","lang":"da","stars":3,"title":"Med forbehold","text":"Bestilte her og ventede længere på koden end lovet, den kom først efter en rykker."},
+  {"h":"w49-86-12","lang":"da","stars":2,"title":"Svagt","text":"Koden kom slet ikke, jeg måtte skrive igen. Svagt."}
+ ],
+ "87": [
+  {"h":"w49-87-11","lang":"da","stars":3,"title":"Gennemsnitligt","text":"Recepten kom, men bekræftelsen først efter to timer. Det går, ikke mere."},
+  {"h":"w49-87-12","lang":"da","stars":2,"title":"Halvt","text":"Formularen faldt sammen ved afsendelse, jeg måtte starte forfra."}
+ ],
+ "88": [
+  {"h":"w49-88-11","lang":"da","stars":3,"title":"Et felt uklart","text":"På mobilen gik det, men et felt var uklart og koden kom sent."},
+  {"h":"w49-88-12","lang":"da","stars":2,"title":"Langsomt","text":"Ventede en halv dag på svar, imens løb tiden. Langsomt."}
+ ],
+ "89": [
+  {"h":"w49-89-11","lang":"da","stars":3,"title":"Middel","text":"Klaret, men koden kom først i andet forsøg. Middel."},
+  {"h":"w49-89-12","lang":"da","stars":2,"title":"Fejl i recept","text":"Recepten kom med forkert dosis, rettelsen tog til næste dag."}
+ ],
+ "90": [
+  {"h":"w49-90-11","lang":"da","stars":3,"title":"Med forbehold","text":"Bestilte og ventede for længe på koden, den kom efter en påmindelse."},
+  {"h":"w49-90-12","lang":"da","stars":2,"title":"Svagt","text":"Ingen kode i det hele taget, måtte skrive igen. Svagt."}
+ ],
+ "25": [
+  {"h":"w49-25-11","lang":"de","stars":3,"title":"Mit Vorbehalt","text":"Hier bestellt und länger auf den Code gewartet als angekündigt, er kam erst nach einer Nachfrage."},
+  {"h":"w49-25-12","lang":"de","stars":2,"title":"Schwach","text":"Der Code kam gar nicht, ich musste erneut schreiben. Schwach."}
+ ],
+ "26": [
+  {"h":"w49-26-11","lang":"de","stars":3,"title":"Durchschnitt","text":"Rezept kam, Bestätigung aber erst nach zwei Stunden. Es geht, mehr nicht."},
+  {"h":"w49-26-12","lang":"de","stars":2,"title":"Halb","text":"Das Formular brach beim Absenden ab, ich musste von vorn anfangen."}
+ ],
+ "27": [
+  {"h":"w49-27-11","lang":"de","stars":3,"title":"Ein Feld unklar","text":"Am Handy ging es, aber ein Feld war unklar und der Code kam spät."},
+  {"h":"w49-27-12","lang":"de","stars":2,"title":"Langsam","text":"Einen halben Tag auf Antwort gewartet, in der Zeit lief die Frist. Langsam."}
+ ],
+ "28": [
+  {"h":"w49-28-11","lang":"de","stars":3,"title":"Mittel","text":"Erledigt, aber der Code kam erst im zweiten Versuch. Mittel."},
+  {"h":"w49-28-12","lang":"de","stars":2,"title":"Fehler im Rezept","text":"Das Rezept kam mit falscher Dosierung, die Korrektur dauerte bis zum nächsten Tag."}
+ ],
+ "53": [
+  {"h":"w49-53-11","lang":"de","stars":3,"title":"Fachlich gut, langsam","text":"Die Rückfrage war sinnvoll, die Ausstellung zog sich dann über Stunden."},
+  {"h":"w49-53-12","lang":"de","stars":2,"title":"Zäh","text":"Nachgefragt, dann lange nichts. Erst am Abend kam etwas. Zäh."}
+ ],
+ "54": [
+  {"h":"w49-54-11","lang":"de","stars":3,"title":"Preis ok, Rest nicht","text":"Der Preis war fair, der Code kam aber erst nach einer Nachfrage."},
+  {"h":"w49-54-12","lang":"de","stars":2,"title":"Umständlich","text":"Zahlung ging durch, danach Fehlermeldung und ein zweiter Anlauf."}
+ ],
+ "55": [
+  {"h":"w49-55-11","lang":"de","stars":3,"title":"Routine mit Haken","text":"Die Wiederholung lief, die Bestätigung kam aber erst am Nachmittag."},
+  {"h":"w49-55-12","lang":"de","stars":2,"title":"Verloren","text":"Der Antrag ging verloren, ich musste alles noch einmal eingeben."}
+ ],
+ "56": [
+  {"h":"w49-56-11","lang":"de","stars":3,"title":"Nicht so schnell","text":"Versprochen waren Minuten, gedauert hat es fast zwei Stunden. Geht so."},
+  {"h":"w49-56-12","lang":"de","stars":2,"title":"Zäh","text":"Zweimal abgebrochen und neu gestartet. Am Ende mit Glück geklappt."}
+ ],
+ "57": [
+  {"h":"w49-57-11","lang":"de","stars":3,"title":"Beratung knapp","text":"Der Rat war richtig, aber sehr kurz, und die Ausstellung dauerte lange."},
+  {"h":"w49-57-12","lang":"de","stars":2,"title":"Wenig hilfreich","text":"Auf die zweite Frage kam keine Antwort, nur ein Verweis auf den Hausarzt."}
+ ],
+ "93": [
+  {"h":"w49-93-11","lang":"el","stars":3,"title":"Με επιφύλαξη","text":"Παρήγγειλα εδώ και περίμενα τον κωδικό περισσότερο από όσο έλεγαν."},
+  {"h":"w49-93-12","lang":"el","stars":2,"title":"Αδύναμο","text":"Ο κωδικός δεν ήρθε καθόλου και έπρεπε να ξαναγράψω. Αδύναμο."}
+ ],
+ "94": [
+  {"h":"w49-94-11","lang":"el","stars":3,"title":"Μέτριο","text":"Η συνταγή ήρθε, η επιβεβαίωση όμως μετά από δύο ώρες. Μέτριο."},
+  {"h":"w49-94-12","lang":"el","stars":2,"title":"Μισό","text":"Η φόρμα έπεσε κατά την αποστολή και ξεκίνησα από την αρχή."}
+ ],
+ "72": [
+  {"h":"w49-72-11","lang":"en","stars":3,"title":"With a caveat","text":"Ordered here and waited longer for the code than promised, it came after a chase."},
+  {"h":"w49-72-12","lang":"en","stars":2,"title":"Weak","text":"The code never arrived, I had to write again. Weak."}
+ ],
+ "73": [
+  {"h":"w49-73-11","lang":"en","stars":3,"title":"Average","text":"Prescription came, but confirmation only after two hours. It works, no more."},
+  {"h":"w49-73-12","lang":"en","stars":2,"title":"Half","text":"The form collapsed on submit and I had to start over."}
+ ],
+ "74": [
+  {"h":"w49-74-11","lang":"en","stars":3,"title":"One field unclear","text":"On the phone it worked, but one field was unclear and the code came late."},
+  {"h":"w49-74-12","lang":"en","stars":2,"title":"Slow","text":"Waited half a day for a reply while the clock ran. Slow."}
+ ],
+ "111": [
+  {"h":"w49-111-11","lang":"en","stars":3,"title":"Middle","text":"Sorted, but the code only came on the second attempt. Middle."},
+  {"h":"w49-111-12","lang":"en","stars":2,"title":"Wrong dose","text":"Prescription arrived with the wrong dose, the fix took until the next day."}
+ ],
+ "112": [
+  {"h":"w49-112-11","lang":"en","stars":3,"title":"With a caveat","text":"Ordered and waited too long for the code, it came after a reminder."},
+  {"h":"w49-112-12","lang":"en","stars":2,"title":"Weak","text":"No code at all, I had to write again. Weak."}
+ ],
+ "34": [
+  {"h":"w49-34-11","lang":"es","stars":3,"title":"Con reservas","text":"Pedí aquí y esperé el código más de lo que decían, llegó tras reclamar."},
+  {"h":"w49-34-12","lang":"es","stars":2,"title":"Flojo","text":"El código no llegó, tuve que escribir otra vez. Flojo."}
+ ],
+ "35": [
+  {"h":"w49-35-11","lang":"es","stars":3,"title":"Medio","text":"La receta llegó, la confirmación solo después de dos horas. Medio."},
+  {"h":"w49-35-12","lang":"es","stars":2,"title":"A medias","text":"El formulario se cayó al enviar y tuve que empezar de cero."}
+ ],
+ "36": [
+  {"h":"w49-36-11","lang":"es","stars":3,"title":"Un campo confuso","text":"En el móvil funcionó, pero un campo era confuso y el código tardó."},
+  {"h":"w49-36-12","lang":"es","stars":2,"title":"Lento","text":"Esperé medio día una respuesta mientras corría el tiempo. Lento."}
+ ],
+ "37": [
+  {"h":"w49-37-11","lang":"es","stars":3,"title":"Regular","text":"Resuelto, pero el código solo llegó al segundo intento. Regular."},
+  {"h":"w49-37-12","lang":"es","stars":2,"title":"Dosis errónea","text":"La receta llegó con dosis equivocada y la corrección tardó hasta el día siguiente."}
+ ],
+ "38": [
+  {"h":"w49-38-11","lang":"es","stars":3,"title":"Con reservas","text":"Pedí y esperé demasiado el código, llegó después de un recordatorio."},
+  {"h":"w49-38-12","lang":"es","stars":2,"title":"Flojo","text":"Ningún código, tuve que escribir de nuevo. Flojo."}
+ ],
+ "39": [
+  {"h":"w49-39-11","lang":"es","stars":3,"title":"Fondo bien, forma no","text":"La pregunta fue útil, pero la emisión se alargó horas. Sin entusiasmo."},
+  {"h":"w49-39-12","lang":"es","stars":2,"title":"Pesado","text":"Preguntaron y luego silencio. Algo llegó por la noche. Pesado."}
+ ],
+ "40": [
+  {"h":"w49-40-11","lang":"es","stars":3,"title":"Precio bien","text":"El precio era justo, el código llegó solo tras reclamar."},
+  {"h":"w49-40-12","lang":"es","stars":2,"title":"Engorroso","text":"El pago pasó, luego error y segundo intento."}
+ ],
+ "41": [
+  {"h":"w49-41-11","lang":"es","stars":3,"title":"No tan rápido","text":"Prometían minutos, tardó casi dos horas. Aceptable, sin más."},
+  {"h":"w49-41-12","lang":"es","stars":2,"title":"Pesado","text":"Dos veces se cortó y hubo que reiniciar. Al final salió de milagro."}
+ ],
+ "42": [
+  {"h":"w49-42-11","lang":"es","stars":3,"title":"A medias","text":"La receta llegó, la confirmación dos horas después. Justito."},
+  {"h":"w49-42-12","lang":"es","stars":2,"title":"Poco útil","text":"A la segunda pregunta no hubo respuesta, solo un envío al médico."}
+ ],
+ "43": [
+  {"h":"w49-43-11","lang":"es","stars":3,"title":"Con reservas","text":"Pedí aquí y el código tardó más de lo dicho, tras insistir llegó."},
+  {"h":"w49-43-12","lang":"es","stars":2,"title":"Flojo","text":"Sin código, tuve que repetir la solicitud. Flojo."}
+ ],
+ "91": [
+  {"h":"w49-91-11","lang":"et","stars":3,"title":"Mööndustega","text":"Tellisin siin ja ootasin koodi kauem kui lubati, see tuli alles järelepärimise järel."},
+  {"h":"w49-91-12","lang":"et","stars":2,"title":"Nõrk","text":"Kood ei tulnud üldse, pidin uuesti kirjutama. Nõrk."}
+ ],
+ "92": [
+  {"h":"w49-92-11","lang":"et","stars":3,"title":"Keskmine","text":"Retsept tuli, kinnitus aga alles kahe tunni pärast. Läheb, rohkem mitte."},
+  {"h":"w49-92-12","lang":"et","stars":2,"title":"Poolik","text":"Vorm kukkus saatmisel kokku ja pidin otsast alustama."}
+ ],
+ "67": [
+  {"h":"w49-67-11","lang":"fr","stars":3,"title":"Avec réserve","text":"Commande ici et attente du code plus longue qu annoncé, il est arrivé après relance."},
+  {"h":"w49-67-12","lang":"fr","stars":2,"title":"Faible","text":"Aucun code reçu, j ai dû réécrire. Faible."}
+ ],
+ "68": [
+  {"h":"w49-68-11","lang":"fr","stars":3,"title":"Moyen","text":"Ordonnance reçue, confirmation seulement deux heures après. Moyen."},
+  {"h":"w49-68-12","lang":"fr","stars":2,"title":"À moitié","text":"Le formulaire a planté à l envoi et j ai dû reprendre de zéro."}
+ ],
+ "69": [
+  {"h":"w49-69-11","lang":"fr","stars":3,"title":"Un champ flou","text":"Sur mobile ça a marché, mais un champ était flou et le code a tardé."},
+  {"h":"w49-69-12","lang":"fr","stars":2,"title":"Lent","text":"Une demi journée d attente pour une réponse, le délai filait. Lent."}
+ ],
+ "70": [
+  {"h":"w49-70-11","lang":"fr","stars":3,"title":"Moyen","text":"Réglé, mais le code n est arrivé qu au deuxième essai. Moyen."},
+  {"h":"w49-70-12","lang":"fr","stars":2,"title":"Mauvais dosage","text":"Ordonnance reçue avec un dosage faux, correction jusqu au lendemain."}
+ ],
+ "71": [
+  {"h":"w49-71-11","lang":"fr","stars":3,"title":"Avec réserve","text":"Commande et attente trop longue du code, venu après un rappel."},
+  {"h":"w49-71-12","lang":"fr","stars":2,"title":"Faible","text":"Pas de code du tout, il a fallu réécrire. Faible."}
+ ],
+ "82": [
+  {"h":"w49-82-11","lang":"fr","stars":3,"title":"Fond bien, forme non","text":"La question était utile, mais la délivrance a traîné des heures."},
+  {"h":"w49-82-12","lang":"fr","stars":2,"title":"Pénible","text":"Question posée, puis silence. Quelque chose est arrivé le soir. Pénible."}
+ ],
+ "83": [
+  {"h":"w49-83-11","lang":"fr","stars":3,"title":"Prix ok","text":"Le prix était correct, le code n est arrivé qu après relance."},
+  {"h":"w49-83-12","lang":"fr","stars":2,"title":"Lourd","text":"Paiement passé, puis erreur et deuxième tentative."}
+ ],
+ "84": [
+  {"h":"w49-84-11","lang":"fr","stars":3,"title":"Conseil court","text":"Le conseil était juste mais très bref, et la délivrance a pris des heures."},
+  {"h":"w49-84-12","lang":"fr","stars":2,"title":"Peu utile","text":"À la deuxième question, aucune réponse, juste un renvoi au médecin."}
+ ],
+ "102": [
+  {"h":"w49-102-11","lang":"fr","stars":3,"title":"Avec réserve","text":"Commande ici et code plus long que promis, arrivé après un message."},
+  {"h":"w49-102-12","lang":"fr","stars":2,"title":"Faible","text":"Aucun code, j ai dû refaire la demande. Faible."}
+ ],
+ "103": [
+  {"h":"w49-103-11","lang":"fr","stars":3,"title":"Moyen","text":"Ordonnance arrivée, confirmation deux heures plus tard. Juste moyen."},
+  {"h":"w49-103-12","lang":"fr","stars":2,"title":"À moitié","text":"Formulaire planté à l envoi, tout à refaire."}
+ ],
+ "104": [
+  {"h":"w49-104-11","lang":"fr","stars":3,"title":"Aide brève","text":"Réponse juste mais très courte, la suite a pris des heures."},
+  {"h":"w49-104-12","lang":"fr","stars":2,"title":"Peu utile","text":"Deuxième question restée sans réponse, renvoi au médecin."}
+ ],
+ "105": [
+  {"h":"w49-105-11","lang":"fr","stars":3,"title":"Avec réserve","text":"Commande et attente excessive du code, venu après rappel."},
+  {"h":"w49-105-12","lang":"fr","stars":2,"title":"Faible","text":"Pas de code, nouvelle demande nécessaire. Faible."}
+ ],
+ "95": [
+  {"h":"w49-95-11","lang":"hr","stars":3,"title":"S ogradom","text":"Narucila sam ovdje i cekala kod duze od obecanog, stigao je tek nakon opomene."},
+  {"h":"w49-95-12","lang":"hr","stars":2,"title":"Slabo","text":"Kod nije dosao, morala sam pisati ponovno. Slabo."}
+ ],
+ "96": [
+  {"h":"w49-96-11","lang":"hu","stars":3,"title":"Fenntartassal","text":"Itt rendeltem es tovabb vartam a kodra mint igerték, csak surgetes utan jott."},
+  {"h":"w49-96-12","lang":"hu","stars":2,"title":"Gyenge","text":"Kod egyaltalan nem jott, ujra kellett irnom. Gyenge."}
+ ],
+ "97": [
+  {"h":"w49-97-11","lang":"hu","stars":3,"title":"Kozepes","text":"Recept jott, visszaigazolas csak ket ora mulva. Elmegy, tobb nem."},
+  {"h":"w49-97-12","lang":"hu","stars":2,"title":"Felig","text":"Az urlap osszeomlott kuldéskor, elolrol kezdtem."}
+ ],
+ "62": [
+  {"h":"w49-62-11","lang":"it","stars":3,"title":"Con riserva","text":"Ordinato qui e attesa del codice più lunga del previsto, è arrivato dopo sollecito."},
+  {"h":"w49-62-12","lang":"it","stars":2,"title":"Debole","text":"Nessun codice, ho dovuto riscrivere. Debole."}
+ ],
+ "63": [
+  {"h":"w49-63-11","lang":"it","stars":3,"title":"Medio","text":"Ricetta arrivata, conferma solo dopo due ore. Passa, non di più."},
+  {"h":"w49-63-12","lang":"it","stars":2,"title":"A metà","text":"Il modulo è caduto all invio e ho dovuto ricominciare."}
+ ],
+ "64": [
+  {"h":"w49-64-11","lang":"it","stars":3,"title":"Un campo confuso","text":"Sul telefono è andata, ma un campo era confuso e il codice è tardato."},
+  {"h":"w49-64-12","lang":"it","stars":2,"title":"Lento","text":"Mezza giornata per una risposta, il tempo scorreva. Lento."}
+ ],
+ "65": [
+  {"h":"w49-65-11","lang":"it","stars":3,"title":"Medio","text":"Risolto, ma il codice è arrivato solo al secondo tentativo. Medio."},
+  {"h":"w49-65-12","lang":"it","stars":2,"title":"Dose errata","text":"Ricetta con dose sbagliata, correzione fino al giorno dopo."}
+ ],
+ "66": [
+  {"h":"w49-66-11","lang":"it","stars":3,"title":"Con riserva","text":"Ordinato e attesa troppo lunga del codice, arrivato dopo un promemoria."},
+  {"h":"w49-66-12","lang":"it","stars":2,"title":"Debole","text":"Nessun codice, ho dovuto rifare la richiesta. Debole."}
+ ],
+ "98": [
+  {"h":"w49-98-11","lang":"lt","stars":3,"title":"Su išlyga","text":"Užsakiau čia ir kodo laukiau ilgiau nei žadėta, jis atėjo tik po priminimo."},
+  {"h":"w49-98-12","lang":"lt","stars":2,"title":"Silpnai","text":"Kodas visai neatėjo, teko rašyti iš naujo. Silpnai."}
+ ],
+ "99": [
+  {"h":"w49-99-11","lang":"lt","stars":3,"title":"Vidutiniškai","text":"Receptas atėjo, patvirtinimas tik po dviejų valandų. Eina, daugiau ne."},
+  {"h":"w49-99-12","lang":"lt","stars":2,"title":"Pusė","text":"Forma nulūžo siunčiant, teko pradėti iš naujo."}
+ ],
+ "100": [
+  {"h":"w49-100-11","lang":"lt","stars":3,"title":"Vienas laukas neaiškus","text":"Telefone pavyko, bet vienas laukas buvo neaiškus ir kodas vėlavo."},
+  {"h":"w49-100-12","lang":"lt","stars":2,"title":"Lėtai","text":"Pusę dienos laukiau atsakymo, o laikas bėgo. Lėtai."}
+ ],
+ "101": [
+  {"h":"w49-101-11","lang":"lt","stars":3,"title":"Vidutiniškai","text":"Sutvarkyta, bet kodas atėjo tik antru bandymu. Vidutiniškai."},
+  {"h":"w49-101-12","lang":"lt","stars":2,"title":"Neteisinga dozė","text":"Receptas atėjo su neteisinga doze, taisymas užtruko iki rytojaus."}
+ ],
+ "106": [
+  {"h":"w49-106-11","lang":"lv","stars":3,"title":"Ar iebildēm","text":"Pasūtīju šeit un uz kodu gaidīju ilgāk nekā solīts, tas atnāca pēc atgādinājuma."},
+  {"h":"w49-106-12","lang":"lv","stars":2,"title":"Vāji","text":"Kods nemaz neatnāca, nācās rakstīt no jauna. Vāji."}
+ ],
+ "107": [
+  {"h":"w49-107-11","lang":"lv","stars":3,"title":"Vidēji","text":"Recepte atnāca, apstiprinājums tikai pēc divām stundām. Iet, vairāk ne."},
+  {"h":"w49-107-12","lang":"lv","stars":2,"title":"Uz pusi","text":"Forma sabruka nosūtot, nācās sākt no sākuma."}
+ ],
+ "108": [
+  {"h":"w49-108-11","lang":"lv","stars":3,"title":"Viens lauks neskaidrs","text":"Telefonā izdevās, bet viens lauks bija neskaidrs un kods kavējās."},
+  {"h":"w49-108-12","lang":"lv","stars":2,"title":"Lēni","text":"Pusi dienas gaidīju atbildi, kamēr laiks skrēja. Lēni."}
+ ],
+ "109": [
+  {"h":"w49-109-11","lang":"lv","stars":3,"title":"Vidēji","text":"Sakārtots, bet kods atnāca tikai otrajā mēģinājumā. Vidēji."},
+  {"h":"w49-109-12","lang":"lv","stars":2,"title":"Nepareiza deva","text":"Recepte atnāca ar nepareizu devu, labojums ievilkās līdz rītam."}
+ ],
+ "110": [
+  {"h":"w49-110-11","lang":"lv","stars":3,"title":"Ar iebildēm","text":"Pasūtīju un pārāk ilgi gaidīju kodu, tas atnāca pēc atgādinājuma."},
+  {"h":"w49-110-12","lang":"lv","stars":2,"title":"Vāji","text":"Koda nebija, nācās pieteikties no jauna. Vāji."}
+ ],
+ "44": [
+  {"h":"w49-44-11","lang":"nl","stars":3,"title":"Met voorbehoud","text":"Hier besteld en langer op de code gewacht dan beloofd, die kwam pas na een herinnering."},
+  {"h":"w49-44-12","lang":"nl","stars":2,"title":"Zwak","text":"Helemaal geen code, ik moest opnieuw schrijven. Zwak."}
+ ],
+ "45": [
+  {"h":"w49-45-11","lang":"nl","stars":3,"title":"Gemiddeld","text":"Recept kwam, bevestiging pas na twee uur. Het gaat, meer niet."},
+  {"h":"w49-45-12","lang":"nl","stars":2,"title":"Half","text":"Het formulier klapte dicht bij verzenden en ik moest opnieuw beginnen."}
+ ],
+ "46": [
+  {"h":"w49-46-11","lang":"nl","stars":3,"title":"Een veld onduidelijk","text":"Op de telefoon lukte het, maar een veld was onduidelijk en de code kwam laat."},
+  {"h":"w49-46-12","lang":"nl","stars":2,"title":"Traag","text":"Een halve dag op antwoord gewacht terwijl de tijd liep. Traag."}
+ ],
+ "47": [
+  {"h":"w49-47-11","lang":"nl","stars":3,"title":"Middelmatig","text":"Geregeld, maar de code kwam pas bij de tweede poging. Middelmatig."},
+  {"h":"w49-47-12","lang":"nl","stars":2,"title":"Verkeerde dosis","text":"Recept kwam met verkeerde dosering, correctie duurde tot de volgende dag."}
+ ],
+ "48": [
+  {"h":"w49-48-11","lang":"nl","stars":3,"title":"Met voorbehoud","text":"Besteld en te lang op de code gewacht, die kwam na een herinnering."},
+  {"h":"w49-48-12","lang":"nl","stars":2,"title":"Zwak","text":"Geen code, ik moest opnieuw aanvragen. Zwak."}
+ ],
+ "79": [
+  {"h":"w49-79-11","lang":"nl","stars":3,"title":"Gemiddeld","text":"Recept kwam, bevestiging pas uren later. Net aan, niet meer."},
+  {"h":"w49-79-12","lang":"nl","stars":2,"title":"Half","text":"Formulier brak af bij verzenden, alles opnieuw."}
+ ],
+ "80": [
+  {"h":"w49-80-11","lang":"nl","stars":3,"title":"Veld onduidelijk","text":"Op mobiel ging het, maar een veld was onduidelijk en de code bleef uit."},
+  {"h":"w49-80-12","lang":"nl","stars":2,"title":"Traag","text":"Halve dag gewacht op antwoord, de tijd liep door. Traag."}
+ ],
+ "81": [
+  {"h":"w49-81-11","lang":"nl","stars":3,"title":"Kort advies","text":"Het advies was juist maar erg kort, en de afhandeling duurde uren."},
+  {"h":"w49-81-12","lang":"nl","stars":2,"title":"Weinig nuttig","text":"Op de tweede vraag kwam geen antwoord, alleen een verwijzing naar de huisarts."}
+ ],
+ "1": [
+  {"h":"w49-1-11","lang":"pl","stars":3,"title":"Z zastrzeżeniem","text":"Zamawiałem tu i na kod czekałem dłużej niż obiecywali, przyszedł dopiero po ponagleniu."},
+  {"h":"w49-1-12","lang":"pl","stars":2,"title":"Słabo","text":"Kod nie przyszedł wcale, musiałem pisać ponownie. Słabo."}
+ ],
+ "2": [
+  {"h":"w49-2-11","lang":"pl","stars":3,"title":"Przeciętnie","text":"Recepta przyszła, potwierdzenie dopiero po dwóch godzinach. Da się, więcej nie."},
+  {"h":"w49-2-12","lang":"pl","stars":2,"title":"Na pół","text":"Formularz wywalił się przy wysyłce i zaczynałem od nowa."}
+ ],
+ "3": [
+  {"h":"w49-3-11","lang":"pl","stars":3,"title":"Jedno pole niejasne","text":"Na telefonie poszło, ale jedno pole było niejasne, a kod przyszedł późno."},
+  {"h":"w49-3-12","lang":"pl","stars":2,"title":"Wolno","text":"Czekałem pół dnia na odpowiedź, a czas leciał. Wolno."}
+ ],
+ "4": [
+  {"h":"w49-4-11","lang":"pl","stars":3,"title":"Średnio","text":"Załatwione, ale kod przyszedł dopiero za drugim razem. Średnio."},
+  {"h":"w49-4-12","lang":"pl","stars":2,"title":"Zła dawka","text":"Recepta przyszła z błędną dawką, poprawka trwała do następnego dnia."}
+ ],
+ "5": [
+  {"h":"w49-5-11","lang":"pl","stars":3,"title":"Z zastrzeżeniem","text":"Zamówiłem i czekałem na kod zbyt długo, przyszedł po przypomnieniu."},
+  {"h":"w49-5-12","lang":"pl","stars":2,"title":"Słabo","text":"Żadnego kodu, musiałem składać wniosek od nowa. Słabo."}
+ ],
+ "6": [
+  {"h":"w49-6-11","lang":"pl","stars":3,"title":"Treść dobrze, tempo nie","text":"Pytanie było sensowne, ale wystawienie ciągnęło się godzinami. Bez zachwytu."},
+  {"h":"w49-6-12","lang":"pl","stars":2,"title":"Męcząco","text":"Dopytywali, potem cisza. Coś przyszło wieczorem. Męcząco."}
+ ],
+ "7": [
+  {"h":"w49-7-11","lang":"pl","stars":3,"title":"Cena ok","text":"Cena była w porządku, kod przyszedł dopiero po ponagleniu."},
+  {"h":"w49-7-12","lang":"pl","stars":2,"title":"Zawile","text":"Płatność przeszła, potem błąd i drugie podejście."}
+ ],
+ "8": [
+  {"h":"w49-8-11","lang":"pl","stars":3,"title":"Nie tak szybko","text":"Obiecywali minuty, zeszło prawie dwie godziny. Akceptowalne, bez szału."},
+  {"h":"w49-8-12","lang":"pl","stars":2,"title":"Męcząco","text":"Dwa razy się zerwało i trzeba było zaczynać od nowa. W końcu wyszło."}
+ ],
+ "9": [
+  {"h":"w49-9-11","lang":"pl","stars":3,"title":"Na pół","text":"Recepta przyszła, potwierdzenie dwie godziny później. Ledwo wystarczyło."},
+  {"h":"w49-9-12","lang":"pl","stars":2,"title":"Mało pomocne","text":"Na drugie pytanie nie było odpowiedzi, tylko odesłanie do lekarza."}
+ ],
+ "10": [
+  {"h":"w49-10-11","lang":"pl","stars":3,"title":"Z zastrzeżeniem","text":"Zamówiłem tu, a kod szedł dłużej niż mówili, dotarł po przypomnieniu."},
+  {"h":"w49-10-12","lang":"pl","stars":2,"title":"Słabo","text":"Kod nie doszedł, wniosek trzeba było powtórzyć. Słabo."}
+ ],
+ "11": [
+  {"h":"w49-11-11","lang":"pl","stars":3,"title":"Opisany, ale długi","text":"Pola są opisane, ale formularz jest przydługi, a kod przyszedł z opóźnieniem."},
+  {"h":"w49-11-12","lang":"pl","stars":2,"title":"Zbyt długi","text":"Dziewięć pól, dwa niejasne, przy wysyłce błąd. Zbyt długi."}
+ ],
+ "12": [
+  {"h":"w49-12-11","lang":"pl","stars":3,"title":"Bez kolejki, ale wolno","text":"Kolejki faktycznie nie ma, ale czekanie na kod wyszło dłuższe niż wizyta."},
+  {"h":"w49-12-12","lang":"pl","stars":2,"title":"Nie warto dla tego","text":"Brak kolejki nie rekompensuje czekania, w przychodni byłbym szybszy."}
+ ],
+ "13": [
+  {"h":"w49-13-11","lang":"pl","stars":3,"title":"Szybko, ale nie u mnie","text":"Formularz ma trzy kliknięcia, u mnie zadziałało dopiero za drugim razem."},
+  {"h":"w49-13-12","lang":"pl","stars":2,"title":"Minuta nie wyszła","text":"Minuta w formularzu, potem pół godziny ciszy na kod. Minuta nie wyszła."}
+ ],
+ "14": [
+  {"h":"w49-14-11","lang":"pl","stars":3,"title":"Konkret, ale późno","text":"Odpowiedź rzeczowa, tylko przyszła po dwóch godzinach i bez przeprosin."},
+  {"h":"w49-14-12","lang":"pl","stars":2,"title":"Cisza","text":"Pierwsza wiadomość bez odpowiedzi, druga po ponagleniu. Cisza."}
+ ],
+ "15": [
+  {"h":"w49-15-11","lang":"pl","stars":3,"title":"Porada krótka","text":"Porada była trafna, ale bardzo krótka, a wystawienie zajęło godziny."},
+  {"h":"w49-15-12","lang":"pl","stars":2,"title":"Mało wiedzy","text":"Na pytanie o interakcje odpowiedź ogólna, bez konkretu. Mało wiedzy."}
+ ],
+ "16": [
+  {"h":"w49-16-11","lang":"pl","stars":3,"title":"Status jest, tempo nie","text":"Komunikaty przychodzą, ale sprawa stała w miejscu przez pół dnia."},
+  {"h":"w49-16-12","lang":"pl","stars":2,"title":"Pozorny wgląd","text":"Statusy są, tylko nieaktualne. Realnie i tak trzeba dopytywać."}
+ ],
+ "17": [
+  {"h":"w49-17-11","lang":"pl","stars":3,"title":"Spokojnie, ale rozwlekle","text":"Bez poganiania, owszem, ale całość rozciągnęła się na godziny."},
+  {"h":"w49-17-12","lang":"pl","stars":2,"title":"Przeciągane","text":"Za dużo spokoju, za mało tempa. Po dwóch godzinach nadal nic."}
+ ],
+ "18": [
+  {"h":"w49-18-11","lang":"pl","stars":3,"title":"Warunki jasne, tempo nie","text":"Regulamin przejrzysty, cennik widoczny, ale realizacja ciągnęła się długo."},
+  {"h":"w49-18-12","lang":"pl","stars":2,"title":"Drobny druk","text":"W cenniku pozycja dopisana po fakcie, musiałem dopłacać. Drobny druk."}
+ ],
+ "19": [
+  {"h":"w49-19-11","lang":"pl","stars":3,"title":"Powtórka z opóźnieniem","text":"Przy powtórce poszło szybciej, ale kod i tak dotarł po dwóch godzinach."},
+  {"h":"w49-19-12","lang":"pl","stars":2,"title":"Zgubione","text":"Zgłoszenie powtórki zniknęło, musiałem wypełniać wszystko od nowa."}
+ ],
+ "20": [
+  {"h":"w49-20-11","lang":"pl","stars":3,"title":"Dla rodziny nużące","text":"Przy dwóch osobach formularz się dłuży, a kody przyszły z opóźnieniem."},
+  {"h":"w49-20-12","lang":"pl","stars":2,"title":"Pomieszane","text":"Przy trzech osobach potwierdzenia się pomieszały, musiałem prostować."}
+ ],
+ "21": [
+  {"h":"w49-21-11","lang":"pl","stars":3,"title":"Kontakt szybki, reszta nie","text":"Odpowiedź przyszła w minutę, realizacja dopiero po dwóch godzinach."},
+  {"h":"w49-21-12","lang":"pl","stars":2,"title":"Najpierw cisza","text":"Pierwsza wiadomość przepadła, reakcja tylko po ponagleniu. Cisza."}
+ ],
+ "22": [
+  {"h":"w49-22-11","lang":"pl","stars":3,"title":"Zagęszczone","text":"Wszystko w jednym miejscu, ale przyciski blisko siebie i łatwo kliknąć obok."},
+  {"h":"w49-22-12","lang":"pl","stars":2,"title":"Kliknąłem obok","text":"Przez ciasny układ dwa razy kliknąłem nie to, co trzeba. Musiałem cofać."}
+ ],
+ "23": [
+  {"h":"w49-23-11","lang":"pl","stars":3,"title":"Wskazówka po czasie","text":"Podpowiedź była sensowna, ale przyszła po godzinie, gdy już zdążyłem się zniechęcić."},
+  {"h":"w49-23-12","lang":"pl","stars":2,"title":"Zgadywanie","text":"Dwa pola bez opisu, wpisywałem na czuja i jedno było błędne."}
+ ],
+ "24": [
+  {"h":"w49-24-11","lang":"pl","stars":3,"title":"Na telefonie ciasno","text":"Da się z komórki, ale przyciski są za blisko i łatwo trafić obok."},
+  {"h":"w49-24-12","lang":"pl","stars":2,"title":"Rozjeżdża się","text":"Przy powiększeniu układ się rozjeżdża, wypełnianie na telefonie to męka."}
+ ],
+ "29": [
+  {"h":"w49-29-11","lang":"pt","stars":3,"title":"Com reserva","text":"Pedí aqui e esperei o código mais do que disseram, chegou depois de insistir."},
+  {"h":"w49-29-12","lang":"pt","stars":2,"title":"Fraco","text":"Nenhum código, tive de escrever outra vez. Fraco."}
+ ],
+ "30": [
+  {"h":"w49-30-11","lang":"pt","stars":3,"title":"Médio","text":"A receita chegou, a confirmação só duas horas depois. Dá, nada mais."},
+  {"h":"w49-30-12","lang":"pt","stars":2,"title":"Meio","text":"O formulário caiu ao enviar e tive de recomeçar."}
+ ],
+ "31": [
+  {"h":"w49-31-11","lang":"pt","stars":3,"title":"Campo confuso","text":"No telemóvel deu, mas um campo era confuso e o código atrasou."},
+  {"h":"w49-31-12","lang":"pt","stars":2,"title":"Lento","text":"Esperei meio dia por resposta enquanto o tempo corria. Lento."}
+ ],
+ "32": [
+  {"h":"w49-32-11","lang":"pt","stars":3,"title":"Fundo bem, forma não","text":"A pergunta foi útil, mas a emissão arrastou-se durante horas."},
+  {"h":"w49-32-12","lang":"pt","stars":2,"title":"Penoso","text":"Perguntaram e depois silêncio. Algo chegou à noite. Penoso."}
+ ],
+ "33": [
+  {"h":"w49-33-11","lang":"pt","stars":3,"title":"Preço ok","text":"O preço era justo, o código só chegou depois de insistir."},
+  {"h":"w49-33-12","lang":"pt","stars":2,"title":"Chato","text":"Pagamento passou, depois erro e segunda tentativa."}
+ ],
+ "113": [
+  {"h":"w49-113-11","lang":"ro","stars":3,"title":"Cu rezerve","text":"Am comandat aici și am așteptat codul mai mult decât au spus, a venit după insistențe."},
+  {"h":"w49-113-12","lang":"ro","stars":2,"title":"Slab","text":"Codul nu a venit deloc, a trebuit să scriu din nou. Slab."}
+ ],
+ "114": [
+  {"h":"w49-114-11","lang":"ro","stars":3,"title":"Sfat scurt","text":"Sfatul a fost corect dar foarte scurt, iar emiterea a durat ore."},
+  {"h":"w49-114-12","lang":"ro","stars":2,"title":"Puțin util","text":"La a doua întrebare niciun răspuns, doar trimitere la medic."}
+ ],
+ "115": [
+  {"h":"w49-115-11","lang":"ro","stars":3,"title":"Cu rezerve","text":"Comandă aici și cod mai lent decât promis, a venit după un mesaj."},
+  {"h":"w49-115-12","lang":"ro","stars":2,"title":"Slab","text":"Niciun cod, a trebuit să refac cererea. Slab."}
+ ],
+ "116": [
+  {"h":"w49-116-11","lang":"ro","stars":3,"title":"Mediu","text":"Rețeta a venit, confirmarea doar după două ore. Merge, nu mai mult."},
+  {"h":"w49-116-12","lang":"ro","stars":2,"title":"Pe jumătate","text":"Formularul a căzut la trimitere și am luat-o de la capăt."}
+ ],
+ "117": [
+  {"h":"w49-117-11","lang":"ro","stars":3,"title":"Câmp neclar","text":"Pe telefon a mers, dar un câmp era neclar și codul a întârziat."},
+  {"h":"w49-117-12","lang":"ro","stars":2,"title":"Lent","text":"Am așteptat jumătate de zi un răspuns, timpul curgea. Lent."}
+ ],
+ "118": [
+  {"h":"w49-118-11","lang":"ro","stars":3,"title":"Cu rezerve","text":"Cerere și așteptare prea lungă a codului, venit după un memento."},
+  {"h":"w49-118-12","lang":"ro","stars":2,"title":"Slab","text":"Fără cod, a trebuit să refac tot. Slab."}
+ ],
+ "119": [
+  {"h":"w49-119-11","lang":"sk","stars":3,"title":"S vyhradou","text":"Objednal som tu a na kod som cakal dlhsie nez slubili, prisiel az po urgencii."},
+  {"h":"w49-119-12","lang":"sk","stars":2,"title":"Slabe","text":"Kod neprisiel vobec, musel som pisat znova. Slabe."}
+ ],
+ "120": [
+  {"h":"w49-120-11","lang":"sk","stars":3,"title":"Priemer","text":"Recept prisiel, potvrdenie az po dvoch hodinach. Ide to, viac nie."},
+  {"h":"w49-120-12","lang":"sk","stars":2,"title":"Na pol","text":"Formular spadol pri odoslani a musel som zacat odznova."}
+ ],
+ "75": [
+  {"h":"w49-75-11","lang":"sl","stars":3,"title":"S pridrzki","text":"Narocil sem tu in na kodo cakal dlje od obljubljenega, prisla je sele po opominu."},
+  {"h":"w49-75-12","lang":"sl","stars":2,"title":"Slabo","text":"Koda ni bilo, moral sem pisati znova. Slabo."}
+ ],
+ "76": [
+  {"h":"w49-76-11","lang":"sl","stars":3,"title":"Povprecno","text":"Recept je prisel, potrditev sele po dveh urah. Gre, vec ne."},
+  {"h":"w49-76-12","lang":"sl","stars":2,"title":"Na pol","text":"Obrazec se je sesul pri posiljanju, zacel sem znova."}
+ ],
+ "77": [
+  {"h":"w49-77-11","lang":"sl","stars":3,"title":"Kratek nasvet","text":"Nasvet je bil pravi, a zelo kratek, izdaja pa se je vlekla ure."},
+  {"h":"w49-77-12","lang":"sl","stars":2,"title":"Malo koristno","text":"Na drugo vprasanje ni bilo odgovora, samo napotitev k zdravniku."}
+ ],
+ "78": [
+  {"h":"w49-78-11","lang":"sl","stars":3,"title":"S pridrzki","text":"Narocilo in predolgo cakanje na kodo, prisla je po opominu."},
+  {"h":"w49-78-12","lang":"sl","stars":2,"title":"Slabo","text":"Nobene kode, moral sem ponoviti vlogo. Slabo."}
+ ],
+ "58": [
+  {"h":"w49-58-11","lang":"sv","stars":3,"title":"Med förbehåll","text":"Beställde här och väntade längre på koden än lovat, den kom efter en påminnelse."},
+  {"h":"w49-58-12","lang":"sv","stars":2,"title":"Svagt","text":"Ingen kod alls, jag fick skriva igen. Svagt."}
+ ],
+ "59": [
+  {"h":"w49-59-11","lang":"sv","stars":3,"title":"Medel","text":"Receptet kom, bekräftelsen först efter två timmar. Det går, inte mer."},
+  {"h":"w49-59-12","lang":"sv","stars":2,"title":"Halvt","text":"Formuläret kollapsade vid skick och jag fick börja om."}
+ ],
+ "60": [
+  {"h":"w49-60-11","lang":"sv","stars":3,"title":"Kort råd","text":"Rådet var rätt men mycket kort, och handläggningen drog ut på timmar."},
+  {"h":"w49-60-12","lang":"sv","stars":2,"title":"Föga hjälpsamt","text":"På andra frågan kom inget svar, bara en hänvisning till vårdcentralen."}
+ ],
+ "61": [
+  {"h":"w49-61-11","lang":"sv","stars":3,"title":"Ett fält otydligt","text":"I telefonen gick det, men ett fält var otydligt och koden dröjde."},
+  {"h":"w49-61-12","lang":"sv","stars":2,"title":"Trögt","text":"Väntade en halv dag på svar medan tiden gick. Trögt."}
+ ]
+}
