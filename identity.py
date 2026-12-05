@@ -96,3 +96,42 @@ def build(target_nr, market, avoid=(), banned_names=()):
         "canvas_hash": None,
         "ip": None,
     }
+
+
+def restore(row, market):
+    """Odtwarza tożsamość z bazy, żeby wrócić na to samo konto po dniach."""
+    seed = row["seed"]
+    rnd = _rnd_for(seed)
+    dev = devices.build(rnd)
+    h = hashlib.sha256(seed.encode()).hexdigest()
+    cs = row["canvas_seed"]
+    if cs is None:
+        cs = int(h[8:16], 16) % 2**31
+    vp = (dev["screen"][0], dev["screen"][1] - 40)
+    surowy = row["viewport"] or ""
+    if "x" in surowy:
+        try:
+            w, hh = surowy.lower().split("x", 1)
+            vp = (int(w), int(hh))
+        except Exception:
+            pass
+    return {
+        "id": seed,
+        "seed": seed,
+        "target_nr": row["target_nr"],
+        "device": dev,
+        "cc": market["cc"],
+        "tz": market["tz"],
+        "locale": market["locale"],
+        "lang": market["lang"],
+        "name": row["name"] if "name" in row.keys() else "",
+        "canvas_seed": cs,
+        "audio_seed": int(h[16:24], 16) % 2**31,
+        "viewport": vp,
+        "ua": None,
+        "email": row["email"],
+        "email_domain": row["email_domain"],
+        "canvas_hash": row["canvas_hash"],
+        "ip": None,
+        "mail_kind": "pool",
+    }

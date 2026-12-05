@@ -2,9 +2,9 @@ import asyncio
 import random
 import secrets
 import shutil
+from datetime import datetime, timedelta, timezone
 
-import browser, config, content, db, fp_inject, outbox, unique_log
-from identity import build
+import browser, config, content, db, fp_inject, identity, outbox, unique_log
 from ip_pool import IpDrift
 from mailbox import MailPoolEmpty, MailTimeout, Mailbox
 from targets import MARKETS
@@ -27,14 +27,190 @@ def next_market(target):
     return MARKETS["BE_NL"], "BE_NL"
 
 
+def _profil(ident):
+    return config.PROFILE_DIR + "/" + ident["id"]
+
+
+async def _body(target, rnd):
+    body = content.pick(target, db.seen(), db.recent_stars(target["nr"]), rnd)
+    if not body.get("days_back"):
+        body["days_back"] = rnd.randint(*config.EXP_DAYS)
+    if "incentivized" not in body:
+        body["incentivized"] = rnd.random() < config.INCENTIVE_P
+    return body
+
+
+async def _wypelnij(page, target, ident, lease, body):
+    await browser.open_evaluate(page, target)
+    await browser.assert_target(page, target)
+    await browser.fill_review(page, body.get("stars") or content.stars(), body,
+                              body["days_back"], body["incentivized"])
+    await lease.confirm()
+
+
+async def warm_one(target, pool, attempt=0):
+    """Zakłada konto i zostawia je na dwa, trzy dni. Zwraca True, gdy założone."""
+    market, market_key = next_market(target)
+    if db.warm_pending(market["cc"]) >= config.WARM_TARGET:
+        return False
+
+    hist = db.last_identities(target["nr"], 5)
+    avoid = {r["device_id"] for r in hist}
+    forbidden = {r["asn"] for r in hist}
+    forbidden_domains = {r["email_domain"] for r in hist}
+
+    ident = identity.build(target["nr"], market, avoid, db.names_on_target(target["nr"]))
+    lease = await pool.acquire(ident["cc"], ident["id"], forbidden,
+                               target.get("fallback_cc", ()))
+    ident["ip"] = lease.ip
+    box = Mailbox(proxy=lease.url)
+    ctx = None
+    code_task = None
+    ok = False
+    try:
+        await box.create(forbidden=forbidden_domains)
+        ident["email"] = box.address
+        ident["email_domain"] = box.address.split("@", 1)[1].lower()
+        ident["mail_kind"] = box.provider
+
+        try:
+            db.assert_fresh(target["nr"], ident, lease)
+        except db.Stale as e:
+            if attempt < 3:
+                await pool.burn(lease)
+                await box.close()
+                return await warm_one(target, pool, attempt + 1)
+            raise
+
+        ctx = await browser.launch(ident, lease)
+        page = ctx.pages[0]
+        code_task = asyncio.create_task(box.wait_code())
+        await browser.signup(page, ident, code_task)
+        dni = _rnd().randint(*config.WARM_AGE_DAYS)
+        gotowe = (datetime.now(timezone.utc) + timedelta(days=dni)).isoformat()
+        db.save_identity(ident, state="warm", ready_at=gotowe)
+        ok = True
+        print("   [warm] konto na", dni, "dni", target["nr"], ident["email_domain"])
+        return True
+    finally:
+        if code_task and not code_task.done():
+            code_task.cancel()
+        if ctx:
+            try:
+                await ctx.close()
+            except Exception:
+                pass
+        try:
+            await pool.burn(lease)
+        except Exception:
+            pass
+        try:
+            await box.close()
+        except Exception:
+            pass
+        if not ok:
+            shutil.rmtree(_profil(ident), ignore_errors=True)
+
+
+async def _one_warm(target, pool, row, market, market_key):
+    ident = identity.restore(row, market)
+    forbidden = {r["asn"] for r in db.last_identities(target["nr"], 5)}
+    lease = await pool.acquire(ident["cc"], ident["id"], forbidden,
+                               target.get("fallback_cc", ()))
+    ident["ip"] = lease.ip
+    ctx = None
+    oid = None
+    body = None
+    try:
+        ctx = await browser.launch(ident, lease)
+        page = ctx.pages[0]
+        await browser.open_evaluate(page, target)
+
+        if await page.locator("textarea").count() == 0:
+            await browser.dismiss_consent(page)
+            if await page.locator("textarea").count() == 0:
+                db.warm_drop(ident["id"], "dead")
+                raise RetryNewIdentity
+
+        body = await _body(target, _rnd())
+        oid = outbox.start(ident, target, lease, body, market_key)
+        await browser.assert_target(page, target)
+        await browser.fill_review(page, body.get("stars") or content.stars(), body,
+                                  body["days_back"], body["incentivized"])
+        await lease.confirm()
+        if config.DRYRUN:
+            outbox.finish(oid, "pending", "dryrun")
+            return None
+        url = await browser.submit(page)
+        pid = db.note_posted(target["nr"], body, url)
+        outbox.finish(oid, "done", review_url=url, post_id=pid)
+        db.record_identity(target["nr"], ident, lease, market_key)
+        db.warm_drop(ident["id"], "used")
+        print("   [warm] uzyte konto wieku",
+              round(db.warm_age_days(ident["id"]), 1), "dni")
+        try:
+            await asyncio.to_thread(unique_log.bump, target["domain"], 1)
+        except Exception as e:
+            print("   [licznik]", type(e).__name__, str(e)[:120])
+        return url
+    except IpDrift:
+        if oid: outbox.finish(oid, "geo_fail", "ip drift")
+        raise RetryNewIdentity
+    except MailTimeout:
+        if oid: outbox.finish(oid, "mail_timeout", "brak kodu")
+        raise RetryNewIdentity
+    except fp_inject.FpMismatch as e:
+        if oid: outbox.finish(oid, "geo_fail", "fp: " + str(e))
+        raise RetryNewIdentity
+    except browser.LeakError as e:
+        if oid: outbox.finish(oid, "geo_fail", "leak: " + str(e))
+        raise RetryNewIdentity
+    except browser.WrongTarget as e:
+        if oid: outbox.finish(oid, "wrong_target", str(e)[:180])
+        raise RetryNewIdentity
+    except browser.Captcha:
+        if oid: outbox.finish(oid, "captcha")
+        raise
+    except Exception as e:
+        if oid: outbox.finish(oid, "submit_fail", str(e)[:200])
+        raise
+    finally:
+        if ctx:
+            try:
+                await ctx.close()
+            except Exception:
+                pass
+        try:
+            await pool.burn(lease)
+        except Exception:
+            pass
+        shutil.rmtree(_profil(ident), ignore_errors=True)
+
+
 async def one_review(target, pool, attempt=0):
+    if config.WARM:
+        row = db.warm_ready(target["market"]["cc"])
+        if row is None and target["market_key"] == "BE":
+            row = db.warm_ready(MARKETS["BE_NL"]["cc"])
+        if row is not None:
+            market = target["market"]
+            klucz = target["market_key"]
+            try:
+                return await _one_warm(target, pool, row, market, klucz)
+            except RetryNewIdentity:
+                if attempt < 2:
+                    return await one_review(target, pool, attempt + 1)
+                raise
+            except content.ContentExhausted:
+                raise
+
     market, market_key = next_market(target)
     hist = db.last_identities(target["nr"], 5)
     avoid = {r["device_id"] for r in hist}
     forbidden = {r["asn"] for r in hist}
     forbidden_domains = {r["email_domain"] for r in hist}
 
-    ident = build(target["nr"], market, avoid, db.names_on_target(target["nr"]))
+    ident = identity.build(target["nr"], market, avoid, db.names_on_target(target["nr"]))
     lease = await pool.acquire(ident["cc"], ident["id"], forbidden,
                                target.get("fallback_cc", ()))
     ident["ip"] = lease.ip
@@ -59,11 +235,7 @@ async def one_review(target, pool, attempt=0):
             raise
 
         db.save_identity(ident)
-        body = content.pick(target, db.seen(), _rnd())
-        if not body.get("days_back"):
-            body["days_back"] = _rnd().randint(*config.EXP_DAYS)
-        if "incentivized" not in body:
-            body["incentivized"] = _rnd().random() < config.INCENTIVE_P
+        body = await _body(target, _rnd())
         oid = outbox.start(ident, target, lease, body, market_key)
 
         ctx = await browser.launch(ident, lease)
@@ -134,4 +306,4 @@ async def one_review(target, pool, attempt=0):
             await box.close()
         except Exception:
             pass
-        shutil.rmtree(config.PROFILE_DIR + "/" + ident["id"], ignore_errors=True)
+        shutil.rmtree(_profil(ident), ignore_errors=True)

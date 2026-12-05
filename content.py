@@ -5,15 +5,19 @@ import zlib
 
 import config
 
-BANDS = (("s", 25), ("m", 75))
-STAR_W = ((5, 70), (4, 22), (3, 6), (2, 2))
-S_MAX = 12
+BANDS = (("s", 40), ("m", 999))
+STAR_W = ((5, 83), (4, 11), (3, 6))
+S_MAX = 40
 JACCARD = 0.55
 
 WORD_RE = re.compile(r"[\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+")
 
 
 class ContentExhausted(Exception):
+    pass
+
+
+class WrongLanguage(Exception):
     pass
 
 
@@ -51,10 +55,12 @@ def unique(text, seen):
     o = open5(text)
     s = set(sig(text))
     for v in seen.values():
-        if v["open5"] == o:
+        if not isinstance(v, dict):
+            continue
+        if v.get("open5") == o:
             return False
         try:
-            other = set(json.loads(v["sig"]))
+            other = set(v.get("sig") or [])
         except Exception:
             continue
         if not s or not other:
@@ -69,25 +75,38 @@ def stars(rnd=None):
     return rnd.choices([s for s, _ in STAR_W], weights=[w for _, w in STAR_W])[0]
 
 
-def pick(target, seen, rnd=None):
+def _wybierz(tier, rnd):
+    c = dict(rnd.choice(tier))
+    c["sig"] = sig(c["text"])
+    c["open5"] = open5(c["text"])
+    return c
+
+
+def pick(target, seen, recent=None, rnd=None):
+    """recent to gwiazdki z ostatnich dni na tej domenie."""
     rnd = rnd or random
-    pool = [c for c in BANK.get(str(target["nr"]), []) if c["h"] not in seen]
+    want_lang = (target.get("market") or {}).get("lang")
+    wpisy = BANK.get(str(target["nr"]), [])
+    if not wpisy:
+        raise ContentExhausted(target["nr"])
+
+    if want_lang and any(c.get("lang") for c in wpisy):
+        wpisy = [c for c in wpisy if c.get("lang") == want_lang]
+        if not wpisy:
+            raise WrongLanguage(str(target["nr"]) + " " + str(want_lang))
+
+    pool = [c for c in wpisy if c["h"] not in seen and unique(c["text"], seen)]
+    if not pool:
+        pool = [c for c in wpisy if c["h"] not in seen]
     if not pool:
         raise ContentExhausted(target["nr"])
 
     star = stars(rnd)
-    want = rnd.choices([b for b, _ in BANDS], weights=[w for _, w in BANDS])[0]
+    if recent is not None and len(recent) >= 2 and 4 not in recent:
+        star = 4
 
-    for want_star, want_band in ((star, want), (star, None), (None, want), (None, None)):
-        tier = [c for c in pool
-                if (want_star is None or c.get("stars") == want_star)
-                and (want_band is None or band(c["text"]) == want_band)]
+    for want_star in (star, 4, None):
+        tier = [c for c in pool if want_star is None or c.get("stars") == want_star]
         if tier:
-            c = dict(rnd.choice(tier))
-            c["sig"] = json.dumps(sig(c["text"]))
-            c["open5"] = open5(c["text"])
-            return c
-    c = dict(rnd.choice(pool))
-    c["sig"] = json.dumps(sig(c["text"]))
-    c["open5"] = open5(c["text"])
-    return c
+            return _wybierz(tier, rnd)
+    return _wybierz(pool, rnd)

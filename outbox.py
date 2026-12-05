@@ -2,10 +2,14 @@
 """Kolejka wpisow do arkusza. Flow pisze tutaj, flusher przenosi do arkusza."""
 import asyncio
 import json
+import os
+import time
 from datetime import datetime
 
 import db
 from sheets_log import SheetLog
+
+LOCK = "data/sheet.lock"
 
 
 def _v(o, k, d=""):
@@ -19,23 +23,56 @@ def _now():
     return n.strftime("%Y-%m-%d"), n.strftime("%H:%M")
 
 
+def _lock(timeout=20.0):
+    os.makedirs("data", exist_ok=True)
+    koniec = time.time() + timeout
+    while True:
+        try:
+            os.close(os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            return
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(LOCK) > 180:
+                    os.remove(LOCK)
+                    continue
+            except Exception:
+                pass
+            if time.time() > koniec:
+                raise RuntimeError("blokada arkusza")
+            time.sleep(0.2)
+
+
+def _unlock():
+    try:
+        os.remove(LOCK)
+    except Exception:
+        pass
+
+
 def push(oid):
-    """Natychmiastowe wypchniecie jednego wpisu. Blokuje, wolaj z to_thread."""
+    """Wypchniecie jednego wpisu. Blokuje, wolaj z to_thread."""
     row = db.conn().execute("SELECT * FROM outbox WHERE id=?", (oid,)).fetchone()
     if not row:
         return
     p = json.loads(row["payload"])
     log = SheetLog()
-    rownum = row["rownum"]
-    if rownum is None:
-        rownum = log.start(p)
-        db.conn().execute("UPDATE outbox SET rownum=? WHERE id=?", (rownum, oid))
-        db.conn().commit()
-    log.finish(rownum, p.get("status", "pending"), p.get("error", ""),
-               p.get("review_url", ""))
-    if p.get("status", "pending") != "pending":
-        db.conn().execute("UPDATE outbox SET status='sent' WHERE id=?", (oid,))
-        db.conn().commit()
+    _lock()
+    try:
+        row = db.conn().execute("SELECT * FROM outbox WHERE id=?", (oid,)).fetchone()
+        if not row:
+            return
+        rownum = row["rownum"]
+        if rownum is None:
+            rownum = log.start(p)
+            db.conn().execute("UPDATE outbox SET rownum=? WHERE id=?", (rownum, oid))
+            db.conn().commit()
+        log.finish(rownum, p.get("status", "pending"), p.get("error", ""),
+                   p.get("review_url", ""))
+        if p.get("status", "pending") != "pending":
+            db.conn().execute("UPDATE outbox SET status='sent' WHERE id=?", (oid,))
+            db.conn().commit()
+    finally:
+        _unlock()
 
 
 def start(ident, target, lease, body=None, market_key=""):
@@ -111,22 +148,10 @@ async def flush(stop):
                 continue
 
         rows = db.conn().execute(
-            "SELECT * FROM outbox WHERE status='queued' ORDER BY id LIMIT 20").fetchall()
+            "SELECT id FROM outbox WHERE status='queued' ORDER BY id LIMIT 20").fetchall()
         for row in rows:
-            p = json.loads(row["payload"])
             try:
-                rownum = row["rownum"]
-                if rownum is None:
-                    rownum = await asyncio.to_thread(log.start, p)
-                    db.conn().execute("UPDATE outbox SET rownum=? WHERE id=?",
-                                      (rownum, row["id"]))
-                    db.conn().commit()
-                await asyncio.to_thread(log.finish, rownum, p.get("status", "done"),
-                                        p.get("error", ""), p.get("review_url", ""))
-                if p.get("status", "pending") != "pending":
-                    db.conn().execute("UPDATE outbox SET status='sent' WHERE id=?",
-                                      (row["id"],))
-                    db.conn().commit()
+                await asyncio.to_thread(push, row["id"])
             except Exception as e:
                 print("[sheet] wiersz", row["id"], type(e).__name__, str(e)[:160])
                 db.conn().execute(

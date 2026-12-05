@@ -252,7 +252,7 @@ async def assert_target(page, target):
     raise WrongTarget("strona nie potwierdza " + want + ", URL: " + page.url)
 
 
-async def launch(ident, lease):
+async def _launch(ident, lease):
     p = await playwright()
     dev = ident["device"]
     major = await chrome_major()
@@ -811,3 +811,25 @@ async def submit(page):
     await _snap(page, "11-settled")
 
     return href or page.url
+
+
+def reset_driver():
+    global _p, _major
+    _p = None
+    _major = None
+
+
+async def launch(ident, lease):
+    """Uruchamia kontekst, po smierci sterownika podnosi go jeszcze raz."""
+    for proba in range(2):
+        try:
+            return await _launch(ident, lease)
+        except Exception as e:
+            tekst = str(e)
+            trup = ("Connection closed" in tekst or "Target closed" in tekst
+                    or "socket.send() raised exception" in tekst)
+            if proba == 1 or not trup:
+                raise
+            print("   [driver] restart po:", tekst[:90])
+            reset_driver()
+            await asyncio.sleep(3)

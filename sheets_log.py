@@ -23,7 +23,16 @@ class SheetLog:
             .worksheet(tab or config.LOG_TAB)
 
     def _next_row(self):
-        return max(len(self.ws.col_values(1)) + 1, config.FIRST_ROW)
+        vals = self.ws.get_all_values()
+        ostatni = len(vals)
+        try:
+            import db
+            r = db.conn().execute("SELECT MAX(rownum) m FROM outbox").fetchone()
+            if r and r["m"]:
+                ostatni = max(ostatni, r["m"])
+        except Exception:
+            pass
+        return max(ostatni + 1, config.FIRST_ROW)
 
     def start(self, p):
         row = self._next_row()

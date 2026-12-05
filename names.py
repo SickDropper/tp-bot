@@ -1,8 +1,22 @@
 FIRST = {
     "pl": [("Anna", "f"), ("Katarzyna", "f"), ("Magdalena", "f"),
-           ("Agnieszka", "f"), ("Ewa", "f"), ("Joanna", "f"),
-           ("Marek", "m"), ("Piotr", "m"), ("Tomasz", "m"),
-           ("Michał", "m"), ("Paweł", "m"), ("Krzysztof", "m")],
+           ("Agnieszka", "f"), ("Ewa", "f"), ("Joanna", "f"), ("Monika", "f"),
+           ("Aleksandra", "f"), ("Karolina", "f"), ("Natalia", "f"),
+           ("Justyna", "f"), ("Beata", "f"), ("Dorota", "f"), ("Renata", "f"),
+           ("Sylwia", "f"), ("Iwona", "f"), ("Małgorzata", "f"),
+           ("Barbara", "f"), ("Krystyna", "f"), ("Halina", "f"),
+           ("Urszula", "f"), ("Jolanta", "f"), ("Elżbieta", "f"),
+           ("Grażyna", "f"), ("Bożena", "f"), ("Aneta", "f"), ("Izabela", "f"),
+           ("Paulina", "f"), ("Marta", "f"), ("Kinga", "f"), ("Wioletta", "f"),
+           ("Alicja", "f"), ("Danuta", "f"), ("Teresa", "f"), ("Sabina", "f"),
+           ("Marek", "m"), ("Piotr", "m"), ("Tomasz", "m"), ("Michał", "m"),
+           ("Paweł", "m"), ("Krzysztof", "m"), ("Andrzej", "m"), ("Jan", "m"),
+           ("Stanisław", "m"), ("Zbigniew", "m"), ("Ryszard", "m"),
+           ("Dariusz", "m"), ("Mariusz", "m"), ("Grzegorz", "m"), ("Rafał", "m"),
+           ("Adam", "m"), ("Łukasz", "m"), ("Jakub", "m"), ("Mateusz", "m"),
+           ("Bartosz", "m"), ("Damian", "m"), ("Sebastian", "m"), ("Artur", "m"),
+           ("Robert", "m"), ("Jacek", "m"), ("Wojciech", "m"), ("Sławomir", "m"),
+           ("Przemysław", "m"), ("Kamil", "m"), ("Maciej", "m"), ("Marcin", "m")],
     "de": [("Sabine", "f"), ("Julia", "f"), ("Nicole", "f"),
            ("Katharina", "f"), ("Lisa", "f"), ("Michael", "m"),
            ("Stefan", "m"), ("Andreas", "m"), ("Thomas", "m"), ("Daniel", "m")],
@@ -47,10 +61,28 @@ FIRST = {
 }
 
 LAST = {
-    "pl": {"f": ["Kowalska", "Nowak", "Wiśniewska", "Wójcik", "Kamińska",
-                 "Lewandowska", "Zielińska", "Szymańska", "Dąbrowska", "Kaczmarek"],
-           "m": ["Kowalski", "Nowak", "Wiśniewski", "Wójcik", "Kamiński",
-                 "Lewandowski", "Zieliński", "Szymański", "Dąbrowski", "Kaczmarek"]},
+    "pl": {"f": ["Kowalska", "Nowak", "Wiśniewska", "Wójcik", "Kowalczyk",
+                 "Kamińska", "Lewandowska", "Zielińska", "Szymańska", "Woźniak",
+                 "Dąbrowska", "Kozłowska", "Jankowska", "Mazur", "Wojciechowska",
+                 "Kwiatkowska", "Krawczyk", "Kaczmarek", "Piotrowska",
+                 "Grabowska", "Nowakowska", "Pawłowska", "Michalska",
+                 "Nowicka", "Adamczyk", "Dudek", "Zając", "Wieczorek",
+                 "Jabłońska", "Król", "Majewska", "Olszewska", "Jaworska",
+                 "Wróbel", "Malinowska", "Pawlak", "Witkowska", "Walczak",
+                 "Stępień", "Górska", "Rutkowska", "Michalak", "Sikora",
+                 "Ostrowska", "Baran", "Duda", "Szewczyk", "Tomaszewska",
+                 "Pietrzak", "Marciniak"],
+           "m": ["Kowalski", "Nowak", "Wiśniewski", "Wójcik", "Kowalczyk",
+                 "Kamiński", "Lewandowski", "Zieliński", "Szymański", "Woźniak",
+                 "Dąbrowski", "Kozłowski", "Jankowski", "Mazur", "Wojciechowski",
+                 "Kwiatkowski", "Krawczyk", "Kaczmarek", "Piotrowski",
+                 "Grabowski", "Nowakowski", "Pawłowski", "Michalski",
+                 "Nowicki", "Adamczyk", "Dudek", "Zając", "Wieczorek",
+                 "Jabłoński", "Król", "Majewski", "Olszewski", "Jaworski",
+                 "Wróbel", "Malinowski", "Pawlak", "Witkowski", "Walczak",
+                 "Stępień", "Górski", "Rutkowski", "Michalak", "Sikora",
+                 "Ostrowski", "Baran", "Duda", "Szewczyk", "Tomaszewski",
+                 "Pietrzak", "Marciniak"]},
     "de": {"f": ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer"],
            "m": ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer"]},
     "pt": {"f": ["Silva", "Santos", "Ferreira", "Pereira", "Costa", "Oliveira"],
@@ -98,4 +130,9 @@ def pick(lang, rnd):
     lang = lang if lang in FIRST else "en"
     name, gender = rnd.choice(FIRST[lang])
     last = rnd.choice(LAST[lang][gender])
-    return name + " " + last[0] + "." if rnd.random() < 0.5 else name + " " + last
+    los = rnd.random()
+    if los < 0.3:
+        return name + " " + last
+    if los < 0.85:
+        return name + " " + last[0] + "."
+    return name

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import asyncio, email, imaplib, json, random, re, secrets, string
+import asyncio, email, imaplib, json, os, random, re, secrets, string, time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -63,10 +63,23 @@ def _rand_local(n=12):
     return "".join(secrets.choice(ALPHABET) for _ in range(n))
 
 
+def _zapis(path, dane):
+    p = Path(path)
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(dane, ensure_ascii=False, indent=2), "utf-8")
+    os.replace(tmp, p)
+
+
 def _read_json(path):
     txt = Path(path).read_text(encoding="utf-8-sig", errors="replace")
     txt = re.sub(r",(\s*[}\]]\s*)", r"\1", txt)
-    data = json.loads(txt)
+    try:
+        data = json.loads(txt)
+    except json.JSONDecodeError:
+        time.sleep(0.3)
+        txt = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+        txt = re.sub(r",(\s*[}\]]\s*)", r"\1", txt)
+        data = json.loads(txt)
     if isinstance(data, dict):
         for v in data.values():
             if isinstance(v, list):
@@ -151,11 +164,16 @@ def _pool_pick(forbidden=()):
 
 def _pool_mark(acc, pole):
     path = _pool_path()
-    konta = json.loads(path.read_text("utf-8"))
-    for a in konta:
-        if a["email"] == acc["email"]:
-            a[pole] = datetime.now(timezone.utc).isoformat()
-    path.write_text(json.dumps(konta, ensure_ascii=False, indent=2), "utf-8")
+    for _ in range(3):
+        konta = _read_json(path)
+        for a in konta:
+            if a.get("email") == acc.get("email"):
+                a[pole] = datetime.now(timezone.utc).isoformat()
+        try:
+            _zapis(path, konta)
+            return
+        except Exception:
+            time.sleep(0.2)
 
 
 class Mailbox:
@@ -471,9 +489,9 @@ def release(email):
     path = _pool_path()
     if not path.exists():
         return
-    konta = json.loads(path.read_text("utf-8"))
+    konta = _read_json(path)
     for a in konta:
-        if a["email"].lower() == email.lower():
+        if str(a.get("email", "")).lower() == email.lower():
             a.pop("used_at", None)
             a.pop("failed_at", None)
     path.write_text(json.dumps(konta, ensure_ascii=False, indent=2), "utf-8")

@@ -1,13 +1,15 @@
 import json, os, random, sqlite3
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
+import config
 from config import DB_PATH
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS identities (
   id TEXT PRIMARY KEY, target_nr INTEGER, cc TEXT, device_id TEXT,
   seed TEXT, canvas_seed INTEGER, canvas_hash TEXT, ip TEXT, email TEXT,
-  email_domain TEXT,
+  email_domain TEXT, viewport TEXT, ready_at TEXT,
   state TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS leases (
   ip TEXT PRIMARY KEY, country TEXT NOT NULL, asn TEXT NOT NULL,
@@ -27,14 +29,14 @@ CREATE TABLE IF NOT EXISTS quarantine (
 CREATE TABLE IF NOT EXISTS reviews (
   id INTEGER PRIMARY KEY, nr INTEGER NOT NULL, done_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS posts (
-  id INTEGER PRIMARY KEY, nr INTEGER NOT NULL, h TEXT NOT NULL,
+  id INTEGER PRIMARY KEY, nr INTEGER NOT NULL, h TEXT NOT NULL, stars INTEGER,
   url TEXT, at TEXT NOT NULL, check_at TEXT NOT NULL, checked_at TEXT,
   state TEXT NOT NULL DEFAULT 'posted'
   CHECK (state IN ('posted','visible','deleted','gone')));
 CREATE TABLE IF NOT EXISTS targets_state (
   nr INTEGER PRIMARY KEY, cap INTEGER NOT NULL DEFAULT 10,
   done_count INTEGER NOT NULL DEFAULT 0,
-  posted_count INTEGER NOT NULL DEFAULT 0,
+  posted_count INTEGER NOT NULL DEFAULT 0, hour_pref INTEGER,
   last_done_at TEXT, next_due_at TEXT NOT NULL,
   week_start TEXT, done_week INTEGER DEFAULT 0,
   state TEXT NOT NULL DEFAULT 'active'
@@ -81,13 +83,20 @@ def _migrate(c):
         print("migracja: reviews -> id")
     _add_col(c, "identities", "email_domain", "TEXT")
     _add_col(c, "identities", "canvas_seed", "INTEGER")
+    _add_col(c, "identities", "viewport", "TEXT")
+    _add_col(c, "identities", "ready_at", "TEXT")
     _add_col(c, "leases", "country_actual", "TEXT")
     _add_col(c, "outbox", "rownum", "INTEGER")
+    _add_col(c, "posts", "stars", "INTEGER")
     _add_col(c, "targets_state", "last_done_at", "TEXT")
     _add_col(c, "targets_state", "cap", "INTEGER DEFAULT 10")
     _add_col(c, "targets_state", "posted_count", "INTEGER DEFAULT 0")
     _add_col(c, "targets_state", "week_start", "TEXT")
     _add_col(c, "targets_state", "done_week", "INTEGER DEFAULT 0")
+    _add_col(c, "targets_state", "hour_pref", "INTEGER")
+    c.execute("CREATE INDEX IF NOT EXISTS ix_ident_warm"
+              " ON identities(state, cc, ready_at)")
+    c.commit()
 
 
 def conn():
@@ -109,7 +118,11 @@ def ip_seen(ip):
     return conn().execute("SELECT 1 FROM leases WHERE ip=?", (ip,)).fetchone() is not None
 
 
-def canvas_seen(h):
+def canvas_seen(h, skip=None):
+    if skip:
+        return conn().execute(
+            "SELECT 1 FROM identities WHERE canvas_hash=? AND id<>?",
+            (h, skip)).fetchone() is not None
     return conn().execute("SELECT 1 FROM identities WHERE canvas_hash=?",
                           (h,)).fetchone() is not None
 
@@ -153,14 +166,58 @@ def last_asns(cc, window=3):
     return [r["asn"] for r in rows]
 
 
-def save_identity(i):
+def save_identity(i, state="new", ready_at=None):
+    vp = i.get("viewport") or (0, 0)
     conn().execute(
-        "INSERT INTO identities(id,target_nr,cc,device_id,seed,canvas_hash,canvas_seed,"
-        "ip,email,email_domain,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO identities(id,target_nr,cc,device_id,seed,canvas_hash,"
+        "canvas_seed,viewport,ip,email,email_domain,state,ready_at,created_at)"
+        " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (i["id"], i["target_nr"], i["cc"], i["device"]["id"], i["seed"],
-         i.get("canvas_hash"), i.get("canvas_seed"), i.get("ip"), i.get("email"),
-         i.get("email_domain"), now()))
+         i.get("canvas_hash"), i.get("canvas_seed"),
+         str(vp[0]) + "x" + str(vp[1]), i.get("ip"), i.get("email"),
+         i.get("email_domain"), state, ready_at, now()))
     conn().commit()
+
+
+def warm_pending(cc):
+    return conn().execute(
+        "SELECT COUNT(*) c FROM identities WHERE state='warm' AND cc=?",
+        (cc,)).fetchone()["c"]
+
+
+def warm_ready(cc):
+    return conn().execute(
+        "SELECT * FROM identities WHERE state='warm' AND cc=? AND ready_at<=?"
+        " ORDER BY ready_at LIMIT 1", (cc, now())).fetchone()
+
+
+def warm_age_days(ident_id):
+    r = conn().execute("SELECT created_at FROM identities WHERE id=?",
+                       (ident_id,)).fetchone()
+    if not r:
+        return 0.0
+    try:
+        t = datetime.fromisoformat(r["created_at"])
+    except Exception:
+        return 0.0
+    return (datetime.now(timezone.utc) - t).total_seconds() / 86400
+
+
+def warm_drop(ident_id, state="dead"):
+    conn().execute("UPDATE identities SET state=? WHERE id=?", (state, ident_id))
+    conn().commit()
+
+
+def prune_warm(keep_days=10):
+    cut = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
+    rows = conn().execute(
+        "SELECT id FROM identities WHERE state='warm' AND created_at<?",
+        (cut,)).fetchall()
+    ids = [r["id"] for r in rows]
+    for i in ids:
+        conn().execute("UPDATE identities SET state='dead' WHERE id=?", (i,))
+    conn().commit()
+    return ids
 
 
 def all_hashes():
@@ -168,8 +225,13 @@ def all_hashes():
 
 
 def seen():
-    return {r["h"]: json.loads(r["sig"] or "[]")
-            for r in conn().execute("SELECT h, sig FROM seen")}
+    out = {}
+    for r in conn().execute("SELECT h, sig, open5 FROM seen"):
+        try:
+            out[r["h"]] = {"sig": json.loads(r["sig"] or "[]"), "open5": r["open5"]}
+        except Exception:
+            out[r["h"]] = {"sig": [], "open5": r["open5"]}
+    return out
 
 
 def mark_seen(h, sig, open5, nr):
@@ -192,6 +254,13 @@ def drop_hash(target, h):
 def used_hashes(target):
     return {r["h"] for r in conn().execute("SELECT h FROM hashes WHERE target=?",
                                            (target,))}
+
+
+def recent_stars(nr, days=7):
+    cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    return [r["stars"] for r in conn().execute(
+        "SELECT stars FROM posts WHERE nr=? AND at>=? AND state<>'deleted'",
+        (nr, cut)) if r["stars"]]
 
 
 def done_today():
@@ -227,14 +296,18 @@ def quarantine(nr, hours=48):
 
 
 def seed(targets):
+    lo, hi = config.QUIET
     for t in targets:
         offset = 0 if t.get("core") else random.randint(0, 30)
         conn().execute(
-            "INSERT OR IGNORE INTO targets_state(nr,cap,next_due_at) VALUES(?,?,?)",
+            "INSERT OR IGNORE INTO targets_state(nr,cap,next_due_at,hour_pref)"
+            " VALUES(?,?,?,?)",
             (t["nr"], t.get("cap", 10),
-             (datetime.now(timezone.utc) + timedelta(days=offset)).isoformat()))
-        conn().execute("UPDATE targets_state SET cap=? WHERE nr=?",
-                       (t.get("cap", 10), t["nr"]))
+             (datetime.now(timezone.utc) + timedelta(days=offset)).isoformat(),
+             random.randint(lo, max(lo, hi - 1))))
+        conn().execute("UPDATE targets_state SET cap=?, hour_pref=COALESCE(hour_pref,?)"
+                       " WHERE nr=?", (t.get("cap", 10), random.randint(lo, max(lo, hi - 1)),
+                                       t["nr"]))
     conn().commit()
 
 
@@ -278,10 +351,24 @@ def due_targets(targets, limit=5):
               " AND nr IN (SELECT target FROM quarantine WHERE until<=?)", (now(),))
     c.commit()
     rows = c.execute(
-        "SELECT nr FROM targets_state WHERE state='active' AND next_due_at<=?"
-        " ORDER BY next_due_at LIMIT ?", (now(), limit)).fetchall()
-    due = {r["nr"] for r in rows}
-    return [t for t in targets if t["nr"] in due]
+        "SELECT nr, hour_pref FROM targets_state WHERE state='active'"
+        " AND next_due_at<=? ORDER BY next_due_at LIMIT ?",
+        (now(), limit * 4)).fetchall()
+    by_nr = {t["nr"]: t for t in targets}
+    blisko = []
+    for r in rows:
+        t = by_nr.get(r["nr"])
+        if not t:
+            continue
+        pref = r["hour_pref"]
+        if pref is None:
+            continue
+        h = datetime.now(ZoneInfo(t["market"]["tz"])).hour
+        if abs(h - pref) <= config.HOUR_SPREAD:
+            blisko.append(t)
+    if not blisko:
+        blisko = [by_nr[r["nr"]] for r in rows if r["nr"] in by_nr]
+    return blisko[:limit]
 
 
 def schedule_next(nr, cap):
@@ -315,8 +402,8 @@ def note_posted(nr, body, url):
     check = (datetime.now(timezone.utc)
              + timedelta(minutes=30)).isoformat(timespec="seconds")
     cur = conn().execute(
-        "INSERT INTO posts(nr,h,url,at,check_at) VALUES(?,?,?,?,?)",
-        (nr, body["h"], url, now(), check))
+        "INSERT INTO posts(nr,h,stars,url,at,check_at) VALUES(?,?,?,?,?,?)",
+        (nr, body["h"], body.get("stars"), url, now(), check))
     conn().commit()
     return cur.lastrowid
 

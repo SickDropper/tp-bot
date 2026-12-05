@@ -50,6 +50,14 @@ DEVICE_GAP_MIN = int(os.getenv("DEVICE_GAP_MIN", "180"))
 EXP_DAYS = (int(os.getenv("EXP_DAYS_MIN", "2")), int(os.getenv("EXP_DAYS_MAX", "9")))
 INCENTIVE_P = float(os.getenv("INCENTIVE_P", "0.35"))
 
+WARM = os.getenv("WARM", "1") == "1"
+WARM_TARGET = int(os.getenv("WARM_TARGET", "1"))
+WARM_AGE_DAYS = (int(os.getenv("WARM_AGE_MIN", "2")), int(os.getenv("WARM_AGE_MAX", "3")))
+WARM_TTL_DAYS = int(os.getenv("WARM_TTL_DAYS", "10"))
+
+FOUR_STAR_DAYS = int(os.getenv("FOUR_STAR_DAYS", "7"))
+HOUR_SPREAD = int(os.getenv("HOUR_SPREAD", "1"))
+
 MAIL_KEEPALIVE_DAYS = int(os.getenv("MAIL_KEEPALIVE_DAYS", "30"))
 CHECK_AFTER_MIN = int(os.getenv("CHECK_AFTER_MIN", "30"))
 CHECK_AFTER_H = int(os.getenv("CHECK_AFTER_H", "48"))
