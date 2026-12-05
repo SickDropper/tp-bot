@@ -1,0 +1,5 @@
+2026/12/04-16:08:48.681 1da0 Creating DB C:\Users\vboxuser\Desktop\tp-bot\data\profiles\acc373541feb7a30\Default\Local Storage\leveldb since it was missing.
+2026/12/04-16:08:48.865 1da0 Reusing MANIFEST C:\Users\vboxuser\Desktop\tp-bot\data\profiles\acc373541feb7a30\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/04-16:11:18.777 209c Level-0 table #5: started
+2026/12/04-16:11:18.794 209c Level-0 table #5: 15616 bytes OK
+2026/12/04-16:11:18.801 209c Delete type=0 #3
