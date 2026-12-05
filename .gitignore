@@ -1,5 +1,12 @@
 .venv/
-venv/
 __pycache__/
 *.pyc
+.env
+.env.*
+data/
+bank/old/
+*.log
 logs/
+*.zip
+order*.txt
+.DS_Store
