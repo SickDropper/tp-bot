@@ -121,6 +121,7 @@ async def _one_warm(target, pool, row, market, market_key):
     ctx = None
     oid = None
     body = None
+    zostaw = False
     try:
         ctx = await browser.launch(ident, lease)
         page = ctx.pages[0]
@@ -146,6 +147,8 @@ async def _one_warm(target, pool, row, market, market_key):
         outbox.finish(oid, "done", review_url=url, post_id=pid)
         db.record_identity(target["nr"], ident, lease, market_key)
         db.warm_drop(ident["id"], "used")
+        db.verify_add(ident["id"], pid, ident["email"], url)
+        zostaw = True
         print("   [warm] uzyte konto wieku",
               round(db.warm_age_days(ident["id"]), 1), "dni")
         try:
@@ -184,7 +187,8 @@ async def _one_warm(target, pool, row, market, market_key):
             await pool.burn(lease)
         except Exception:
             pass
-        shutil.rmtree(_profil(ident), ignore_errors=True)
+        if not zostaw:
+            shutil.rmtree(_profil(ident), ignore_errors=True)
 
 
 async def one_review(target, pool, attempt=0):

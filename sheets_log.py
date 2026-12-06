@@ -22,20 +22,34 @@ class SheetLog:
         self.ws = gspread.authorize(creds).open_by_key(config.SHEET_LOG_ID) \
             .worksheet(tab or config.LOG_TAB)
 
-    def _next_row(self):
+    def last_used(self):
+        """Numer ostatniego wiersza z jakakolwiek trescia."""
         vals = self.ws.get_all_values()
-        ostatni = len(vals)
+        ostatni = 0
+        for i, row in enumerate(vals, 1):
+            if any(c.strip() for c in row):
+                ostatni = i
+        return ostatni
+
+    def _next_row(self):
+        ostatni = self.last_used()
         try:
             import db
-            r = db.conn().execute("SELECT MAX(rownum) m FROM outbox").fetchone()
+            r = db.conn().execute("SELECT COALESCE(MAX(rownum),0) m FROM outbox").fetchone()
             if r and r["m"]:
                 ostatni = max(ostatni, r["m"])
         except Exception:
             pass
         return max(ostatni + 1, config.FIRST_ROW)
 
-    def start(self, p):
-        row = self._next_row()
+    def read_row(self, n):
+        try:
+            return self.ws.row_values(n)
+        except Exception:
+            return []
+
+    def start(self, p, row=None):
+        row = row or self._next_row()
         at = str(p.get("at") or "")
         data = at[:10] if len(at) >= 10 else str(p.get("data", ""))
         godz = at[11:16] if len(at) >= 16 else str(p.get("godzina", ""))

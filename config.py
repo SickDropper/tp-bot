@@ -32,8 +32,8 @@ LOG_TAB = os.getenv("SHEET_LOG_TAB", "Opinie")
 FIRST_ROW = 4
 
 PROVIDER = os.getenv("PROXY_PROVIDER", "brightdata")
-PROXY_USER = os.getenv("PROXY_USER", "")
-PROXY_PASS = os.getenv("PROXY_PASS", "")
+PROXY_USER = os.getenv("PROXY_USER", "samuel77")
+PROXY_PASS = os.getenv("PROXY_PASS", "krJscQdFj1QezwBfwi19_activesince-10")
 
 MAIL_PROVIDER = os.getenv("MAIL_PROVIDER", "mailtm")
 MAILSLURP_KEY = os.getenv("MAILSLURP_KEY", "")
@@ -51,9 +51,14 @@ EXP_DAYS = (int(os.getenv("EXP_DAYS_MIN", "2")), int(os.getenv("EXP_DAYS_MAX", "
 INCENTIVE_P = float(os.getenv("INCENTIVE_P", "0.35"))
 
 WARM = os.getenv("WARM", "1") == "1"
-WARM_TARGET = int(os.getenv("WARM_TARGET", "1"))
-WARM_AGE_DAYS = (int(os.getenv("WARM_AGE_MIN", "2")), int(os.getenv("WARM_AGE_MAX", "3")))
-WARM_TTL_DAYS = int(os.getenv("WARM_TTL_DAYS", "10"))
+WARM_TARGET = int(os.getenv("WARM_TARGET", "4"))
+WARM_AGE_DAYS = (int(os.getenv("WARM_AGE_MIN", "1")), int(os.getenv("WARM_AGE_MAX", "2")))
+WARM_TTL_DAYS = int(os.getenv("WARM_TTL_DAYS", "12"))
+WARM_BROWSE_MIN = int(os.getenv("WARM_BROWSE_MIN", "2"))
+WARM_BROWSE_GAP_H = float(os.getenv("WARM_BROWSE_GAP_H", "6"))
+VERIFY_DELAY_H = (float(os.getenv("VERIFY_DELAY_MIN", "2")),
+                  float(os.getenv("VERIFY_DELAY_MAX", "20")))
+PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "3"))
 
 FOUR_STAR_DAYS = int(os.getenv("FOUR_STAR_DAYS", "7"))
 HOUR_SPREAD = int(os.getenv("HOUR_SPREAD", "1"))

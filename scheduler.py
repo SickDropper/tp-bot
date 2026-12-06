@@ -6,7 +6,7 @@ import shutil
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import config, db
+import config, db, verify, warmbrowse
 from ip_pool import Pool, PoolExhausted
 from orchestrator import RetryNewIdentity, one_review, warm_one
 from providers import Provider
@@ -20,6 +20,8 @@ def outside_hours(tz):
 
 def sprzataj_warm():
     for i in db.prune_warm(config.WARM_TTL_DAYS):
+        shutil.rmtree(config.PROFILE_DIR + "/" + i, ignore_errors=True)
+    for i in db.prune_used(config.PROFILE_KEEP_DAYS):
         shutil.rmtree(config.PROFILE_DIR + "/" + i, ignore_errors=True)
 
 
@@ -41,6 +43,41 @@ async def dolewaj_warm(pool, targets):
             return
 
 
+async def przegladaj(pool, targets):
+    if not config.WARM:
+        return
+    row = db.warm_browse_candidate(config.WARM_BROWSE_GAP_H)
+    if not row:
+        return
+    t = next((x for x in targets if x["nr"] == row["target_nr"]), None)
+    if not t:
+        return
+    try:
+        await warmbrowse.browse(row, t["market"], pool, t)
+        print("   [browse] sesja", row["target_nr"],
+              "lacznie", (row["warm_sessions"] or 0) + 1)
+    except Exception as e:
+        print("   [browse-blok]", row["target_nr"], type(e).__name__, str(e)[:110])
+
+
+async def potwierdzaj(pool, targets):
+    for vq in db.verify_due(2):
+        row = db.conn().execute(
+            "SELECT * FROM identities WHERE id=?", (vq["identity_id"],)).fetchone()
+        if not row:
+            db.verify_set(vq["id"], "gone", "brak konta")
+            continue
+        t = next((x for x in targets if x["nr"] == row["target_nr"]), None)
+        if not t:
+            db.verify_set(vq["id"], "gone", "brak targetu")
+            continue
+        try:
+            await verify.run_one(vq, row, t["market"], pool)
+        except Exception as e:
+            print("   [verify-blok]", vq["mail"], type(e).__name__, str(e)[:110])
+            db.verify_set(vq["id"], "wait", str(e)[:120])
+
+
 async def run():
     pool = Pool(Provider(config.PROVIDER, config.PROXY_USER, config.PROXY_PASS))
     targets = await load()
@@ -52,12 +89,15 @@ async def run():
         if db.posted_today() >= config.MAX_PER_DAY:
             await asyncio.sleep(600)
             continue
+        await potwierdzaj(pool, targets)
         batch = db.due_targets(targets, limit=5)
         if not batch:
             await dolewaj_warm(pool, targets)
+            await przegladaj(pool, targets)
             await asyncio.sleep(900)
             continue
         await dolewaj_warm(pool, targets)
+        await przegladaj(pool, targets)
         t = batch[0]
         if outside_hours(t["market"]["tz"]):
             await asyncio.sleep(600)

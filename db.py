@@ -1,4 +1,4 @@
-import json, os, random, sqlite3
+import contextlib, json, os, random, sqlite3, threading
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -53,6 +53,24 @@ CREATE INDEX IF NOT EXISTS ix_posts_check ON posts(state, check_at);
 """
 
 _conn = None
+_LOCK = threading.RLock()
+
+
+@contextlib.contextmanager
+def tx():
+    """Transakcja pod blokada procesu. Uzywana w krytycznych zapisach."""
+    with _LOCK:
+        c = conn()
+        try:
+            c.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError:
+            pass
+        try:
+            yield c
+            c.commit()
+        except Exception:
+            c.rollback()
+            raise
 
 
 class Stale(Exception):
@@ -85,6 +103,10 @@ def _migrate(c):
     _add_col(c, "identities", "canvas_seed", "INTEGER")
     _add_col(c, "identities", "viewport", "TEXT")
     _add_col(c, "identities", "ready_at", "TEXT")
+    _add_col(c, "identities", "warm_sessions", "INTEGER DEFAULT 0")
+    _add_col(c, "identities", "warm_last_at", "TEXT")
+    _add_col(c, "identities", "verify_state", "TEXT DEFAULT ''")
+    _add_col(c, "identities", "verify_at", "TEXT")
     _add_col(c, "leases", "country_actual", "TEXT")
     _add_col(c, "outbox", "rownum", "INTEGER")
     _add_col(c, "posts", "stars", "INTEGER")
@@ -103,7 +125,7 @@ def conn():
     global _conn
     if _conn is None:
         os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
-        _conn = sqlite3.connect(DB_PATH, timeout=30)
+        _conn = sqlite3.connect(DB_PATH, timeout=30, check_same_thread=False)
         _conn.row_factory = sqlite3.Row
         _conn.execute("PRAGMA journal_mode=WAL")
         _conn.execute("PRAGMA busy_timeout=30000")
@@ -188,7 +210,9 @@ def warm_pending(cc):
 def warm_ready(cc):
     return conn().execute(
         "SELECT * FROM identities WHERE state='warm' AND cc=? AND ready_at<=?"
-        " ORDER BY ready_at LIMIT 1", (cc, now())).fetchone()
+        " AND COALESCE(warm_sessions,0)>=?"
+        " ORDER BY ready_at LIMIT 1",
+        (cc, now(), config.WARM_BROWSE_MIN)).fetchone()
 
 
 def warm_age_days(ident_id):
@@ -521,3 +545,50 @@ def assert_fresh(nr, ident, lease, window=5):
             raise Stale("name")
         if not pula and r["email_domain"] == ident["email_domain"]:
             raise Stale("mail " + ident["email_domain"])
+
+
+def warm_browse_candidate(gap_h=6):
+    cut = (datetime.now(timezone.utc) - timedelta(hours=gap_h)).isoformat()
+    return conn().execute(
+        "SELECT * FROM identities WHERE state='warm'"
+        " AND COALESCE(warm_sessions,0)<?"
+        " AND (warm_last_at IS NULL OR warm_last_at<=?)"
+        " ORDER BY COALESCE(warm_last_at,'') LIMIT 1",
+        (config.WARM_BROWSE_MIN, cut)).fetchone()
+
+
+def warm_browsed(ident_id):
+    conn().execute("UPDATE identities SET warm_sessions=COALESCE(warm_sessions,0)+1,"
+                   " warm_last_at=? WHERE id=?", (now(), ident_id))
+    conn().commit()
+
+
+def verify_add(identity_id, post_id, mail, url):
+    due = (datetime.now(timezone.utc)
+           + timedelta(hours=random.uniform(*config.VERIFY_DELAY_H))).isoformat()
+    conn().execute(
+        "INSERT INTO verify_queue(identity_id,post_id,mail,url,created_at,due_at)"
+        " VALUES(?,?,?,?,?,?)", (identity_id, post_id, mail, url, now(), due))
+    conn().commit()
+
+
+def verify_due(limit=3):
+    return conn().execute(
+        "SELECT * FROM verify_queue WHERE state='wait' AND due_at<=?"
+        " ORDER BY due_at LIMIT ?", (now(), limit)).fetchall()
+
+
+def verify_set(vq_id, state, note=""):
+    conn().execute("UPDATE verify_queue SET state=?, note=?, tries=tries+1"
+                   " WHERE id=?", (state, note, vq_id))
+    conn().commit()
+
+
+def prune_used(keep_days=3):
+    """Profile kont uzytych, bez oczekujacej weryfikacji."""
+    cut = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
+    rows = conn().execute(
+        "SELECT id FROM identities WHERE state='used' AND created_at<?"
+        " AND id NOT IN (SELECT identity_id FROM verify_queue WHERE state='wait')",
+        (cut,)).fetchall()
+    return [r["id"] for r in rows]

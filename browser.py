@@ -326,7 +326,7 @@ async def _launch(ident, lease):
         raise LeakError("publiczne IP " + seen + " != " + lease.ip)
 
     ident["canvas_hash"] = obs["canvas"]
-    if db.canvas_seen(obs["canvas"]):
+    if db.canvas_seen(obs["canvas"], ident["id"]):
         await ctx.close()
         raise fp_inject.FpMismatch("canvas powtorzony")
     return ctx
