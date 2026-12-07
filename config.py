@@ -44,8 +44,8 @@ GMAIL_USER = os.getenv("GMAIL_USER", "")
 MAX_GMAIL_DAY = int(os.getenv("MAX_GMAIL_DAY", "20"))
 GMAIL_APP_PASS = os.getenv("GMAIL_APP_PASS", "")
 
-MAX_PER_DAY = int(os.getenv("MAX_PER_DAY", "110"))
-MAX_CONCURRENT = int(os.getenv("MAX_CONCURRENT", "1"))
+MAX_PER_DAY = int(os.getenv("MAX_PER_DAY", "300"))
+MAX_CONCURRENT = int(os.getenv("MAX_CONCURRENT", "2"))
 MONTHLY_GB_ALARM = float(os.getenv("MONTHLY_GB_ALARM", "30"))
 DRYRUN = os.getenv("DRYRUN", "1") == "1"
 
@@ -79,7 +79,7 @@ GMAIL_ACCOUNTS = _abs("data/gmail_accounts.json")
 LIVE_MAILBOXES = _abs("data/live_mailboxes.json")
 
 QUIET = (int(os.getenv("QUIET_FROM", "7")), int(os.getenv("QUIET_TO", "23")))
-SPACING = (int(os.getenv("SPACING_MIN", "40")), int(os.getenv("SPACING_MAX", "110")))
+SPACING = (int(os.getenv("SPACING_MIN", "10")), int(os.getenv("SPACING_MAX", "25")))
 
 PROXY_PROBE_MIN_GAP = float(os.getenv("PROXY_PROBE_MIN_GAP", "1.4"))
 
@@ -100,5 +100,13 @@ READ_REVIEWS = (int(os.getenv("READ_REVIEWS_MIN", "1")),
                 int(os.getenv("READ_REVIEWS_MAX", "3")))
 RECHECK_DAYS = (int(os.getenv("RECHECK_DAYS_MIN", "7")),
                 int(os.getenv("RECHECK_DAYS_MAX", "30")))
-GB_ALARM_GB = float(os.getenv("GB_ALARM_GB", "40"))
+GB_ALARM_GB = float(os.getenv("GB_ALARM_GB", "120"))
 MAX_TRI_REUSE = int(os.getenv("MAX_TRI_REUSE", "3"))
+PER_WEEK = int(os.getenv("PER_WEEK", "15"))
+MIN_GAP_H = (float(os.getenv("MIN_GAP_H_MIN", "6")),
+             float(os.getenv("MIN_GAP_H_MAX", "11")))
+RAMP_WEEK1 = int(os.getenv("RAMP_WEEK1", "3"))
+RAMP_WEEK2 = int(os.getenv("RAMP_WEEK2", "8"))
+CHECK_PENDING_H = float(os.getenv("CHECK_PENDING_H", "12"))
+MAIL_ALERT_AT = tuple(int(x) for x in
+                      os.getenv("MAIL_ALERT_AT", "200,50,0").split(",") if x.strip())

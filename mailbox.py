@@ -6,6 +6,7 @@ from pathlib import Path
 
 import httpx
 
+import alerts
 import config
 import db
 import tools.xoauth as xoauth
@@ -167,11 +168,21 @@ def _pool_pick(forbidden=()):
     wolne = [a for a in konta if not a.get("used_at") and not a.get("failed_at")]
     wolne = [a for a in wolne if not a.get("oauth") or _has_token(a.get("email", ""))]
     if not wolne:
+        alerts.alert("mail_pool_0", "pula maili wyczerpana")
         raise MailPoolEmpty("pula maili wyczerpana")
     bad = {d.lower() for d in forbidden}
     filtr = [a for a in wolne
              if str(a.get("email", "")).split("@")[-1].lower() not in bad]
     return (filtr or wolne)[0]
+
+
+def pool_left():
+    try:
+        konta = _read_json(_pool_path())
+    except Exception:
+        return 0
+    return sum(1 for a in konta if isinstance(a, dict)
+               and not a.get("used_at") and not a.get("failed_at"))
 
 
 def _pool_mark(acc, pole):

@@ -1,9 +1,9 @@
 @echo off
 cd /d C:\Users\vboxuser\Desktop\tp-bot
 set PYTHONIOENCODING=utf-8
-set MAX_PER_DAY=80
-set SPACING_MIN=40
-set SPACING_MAX=110
+set MAX_PER_DAY=300
+set SPACING_MIN=10
+set SPACING_MAX=25
 set DRYRUN=0
 
 taskkill /FI "WINDOWTITLE eq tp-outbox*" /F >nul 2>&1

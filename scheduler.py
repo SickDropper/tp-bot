@@ -6,7 +6,7 @@ import shutil
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import config, db, logsetup, verify, warmbrowse
+import alerts, config, db, logsetup, mailbox, verify, warmbrowse
 from ip_pool import Pool, PoolExhausted
 from orchestrator import RetryNewIdentity, one_review, warm_one
 from providers import Provider
@@ -16,6 +16,18 @@ from targets import load
 def outside_hours(tz):
     h = datetime.now(ZoneInfo(tz)).hour
     return not (config.QUIET[0] <= h < config.QUIET[1])
+
+
+def sprawdz_maile():
+    ile = mailbox.pool_left()
+    if ile > max(config.MAIL_ALERT_AT):
+        for prog in config.MAIL_ALERT_AT:
+            alerts.resolve("mail_pool_" + str(prog))
+        return
+    for prog in config.MAIL_ALERT_AT:
+        if ile <= prog:
+            alerts.alert("mail_pool_" + str(prog),
+                         "zostalo " + str(ile) + " kont w puli")
 
 
 def sprzataj_warm():
@@ -78,6 +90,45 @@ async def potwierdzaj(pool, targets):
             db.verify_set(vq["id"], "wait", str(e)[:120])
 
 
+async def worker(pool, targets, zajete):
+    while True:
+        if db.posted_today() >= config.MAX_PER_DAY:
+            await asyncio.sleep(120)
+            continue
+        batch = db.due_targets(targets, limit=8)
+        t = next((x for x in batch if x["nr"] not in zajete
+                  and not outside_hours(x["market"]["tz"])), None)
+        if t is None:
+            await asyncio.sleep(45)
+            continue
+        zajete.add(t["nr"])
+        try:
+            await asyncio.wait_for(one_review(t, pool), config.REVIEW_TIMEOUT)
+        except asyncio.TimeoutError:
+            print("timeout", t["nr"])
+            db.quarantine(t["nr"], 6)
+        except RetryNewIdentity:
+            await asyncio.sleep(90)
+            try:
+                await asyncio.wait_for(one_review(t, pool), config.REVIEW_TIMEOUT)
+            except Exception as e:
+                print("druga proba padla", t["nr"], e)
+                db.quarantine(t["nr"])
+        except mailbox.MailPoolEmpty:
+            alerts.alert("mail_pool_0", "pula maili wyczerpana")
+            await asyncio.sleep(300)
+        except PoolExhausted:
+            print("pula pusta", t["market"]["cc"])
+            db.quarantine(t["nr"], 12)
+            await asyncio.sleep(120)
+        except Exception as e:
+            print("blad", t["nr"], e)
+            db.quarantine(t["nr"])
+        finally:
+            zajete.discard(t["nr"])
+        await asyncio.sleep(random.uniform(*config.SPACING))
+
+
 async def run():
     logsetup.setup()
     if not (config.PROXY_USER and config.PROXY_PASS):
@@ -87,52 +138,31 @@ async def run():
     db.seed(targets)
     db.prune_leases()
     sprzataj_warm()
+
+    zajete = set()
+    ile = max(1, config.MAX_CONCURRENT)
+    print("[start] workerow:", ile)
+    workery = [asyncio.create_task(worker(pool, targets, zajete))
+               for _ in range(ile)]
     licznik = 0
-    while True:
-        if db.gb_month() >= config.GB_ALARM_GB:
-            print("[gb] miesieczny limit", round(db.gb_month(), 1), "GB")
-            await asyncio.sleep(1800)
-            continue
-        db.prune_outbox()
-        if db.posted_today() >= config.MAX_PER_DAY:
-            await asyncio.sleep(600)
-            continue
-        await potwierdzaj(pool, targets)
-        batch = db.due_targets(targets, limit=5)
-        if not batch:
+    try:
+        while True:
+            await asyncio.sleep(60)
+            if db.gb_month() >= config.GB_ALARM_GB:
+                alerts.alert("gb_limit", "miesieczny limit GB: "
+                             + str(round(db.gb_month(), 1)))
+            db.prune_outbox()
+            sprawdz_maile()
+            await potwierdzaj(pool, targets)
             await dolewaj_warm(pool, targets)
             await przegladaj(pool, targets)
-            await asyncio.sleep(900)
-            continue
-        await dolewaj_warm(pool, targets)
-        await przegladaj(pool, targets)
-        t = batch[0]
-        if outside_hours(t["market"]["tz"]):
-            await asyncio.sleep(600)
-            continue
-        try:
-            await asyncio.wait_for(one_review(t, pool), config.REVIEW_TIMEOUT)
-        except asyncio.TimeoutError:
-            print("timeout", t["nr"])
-            db.quarantine(t["nr"], 6)
-        except RetryNewIdentity:
-            await asyncio.sleep(120)
-            try:
-                await asyncio.wait_for(one_review(t, pool), config.REVIEW_TIMEOUT)
-            except Exception as e:
-                print("druga proba padla", t["nr"], e)
-                db.quarantine(t["nr"])
-        except PoolExhausted:
-            print("pula pusta", t["market"]["cc"])
-            db.quarantine(t["nr"], 12)
-        except Exception as e:
-            print("blad", t["nr"], e)
-            db.quarantine(t["nr"])
-        licznik += 1
-        if licznik % 10 == 0:
-            sprzataj_warm()
-        await asyncio.sleep(random.uniform(*config.SPACING))
-
+            licznik += 1
+            if licznik % 10 == 0:
+                sprzataj_warm()
+    finally:
+        for w in workery:
+            w.cancel()
+        await asyncio.gather(*workery, return_exceptions=True)
 
 if __name__ == "__main__":
     asyncio.run(run())

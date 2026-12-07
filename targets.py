@@ -54,7 +54,7 @@ def market_for(row):
 
 
 def cap_for(t):
-    return 4 + (int(t.get("nr", 0)) % 2)
+    return 60
 
 
 async def load():

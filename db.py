@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS mail_store (
   oauth INTEGER DEFAULT 0, host TEXT, account_id TEXT,
   until TEXT, created_at TEXT NOT NULL, dead_at TEXT);
 CREATE TABLE IF NOT EXISTS gb_usage (day TEXT PRIMARY KEY, mb REAL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS alerts (tag TEXT PRIMARY KEY, msg TEXT, at TEXT, active INTEGER DEFAULT 1);
 """
 
 _conn = None
@@ -425,16 +426,20 @@ def due_targets(targets, limit=5):
               " state=CASE WHEN state='done' THEN 'active' ELSE state END"
               " WHERE week_start IS NULL OR week_start<>?", (tydz, tydz))
     c.commit()
-    ramp = (datetime.now(timezone.utc)
-            - timedelta(days=config.RAMP_DAYS)).isoformat()
+    ramp = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    ramp2 = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
+    gap = (datetime.now(timezone.utc)
+           - timedelta(hours=config.MIN_GAP_H[0])).isoformat()
     rows = c.execute(
         "SELECT nr, hour_pref FROM targets_state WHERE state='active'"
         " AND next_due_at<=? AND COALESCE(done_week,0) <"
-        "   (CASE WHEN COALESCE(first_seen,'') > ? THEN 1 ELSE 99 END)"
-        " AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.nr=targets_state.nr"
-        "   AND p.state='posted')"
+        "   (CASE WHEN COALESCE(first_seen,'') > ? THEN ?"
+        "         WHEN COALESCE(first_seen,'') > ? THEN ?"
+        "         ELSE ? END)"
+        " AND (last_done_at IS NULL OR last_done_at <= ?)"
         " ORDER BY next_due_at LIMIT ?",
-        (now(), ramp, limit * 4)).fetchall()
+        (now(), ramp, config.RAMP_WEEK1, ramp2, config.RAMP_WEEK2,
+         config.PER_WEEK, gap, limit * 4)).fetchall()
     by_nr = {t["nr"]: t for t in targets}
     blisko = []
     for r in rows:
@@ -460,8 +465,8 @@ def schedule_next(nr, cap):
         conn().execute("UPDATE targets_state SET done_count=?, state='done' WHERE nr=?",
                        (n, nr))
     else:
-        days = 5 + n * 2 + random.uniform(0, 5)
-        nxt = (datetime.now(timezone.utc) + timedelta(days=days)).isoformat()
+        godz = random.uniform(*config.MIN_GAP_H)
+        nxt = (datetime.now(timezone.utc) + timedelta(hours=godz)).isoformat()
         conn().execute(
             "UPDATE targets_state SET done_count=?, last_done_at=?, next_due_at=?"
             " WHERE nr=?", (n, now(), nxt, nr))
@@ -477,7 +482,7 @@ def note_posted(nr, body, url, identity_id=None):
                          (nr,)).fetchone()
     n = (row["posted_count"] if row else 0) + 1
     nxt = (datetime.now(timezone.utc)
-           + timedelta(hours=config.POST_CHECK_H)).isoformat()
+           + timedelta(hours=random.uniform(*config.MIN_GAP_H))).isoformat()
     conn().execute(
         "UPDATE targets_state SET posted_count=?, last_done_at=?, next_due_at=?,"
         " done_week=COALESCE(done_week,0)+1 WHERE nr=?",
@@ -717,6 +722,22 @@ def star_hist(nr, days=45):
             (nr, cut)):
         out[r["stars"]] = r["c"]
     return out
+
+
+def alert_add(tag, msg):
+    conn().execute("INSERT OR REPLACE INTO alerts(tag,msg,at,active)"
+                   " VALUES(?,?,?,1)", (tag, msg, now()))
+    conn().commit()
+
+
+def alert_active(tag):
+    return conn().execute("SELECT 1 FROM alerts WHERE tag=? AND active=1",
+                          (tag,)).fetchone() is not None
+
+
+def alert_resolve(tag):
+    conn().execute("UPDATE alerts SET active=0 WHERE tag=?", (tag,))
+    conn().commit()
 
 
 def gb_add(mb):

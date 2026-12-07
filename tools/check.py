@@ -262,7 +262,8 @@ async def _czekaj_na_profil(page, post, powod):
             pass
         return "usunieta (autor)"
     if wynik == "oczekuje":
-        nxt = (_now() + timedelta(hours=2)).isoformat(timespec="seconds")
+        nxt = (_now() + timedelta(hours=config.CHECK_PENDING_H)
+               ).isoformat(timespec="seconds")
         db.conn().execute("UPDATE posts SET check_at=? WHERE id=?",
                           (nxt, post["id"]))
         db.conn().commit()
@@ -281,7 +282,8 @@ async def _czekaj_na_profil(page, post, powod):
                           (nxt, post["id"]))
         db.conn().commit()
         return "usunieta"
-    nxt = (_now() + timedelta(hours=2)).isoformat(timespec="seconds")
+    nxt = (_now() + timedelta(hours=config.CHECK_PENDING_H)
+           ).isoformat(timespec="seconds")
     db.conn().execute("UPDATE posts SET check_at=? WHERE id=?", (nxt, post["id"]))
     db.conn().commit()
     return "oczekuje (" + powod + ")"
