@@ -6,7 +6,7 @@ import shutil
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import config, db, verify, warmbrowse
+import config, db, logsetup, verify, warmbrowse
 from ip_pool import Pool, PoolExhausted
 from orchestrator import RetryNewIdentity, one_review, warm_one
 from providers import Provider
@@ -61,7 +61,7 @@ async def przegladaj(pool, targets):
 
 
 async def potwierdzaj(pool, targets):
-    for vq in db.verify_due(2):
+    for vq in db.verify_due(4):
         row = db.conn().execute(
             "SELECT * FROM identities WHERE id=?", (vq["identity_id"],)).fetchone()
         if not row:
@@ -79,6 +79,9 @@ async def potwierdzaj(pool, targets):
 
 
 async def run():
+    logsetup.setup()
+    if not (config.PROXY_USER and config.PROXY_PASS):
+        print("[proxy] BRAK PROXY_USER/PROXY_PASS w .env - pula padnie")
     pool = Pool(Provider(config.PROVIDER, config.PROXY_USER, config.PROXY_PASS))
     targets = await load()
     db.seed(targets)
@@ -86,6 +89,11 @@ async def run():
     sprzataj_warm()
     licznik = 0
     while True:
+        if db.gb_month() >= config.GB_ALARM_GB:
+            print("[gb] miesieczny limit", round(db.gb_month(), 1), "GB")
+            await asyncio.sleep(1800)
+            continue
+        db.prune_outbox()
         if db.posted_today() >= config.MAX_PER_DAY:
             await asyncio.sleep(600)
             continue
@@ -103,10 +111,14 @@ async def run():
             await asyncio.sleep(600)
             continue
         try:
-            await one_review(t, pool)
+            await asyncio.wait_for(one_review(t, pool), config.REVIEW_TIMEOUT)
+        except asyncio.TimeoutError:
+            print("timeout", t["nr"])
+            db.quarantine(t["nr"], 6)
         except RetryNewIdentity:
+            await asyncio.sleep(120)
             try:
-                await one_review(t, pool)
+                await asyncio.wait_for(one_review(t, pool), config.REVIEW_TIMEOUT)
             except Exception as e:
                 print("druga proba padla", t["nr"], e)
                 db.quarantine(t["nr"])

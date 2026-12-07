@@ -1,3 +1,6 @@
+# -*- coding: utf-8 -*-
+"""ARCHIWUM. Snapshot generatora z listopada 2026 - NIE uruchamiaj
+z --force na dzisiejszym drzewie, nadpisze dzialajacy kod."""
 import os, sys, zipfile
 
 FILES = []

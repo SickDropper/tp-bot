@@ -83,13 +83,15 @@ _AWARYJNY = dict(
     gl_vendor="Google Inc. (Intel)",
     gl_renderer="ANGLE (Intel, Intel(R) UHD Graphics 630 Direct3D11 vs_5_0 ps_5_0, D3D11)",
     screen=(1920, 1080), dpr=1.0, cores=8, mem=8, touch=0,
+    arch="x86", model="", osv="15.0.0", mtw=0.0,
+    fonts_missing=["Roboto", "Noto Sans"],
 )
 
 
 def _skrot(dev):
     surowe = repr((dev["os"], dev["ua_plat"], dev["platform"],
                    dev["gl_renderer"], dev["screen"], dev["dpr"],
-                   dev["cores"], dev["mem"]))
+                   dev["cores"], dev["mem"], dev.get("model", "")))
     return "d" + hashlib.sha1(surowe.encode()).hexdigest()[:10]
 
 
@@ -116,6 +118,17 @@ def build(rnd=None):
             mem=mem,
             touch=s["touch"],
         )
+        dev["arch"] = "arm" if rodzina == "android" else "x86"
+        dev["model"] = (dev["ua_plat"].split("; ")[-1]
+                        if rodzina == "android" else "")
+        dev["osv"] = {"win": "15.0.0", "mac": "14.6.0",
+                      "android": "14.0.0"}[rodzina]
+        dev["mtw"] = rnd.uniform(-0.005, 0.005)
+        dev["fonts_missing"] = (["Segoe UI", "Calibri", "Cambria"]
+                                if rodzina == "android" else
+                                ["Roboto", "Noto Sans", "Droid Sans"]
+                                if rodzina == "mac" else
+                                ["SF Pro", "Helvetica Neue", "Menlo"])
         dev["id"] = _skrot(dev)
         return dev
     except Exception:

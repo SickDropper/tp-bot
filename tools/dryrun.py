@@ -25,4 +25,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--nr", type=int, required=True)
     a = ap.parse_args()
-    asyncio.run(main(a.nr))
+    async def _run():
+        try:
+            await main(a.nr)
+        finally:
+            await browser.shutdown()
+
+    asyncio.run(_run())

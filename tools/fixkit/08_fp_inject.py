@@ -18,7 +18,8 @@ window.__fp = 1;
   if (d.mem) def(N, 'deviceMemory', d.mem);
   def(N, 'maxTouchPoints', d.touch);
   def(N, 'webdriver', false);
-  def(N, 'languages', [d.locale, d.lang, 'en']);
+  def(N, 'languages', %(languages)s);
+  window.__fpmiss = (d.fonts_missing || [])[0] || '';
 
   const brands = [
     {brand: 'Google Chrome', version: maj},
@@ -150,11 +151,8 @@ PROBE = """() => {
     screen: [screen.width, screen.height],
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
     lang: navigator.language, webdriver: navigator.webdriver,
-    fonts: navigator.platform === 'Win32'
-      ? [document.fonts.check('12px "Segoe UI"')]
-      : [document.fonts.check('12px "Segoe UI"')],
+    fonts: [document.fonts.check('12px ' + (window.__fpmiss || 'Arial'))],
     gl: (w && ext) ? w.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null,
-    glmax: (w && ext) ? w.getParameter(0x0D33) : null,
     canvas: (h >>> 0).toString(16) + ':' + url.length
   };
 }
@@ -177,13 +175,14 @@ def check(obs, ident):
         ("screen", tuple(obs["screen"]), d["screen"]),
         ("tz", obs["tz"], ident["tz"]),
         ("lang", obs["lang"], ident["locale"]),
-        ("fonts", obs["fonts"][0], d["os"] != "Android"),
     ]:
         if got != want:
             raise FpMismatch(name + ": " + str(got) + " != " + str(want))
+    if d.get("fonts_missing") and obs["fonts"][0] is not False:
+        raise FpMismatch("fonty: override nie zadzialal")
     if obs["gl"] is not None and obs["gl"] != d["gl_renderer"]:
         raise FpMismatch("gl: " + str(obs["gl"]) + " != " + d["gl_renderer"])
     if obs["webdriver"] is not False:
         raise FpMismatch("webdriver: " + repr(obs["webdriver"]))
 ''', encoding="utf-8")
-print("fp_inject.py: UA-CH, fonty, limity GL, measureText")
+print("fp_inject.py: languages, fonty w probe, walidacja override")

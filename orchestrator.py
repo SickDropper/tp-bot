@@ -32,7 +32,8 @@ def _profil(ident):
 
 
 async def _body(target, rnd):
-    body = content.pick(target, db.seen(), db.recent_stars(target["nr"]), rnd)
+    body = content.pick(target, db.seen(), db.recent_stars(target["nr"]), rnd,
+                        db.star_hist(target["nr"]))
     if not body.get("days_back"):
         body["days_back"] = rnd.randint(*config.EXP_DAYS)
     if "incentivized" not in body:
@@ -143,7 +144,7 @@ async def _one_warm(target, pool, row, market, market_key):
             outbox.finish(oid, "pending", "dryrun")
             return None
         url = await browser.submit(page)
-        pid = db.note_posted(target["nr"], body, url)
+        pid = db.note_posted(target["nr"], body, url, ident["id"])
         outbox.finish(oid, "done", review_url=url, post_id=pid)
         db.record_identity(target["nr"], ident, lease, market_key)
         db.warm_drop(ident["id"], "used")
@@ -222,6 +223,7 @@ async def one_review(target, pool, attempt=0):
     ctx = None
     oid = None
     code_task = None
+    zostaw = False
     try:
         await box.create(forbidden=forbidden_domains)
         ident["email"] = box.address
@@ -259,9 +261,12 @@ async def one_review(target, pool, attempt=0):
             return None
 
         url = await browser.submit(page)
-        pid = db.note_posted(target["nr"], body, url)
+        pid = db.note_posted(target["nr"], body, url, ident["id"])
         outbox.finish(oid, "done", review_url=url, post_id=pid)
         db.record_identity(target["nr"], ident, lease, market_key)
+        db.verify_add(ident["id"], pid, ident["email"], url)
+        db.warm_drop(ident["id"], "used")
+        zostaw = True
         try:
             await asyncio.to_thread(unique_log.bump, target["domain"], 1)
         except Exception as e:
@@ -310,4 +315,5 @@ async def one_review(target, pool, attempt=0):
             await box.close()
         except Exception:
             pass
-        shutil.rmtree(_profil(ident), ignore_errors=True)
+        if not zostaw:
+            shutil.rmtree(_profil(ident), ignore_errors=True)

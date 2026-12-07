@@ -5,7 +5,8 @@ import config
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 STATUSES = ("pending", "done", "geo_fail", "mail_timeout", "captcha",
-            "submit_fail", "abandoned", "wrong_target", "deleted")
+            "submit_fail", "abandoned", "wrong_target", "deleted",
+            "verify_request", "confirmed")
 
 
 def _g(p, *keys, default=""):
@@ -81,5 +82,7 @@ class SheetLog:
                        value_input_option="RAW")
 
     def pending_rows(self):
-        return [(i + 4, v) for i, v in enumerate(self.ws.col_values(10)[3:])
+        start = config.FIRST_ROW - 1
+        return [(i + config.FIRST_ROW, v)
+                for i, v in enumerate(self.ws.col_values(10)[start:])
                 if v == "pending"]

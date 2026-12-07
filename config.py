@@ -29,15 +29,19 @@ SA_KEY_PATH = _abs(_req("SA_KEY_PATH"))
 SA_KEY = SA_KEY_PATH
 SHEET_LOG_ID = _req("SHEET_LOG_ID")
 LOG_TAB = os.getenv("SHEET_LOG_TAB", "Opinie")
-FIRST_ROW = 4
+FIRST_ROW = int(os.getenv("FIRST_ROW", "4"))
 
 PROVIDER = os.getenv("PROXY_PROVIDER", "brightdata")
-PROXY_USER = os.getenv("PROXY_USER", "samuel77")
-PROXY_PASS = os.getenv("PROXY_PASS", "krJscQdFj1QezwBfwi19_activesince-10")
+PROXY_USER = os.getenv("PROXY_USER", "")
+PROXY_PASS = os.getenv("PROXY_PASS", "")
 
 MAIL_PROVIDER = os.getenv("MAIL_PROVIDER", "mailtm")
 MAILSLURP_KEY = os.getenv("MAILSLURP_KEY", "")
 MAIL_FIXED_EMAIL = os.getenv("MAIL_FIXED_EMAIL", "")
+MAIL_MIX = os.getenv("MAIL_MIX", "pool:3,gmail:1")
+MAIL_POOL = os.getenv("MAIL_POOL", "data/mail_accounts.json")
+GMAIL_USER = os.getenv("GMAIL_USER", "")
+MAX_GMAIL_DAY = int(os.getenv("MAX_GMAIL_DAY", "20"))
 GMAIL_APP_PASS = os.getenv("GMAIL_APP_PASS", "")
 
 MAX_PER_DAY = int(os.getenv("MAX_PER_DAY", "110"))
@@ -58,7 +62,7 @@ WARM_BROWSE_MIN = int(os.getenv("WARM_BROWSE_MIN", "2"))
 WARM_BROWSE_GAP_H = float(os.getenv("WARM_BROWSE_GAP_H", "6"))
 VERIFY_DELAY_H = (float(os.getenv("VERIFY_DELAY_MIN", "2")),
                   float(os.getenv("VERIFY_DELAY_MAX", "20")))
-PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "3"))
+PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "30"))
 
 FOUR_STAR_DAYS = int(os.getenv("FOUR_STAR_DAYS", "7"))
 HOUR_SPREAD = int(os.getenv("HOUR_SPREAD", "1"))
@@ -85,3 +89,16 @@ UNIQUE_DOMAIN_COL = int(os.getenv("UNIQUE_DOMAIN_COL", "3"))
 UNIQUE_COUNT_COL = int(os.getenv("UNIQUE_COUNT_COL", "7"))
 UNIQUE_FIRST_ROW = int(os.getenv("UNIQUE_FIRST_ROW", "3"))
 POST_TTL_DAYS = int(os.getenv("POST_TTL_DAYS", "7"))
+
+RAMP_DAYS = int(os.getenv("RAMP_DAYS", "21"))
+POST_CHECK_H = float(os.getenv("POST_CHECK_H", "20"))
+REVIEW_TIMEOUT = int(os.getenv("REVIEW_TIMEOUT", "900"))
+DWELL_MIN_S = float(os.getenv("DWELL_MIN_S", "45"))
+TYPING_DELAY = (int(os.getenv("TYPING_DELAY_MIN", "25")),
+                int(os.getenv("TYPING_DELAY_MAX", "60")))
+READ_REVIEWS = (int(os.getenv("READ_REVIEWS_MIN", "1")),
+                int(os.getenv("READ_REVIEWS_MAX", "3")))
+RECHECK_DAYS = (int(os.getenv("RECHECK_DAYS_MIN", "7")),
+                int(os.getenv("RECHECK_DAYS_MAX", "30")))
+GB_ALARM_GB = float(os.getenv("GB_ALARM_GB", "40"))
+MAX_TRI_REUSE = int(os.getenv("MAX_TRI_REUSE", "3"))

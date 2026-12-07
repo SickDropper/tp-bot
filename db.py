@@ -52,6 +52,20 @@ CREATE INDEX IF NOT EXISTS ix_reviews_done ON reviews(done_at);
 CREATE INDEX IF NOT EXISTS ix_posts_check ON posts(state, check_at);
 """
 
+SCHEMA2 = """
+CREATE TABLE IF NOT EXISTS verify_queue (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  identity_id TEXT NOT NULL, post_id INTEGER, mail TEXT NOT NULL,
+  url TEXT, created_at TEXT NOT NULL, due_at TEXT NOT NULL,
+  tries INTEGER DEFAULT 0, state TEXT DEFAULT 'wait', note TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS ix_verify_due ON verify_queue(state, due_at);
+CREATE TABLE IF NOT EXISTS mail_store (
+  email TEXT PRIMARY KEY, provider TEXT NOT NULL, password TEXT,
+  oauth INTEGER DEFAULT 0, host TEXT, account_id TEXT,
+  until TEXT, created_at TEXT NOT NULL, dead_at TEXT);
+CREATE TABLE IF NOT EXISTS gb_usage (day TEXT PRIMARY KEY, mb REAL DEFAULT 0);
+"""
+
 _conn = None
 _LOCK = threading.RLock()
 
@@ -107,6 +121,17 @@ def _migrate(c):
     _add_col(c, "identities", "warm_last_at", "TEXT")
     _add_col(c, "identities", "verify_state", "TEXT DEFAULT ''")
     _add_col(c, "identities", "verify_at", "TEXT")
+    _add_col(c, "identities", "mail_id", "TEXT")
+    _add_col(c, "identities", "mail_pw", "TEXT")
+    _add_col(c, "outbox", "created_at", "TEXT")
+    _add_col(c, "outbox", "key", "TEXT")
+    _add_col(c, "posts", "confirmed_at", "TEXT")
+    _add_col(c, "posts", "identity_id", "TEXT")
+    _add_col(c, "seen", "tri", "TEXT")
+    _add_col(c, "seen", "burnt", "INTEGER DEFAULT 0")
+    _add_col(c, "targets_state", "first_seen", "TEXT")
+    c.execute("CREATE UNIQUE INDEX IF NOT EXISTS ix_outbox_key ON outbox(key)")
+    c.execute("CREATE INDEX IF NOT EXISTS ix_posts_recheck ON posts(state, check_at)")
     _add_col(c, "leases", "country_actual", "TEXT")
     _add_col(c, "outbox", "rownum", "INTEGER")
     _add_col(c, "posts", "stars", "INTEGER")
@@ -131,6 +156,7 @@ def conn():
         _conn.execute("PRAGMA busy_timeout=30000")
         _conn.execute("PRAGMA synchronous=NORMAL")
         _conn.executescript(SCHEMA)
+        _conn.executescript(SCHEMA2)
         _migrate(_conn)
         _conn.commit()
     return _conn
@@ -150,6 +176,10 @@ def canvas_seen(h, skip=None):
 
 
 def bind(ip, cc, asn, identity_id, country_actual=None):
+    # tozsamosc moze wrocic (weryfikacja, kontrola) - zwalniamy stary slot,
+    # zostawiajac wiersz, zeby stary IP nie wrocil do obiegu
+    conn().execute("UPDATE leases SET identity_id=NULL WHERE identity_id=?",
+                   (identity_id,))
     conn().execute(
         "INSERT INTO leases(ip,country,asn,identity_id,country_actual,state,acquired_at)"
         " VALUES(?,?,?,?,?,'bound',?)",
@@ -176,10 +206,9 @@ def prune_leases(keep_days=90):
 
 def prune_outbox(keep_days=14):
     cut = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
-    conn().execute("DELETE FROM outbox WHERE status='sent' AND substr(payload,"
-                   " instr(payload,'\"data\": \"')+9, 10) < ?", (cut[:10],))
+    conn().execute("DELETE FROM outbox WHERE status='sent'"
+                   " AND COALESCE(created_at,'') < ?", (cut[:10],))
     conn().commit()
-
 
 def last_asns(cc, window=3):
     rows = conn().execute(
@@ -248,20 +277,38 @@ def all_hashes():
     return {r["h"] for r in conn().execute("SELECT h FROM seen")}
 
 
+def _lista(v):
+    if not v:
+        return []
+    try:
+        x = json.loads(v)
+        for _ in range(3):
+            if not isinstance(x, str):
+                break
+            x = json.loads(x)
+        return x if isinstance(x, list) else []
+    except Exception:
+        return []
+
+
 def seen():
     out = {}
-    for r in conn().execute("SELECT h, sig, open5 FROM seen"):
+    for r in conn().execute("SELECT h, sig, open5, tri, nr, burnt FROM seen"):
         try:
-            out[r["h"]] = {"sig": json.loads(r["sig"] or "[]"), "open5": r["open5"]}
+            out[r["h"]] = {"sig": _lista(r["sig"]),
+                           "tri": _lista(r["tri"]),
+                           "open5": r["open5"], "nr": r["nr"],
+                           "burnt": r["burnt"] or 0}
         except Exception:
-            out[r["h"]] = {"sig": [], "open5": r["open5"]}
+            out[r["h"]] = {"sig": [], "tri": [], "open5": r["open5"],
+                           "nr": r["nr"], "burnt": r["burnt"] or 0}
     return out
 
 
-def mark_seen(h, sig, open5, nr):
+def mark_seen(h, sig, open5, nr, tri=None):
     conn().execute(
-        "INSERT OR IGNORE INTO seen(h,sig,open5,nr,at) VALUES(?,?,?,?,?)",
-        (h, json.dumps(sig), open5, nr, now()))
+        "INSERT OR IGNORE INTO seen(h,sig,open5,tri,nr,at) VALUES(?,?,?,?,?,?)",
+        (h, json.dumps(sig), open5, json.dumps(tri or []), nr, now()))
     conn().commit()
 
 
@@ -324,11 +371,11 @@ def seed(targets):
     for t in targets:
         offset = 0 if t.get("core") else random.randint(0, 30)
         conn().execute(
-            "INSERT OR IGNORE INTO targets_state(nr,cap,next_due_at,hour_pref)"
-            " VALUES(?,?,?,?)",
+            "INSERT OR IGNORE INTO targets_state(nr,cap,next_due_at,hour_pref,first_seen)"
+            " VALUES(?,?,?,?,?)",
             (t["nr"], t.get("cap", 10),
              (datetime.now(timezone.utc) + timedelta(days=offset)).isoformat(),
-             random.randint(lo, max(lo, hi - 1))))
+             random.randint(lo, max(lo, hi - 1)), now()))
         conn().execute("UPDATE targets_state SET cap=?, hour_pref=COALESCE(hour_pref,?)"
                        " WHERE nr=?", (t.get("cap", 10), random.randint(lo, max(lo, hi - 1)),
                                        t["nr"]))
@@ -373,11 +420,19 @@ def due_targets(targets, limit=5):
     c = conn()
     c.execute("UPDATE targets_state SET state='active' WHERE state='quarantined'"
               " AND nr IN (SELECT target FROM quarantine WHERE until<=?)", (now(),))
+    tydz = _week_key()
+    c.execute("UPDATE targets_state SET week_start=?, done_week=0,"
+              " state=CASE WHEN state='done' THEN 'active' ELSE state END"
+              " WHERE week_start IS NULL OR week_start<>?", (tydz, tydz))
     c.commit()
+    ramp = (datetime.now(timezone.utc)
+            - timedelta(days=config.RAMP_DAYS)).isoformat()
     rows = c.execute(
         "SELECT nr, hour_pref FROM targets_state WHERE state='active'"
-        " AND next_due_at<=? ORDER BY next_due_at LIMIT ?",
-        (now(), limit * 4)).fetchall()
+        " AND next_due_at<=? AND COALESCE(done_week,0) <"
+        "   (CASE WHEN COALESCE(first_seen,'') > ? THEN 1 ELSE 99 END)"
+        " ORDER BY next_due_at LIMIT ?",
+        (now(), ramp, limit * 4)).fetchall()
     by_nr = {t["nr"]: t for t in targets}
     blisko = []
     for r in rows:
@@ -411,49 +466,64 @@ def schedule_next(nr, cap):
     conn().commit()
 
 
-def note_posted(nr, body, url):
+def note_posted(nr, body, url, identity_id=None):
     """Tekst zajęty na zawsze, cooldown ustawiony, wpis do sprawdzenia."""
     mark_hash(nr, body["h"])
-    mark_seen(body["h"], body.get("sig") or [], body.get("open5") or "", nr)
+    mark_seen(body["h"], body.get("sig") or [], body.get("open5") or "", nr,
+              body.get("tri") or [])
     row = conn().execute("SELECT posted_count FROM targets_state WHERE nr=?",
                          (nr,)).fetchone()
     n = (row["posted_count"] if row else 0) + 1
-    days = 0.85 + random.uniform(0, 0.3)
-    nxt = (datetime.now(timezone.utc) + timedelta(days=days)).isoformat()
+    nxt = (datetime.now(timezone.utc)
+           + timedelta(hours=config.POST_CHECK_H)).isoformat()
     conn().execute(
-        "UPDATE targets_state SET posted_count=?, last_done_at=?, next_due_at=?"
-        " WHERE nr=?", (n, now(), nxt, nr))
+        "UPDATE targets_state SET posted_count=?, last_done_at=?, next_due_at=?,"
+        " done_week=COALESCE(done_week,0)+1 WHERE nr=?",
+        (n, now(), nxt, nr))
     check = (datetime.now(timezone.utc)
              + timedelta(minutes=30)).isoformat(timespec="seconds")
     cur = conn().execute(
-        "INSERT INTO posts(nr,h,stars,url,at,check_at) VALUES(?,?,?,?,?,?)",
-        (nr, body["h"], body.get("stars"), url, now(), check))
+        "INSERT INTO posts(nr,h,stars,url,at,check_at,identity_id)"
+        " VALUES(?,?,?,?,?,?,?)",
+        (nr, body["h"], body.get("stars"), url, now(), check, identity_id))
     conn().commit()
     return cur.lastrowid
 
 
 def mark_visible(nr, post_id):
-    row = conn().execute("SELECT done_count, cap FROM targets_state WHERE nr=?",
-                         (nr,)).fetchone()
-    if not row:
-        return
-    n = row["done_count"] + 1
-    state = "done" if n >= row["cap"] else "active"
-    conn().execute("UPDATE targets_state SET done_count=?, state=? WHERE nr=?",
-                   (n, state, nr))
-    conn().execute("INSERT INTO reviews(nr,done_at) VALUES(?,?)", (nr, now()))
+    """Opinia widoczna, ale jeszcze niepotwierdzona. Do capa nie liczy."""
     conn().execute("UPDATE posts SET state='visible', checked_at=? WHERE id=?",
                    (now(), post_id))
     conn().commit()
 
 
+def mark_confirmed(nr, post_id):
+    """Potwierdzona linkiem z maila. Dopiero teraz liczy sie do capa."""
+    row = conn().execute("SELECT confirmed_at FROM posts WHERE id=?",
+                         (post_id,)).fetchone()
+    if row and row["confirmed_at"]:
+        return
+    conn().execute("UPDATE posts SET state='visible', confirmed_at=?, checked_at=?"
+                   " WHERE id=?", (now(), now(), post_id))
+    conn().execute("INSERT INTO reviews(nr,done_at) VALUES(?,?)", (nr, now()))
+    conn().commit()
+    t = conn().execute("SELECT cap FROM targets_state WHERE nr=?", (nr,)).fetchone()
+    schedule_next(nr, t["cap"] if t else 1)
+
+
 def mark_deleted(nr, h, post_id):
     drop_hash(nr, h)
+    conn().execute("UPDATE seen SET burnt=1 WHERE h=?", (h,))
     row = conn().execute("SELECT posted_count FROM targets_state WHERE nr=?",
                          (nr,)).fetchone()
     if row:
         conn().execute("UPDATE targets_state SET posted_count=? WHERE nr=?",
                        (max(row["posted_count"] - 1, 0), nr))
+    conf = conn().execute("SELECT confirmed_at FROM posts WHERE id=?",
+                          (post_id,)).fetchone()
+    if conf and conf["confirmed_at"]:
+        conn().execute("UPDATE targets_state SET done_count=MAX(done_count-1,0)"
+                       " WHERE nr=?", (nr,))
     conn().execute("UPDATE targets_state SET state='active' WHERE nr=?"
                    " AND state='done' AND done_count < cap", (nr,))
     conn().execute("UPDATE posts SET state='deleted', checked_at=? WHERE id=?",
@@ -463,7 +533,7 @@ def mark_deleted(nr, h, post_id):
 
 def pending_checks(limit=20):
     return conn().execute(
-        "SELECT * FROM posts WHERE state='posted' AND check_at<=?"
+        "SELECT * FROM posts WHERE state IN ('posted','visible') AND check_at<=?"
         " ORDER BY check_at LIMIT ?", (now(), limit)).fetchall()
 
 
@@ -536,6 +606,13 @@ def fp_seen(device_id, canvas_seed):
 
 def assert_fresh(nr, ident, lease, window=5):
     pula = ident.get("mail_kind") == "pool"
+    for w in conn().execute(
+            "SELECT device_id, email_domain FROM identities"
+            " WHERE target_nr=? AND state IN ('warm','used')", (nr,)):
+        if w["device_id"] == ident["device"]["id"]:
+            raise Stale("warm device " + ident["device"]["id"])
+        if not pula and w["email_domain"] == ident.get("email_domain"):
+            raise Stale("warm mail " + str(ident.get("email_domain")))
     for r in last_identities(nr, window):
         if r["asn"] == lease.asn:
             raise Stale("asn " + lease.asn)
@@ -572,6 +649,12 @@ def verify_add(identity_id, post_id, mail, url):
     conn().commit()
 
 
+def verify_delay(vq_id, hours):
+    due = (datetime.now(timezone.utc) + timedelta(hours=hours)).isoformat()
+    conn().execute("UPDATE verify_queue SET due_at=? WHERE id=?", (due, vq_id))
+    conn().commit()
+
+
 def verify_due(limit=3):
     return conn().execute(
         "SELECT * FROM verify_queue WHERE state='wait' AND due_at<=?"
@@ -592,3 +675,63 @@ def prune_used(keep_days=3):
         " AND id NOT IN (SELECT identity_id FROM verify_queue WHERE state='wait')",
         (cut,)).fetchall()
     return [r["id"] for r in rows]
+
+
+def pick_mail_cred(email):
+    return conn().execute("SELECT * FROM mail_store WHERE email=? AND dead_at IS NULL",
+                          (email,)).fetchone()
+
+
+def save_mail_cred(email, provider, password=None, oauth=0, host=None,
+                   account_id=None):
+    until = (datetime.now(timezone.utc)
+             + timedelta(days=config.MAIL_KEEPALIVE_DAYS)).isoformat()
+    conn().execute(
+        "INSERT INTO mail_store(email,provider,password,oauth,host,account_id,"
+        "until,created_at) VALUES(?,?,?,?,?,?,?,?)"
+        " ON CONFLICT(email) DO UPDATE SET provider=excluded.provider,"
+        "password=COALESCE(excluded.password,password),"
+        "oauth=COALESCE(excluded.oauth,oauth),host=COALESCE(excluded.host,host),"
+        "account_id=COALESCE(excluded.account_id,account_id),"
+        "until=excluded.until,dead_at=NULL",
+        (email, provider, password, oauth, host, account_id, until, now()))
+    conn().commit()
+
+
+def mail_alive(email):
+    r = conn().execute("SELECT until, dead_at FROM mail_store WHERE email=?",
+                       (email,)).fetchone()
+    if not r or r["dead_at"]:
+        return False
+    return (r["until"] or "") > now()
+
+
+def star_hist(nr, days=45):
+    cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    out = {}
+    for r in conn().execute(
+            "SELECT stars, COUNT(*) c FROM posts WHERE nr=? AND at>=?"
+            " AND state<>'deleted' AND stars IS NOT NULL GROUP BY stars",
+            (nr, cut)):
+        out[r["stars"]] = r["c"]
+    return out
+
+
+def gb_add(mb):
+    day = datetime.now(timezone.utc).date().isoformat()
+    conn().execute("INSERT INTO gb_usage(day,mb) VALUES(?,?)"
+                   " ON CONFLICT(day) DO UPDATE SET mb=mb+excluded.mb", (day, mb))
+    conn().commit()
+
+
+def gb_month():
+    first = datetime.now(timezone.utc).date().replace(day=1).isoformat()
+    r = conn().execute("SELECT COALESCE(SUM(mb),0) s FROM gb_usage WHERE day>=?",
+                       (first,)).fetchone()
+    return r["s"] / 1024.0
+
+
+def mail_keepalive(limit=20):
+    return conn().execute(
+        "SELECT * FROM mail_store WHERE dead_at IS NULL AND until<=? LIMIT ?",
+        (now(), limit)).fetchall()

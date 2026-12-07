@@ -24,4 +24,4 @@ Rollback: `git reset --hard HEAD` (albo do commita wyżej).
 15. 15_sheets.py     — statusy verify_request/confirmed
 16. 16_ops.py        — logi rotowane, licznik GB, archiwum build.py, .env.example
 
-Po wszystkim: `python -m tools.schema_check` i `python -m tools.dryrun --nr 1`.
+Po wszystkim: `python -m tools.fixkit.schema_check` i `python -m tools.dryrun --nr 1`.

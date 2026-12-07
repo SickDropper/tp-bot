@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import asyncio, email, imaplib, json, os, random, re, secrets, string, time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -259,6 +259,8 @@ class Mailbox:
         self._cred = (user, pw)
         self._oauth = bool(acc.get("oauth"))
         _pool_mark(acc, "used_at")
+        db.save_mail_cred(self.address, "pool", password=pw,
+                          oauth=1 if self._oauth else 0, host=self._host)
         await asyncio.to_thread(self._imap_clear)
 
     async def _gmail_create(self, forbidden):
@@ -270,6 +272,7 @@ class Mailbox:
         self.address = _alias(user)
         self._host = "imap.gmail.com"
         self._cred = (user, pw)
+        db.save_mail_cred(self.address, "gmail", password=pw, host=self._host)
         await asyncio.to_thread(self._imap_clear)
 
     def _accounts_pick(self, forbidden=()):
@@ -323,6 +326,8 @@ class Mailbox:
             if r.status_code in (200, 201):
                 self.address, self._pwd = addr, pwd
                 await self._tm_auth()
+                db.save_mail_cred(addr, "mailtm", password=pwd)
+                self._zapisz_live()
                 return addr
             if r.status_code == 422:
                 continue
@@ -467,6 +472,23 @@ class Mailbox:
             if kod:
                 return kod
         return None
+
+    def _zapisz_live(self):
+        try:
+            p = Path(config.LIVE_MAILBOXES)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                rows = json.loads(p.read_text("utf-8"))
+            except Exception:
+                rows = []
+            until = (datetime.now(timezone.utc)
+                     + timedelta(days=config.MAIL_KEEPALIVE_DAYS)).isoformat()
+            rows = [r for r in rows if r.get("address") != self.address]
+            rows.append({"address": self.address, "password": self._pwd,
+                         "provider": "mailtm", "until": until})
+            _zapis(p, rows)
+        except Exception:
+            pass
 
     async def close(self):
         try:

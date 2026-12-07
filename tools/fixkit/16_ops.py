@@ -45,7 +45,8 @@ if b.exists():
 # 3. .env.example
 e = ROOT / ".env.example"
 s = e.read_text(encoding="utf-8")
-s += '''
+if "RAMP_DAYS" not in s:
+    s += '''
 MAIL_MIX=pool:3,gmail:1
 MAIL_POOL=data/mail_accounts.json
 MAX_GMAIL_DAY=20
@@ -65,6 +66,6 @@ RECHECK_DAYS_MAX=30
 GB_ALARM_GB=40
 MAX_TRI_REUSE=3
 '''
-e.write_text(s, encoding="utf-8")
+    e.write_text(s, encoding="utf-8")
 
 print("logsetup.py, build -> build_archive.py, .env.example rozszerzony")

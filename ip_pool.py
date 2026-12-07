@@ -7,8 +7,11 @@ import httpx
 
 import config, db
 
-HOSTING = ("amazon", "digitalocean", "hetzner", "ovh", "contabo",
-           "google", "microsoft", "linode", "oracle")
+HOSTING = ("amazon", "aws", "digitalocean", "hetzner", "ovh", "contabo",
+           "google", "microsoft", "azure", "linode", "oracle", "vultr",
+           "m247", "datacamp", "leaseweb", "choopa", "scaleway", "hostinger",
+           "ionos", "netcup", "servers.com", "upcloud", "psychz", "colocation",
+           "datacenter", "hosting", "cloud")
 
 
 class GeoMismatch(Exception):
@@ -56,9 +59,26 @@ class Pool:
         self.allow_hosting = allow_hosting
         self._gate = _Gate(config.PROXY_PROBE_MIN_GAP)
 
-    async def acquire(self, cc, identity_id, forbidden_asns=(), fallback=(), tries=6):
+    async def acquire(self, cc, identity_id, forbidden_asns=(), fallback=(),
+                      tries=6, mobile_first=True):
         tried = collections.Counter()
-        for country in (cc, *fallback):
+        kraje = (cc, *fallback)
+        for kraj in kraje:
+            if not mobile_first:
+                continue
+            for _ in range(max(2, tries // 2)):
+                url = self.provider.build_url(kraj, secrets.token_hex(6))
+                try:
+                    ip, asn, actual = await self._probe(url, kraj)
+                except GeoMismatch:
+                    continue
+                if asn in forbidden_asns or db.ip_seen(ip):
+                    continue
+                if self._asn_saturated(kraj, asn):
+                    continue
+                db.bind(ip, kraj, asn, identity_id, actual)
+                return Lease(url, ip, kraj, asn, actual)
+        for country in kraje:
             for _ in range(tries):
                 tried[country] += 1
                 url = self.provider.build_url(country, secrets.token_hex(6))
@@ -96,7 +116,8 @@ class Pool:
         try:
             async with httpx.AsyncClient(proxy=url, timeout=15) as c:
                 r = await c.get(
-                    "http://ip-api.com/json?fields=status,countryCode,query,as")
+                    "http://ip-api.com/json?fields=status,countryCode,query,as,"
+                    "isp,org,proxy,hosting,mobile")
             d = r.json()
         except Exception as e:
             raise GeoMismatch("probe: " + type(e).__name__)
@@ -108,8 +129,11 @@ class Pool:
         asn = d.get("as", "")
         if not self.allow_hosting and any(h in asn.lower() for h in HOSTING):
             raise GeoMismatch("hosting " + asn)
+        if not self.allow_hosting and d.get("proxy"):
+            raise GeoMismatch("proxy " + asn)
+        db.gb_add(0.5)
         return d["query"], asn, actual
 
     @staticmethod
-    def _asn_saturated(cc, asn, window=3):
+    def _asn_saturated(cc, asn, window=6):
         return db.last_asns(cc, window).count(asn) >= 2

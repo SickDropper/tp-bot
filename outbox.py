@@ -108,9 +108,8 @@ def push(oid):
             raise RuntimeError("wiersz nie zapisal sie, numer " + str(rownum))
         log.finish(rownum, p.get("status", "pending"), p.get("error", ""),
                    p.get("review_url", ""))
-        if p.get("status", "pending") != "pending":
-            with db.tx() as c:
-                c.execute("UPDATE outbox SET status='sent' WHERE id=?", (oid,))
+        with db.tx() as c:
+            c.execute("UPDATE outbox SET status='sent' WHERE id=?", (oid,))
     finally:
         _unlock()
 
@@ -136,16 +135,16 @@ def start(ident, target, lease, body=None, market_key=""):
         "nr": _v(target, "nr", 0),
         "rynek": market_key or _v(target, "market_key"),
     }
+    key = str(p.get("nr")) + ":" + str(p.get("email")) + ":" + data
     cur = db.conn().execute(
-        "INSERT INTO outbox (payload, status, tries) VALUES (?, 'queued', 0)",
-        (json.dumps(p, ensure_ascii=False),))
+        "INSERT OR IGNORE INTO outbox (payload, status, tries, created_at, key)"
+        " VALUES (?, 'queued', 0, ?, ?)",
+        (json.dumps(p, ensure_ascii=False), _now()[0], key))
     db.conn().commit()
-    oid = cur.lastrowid
-    try:
-        push(oid)
-    except Exception as e:
-        print("[sheet] push start:", type(e).__name__, str(e)[:120])
-    return oid
+    if cur.rowcount:
+        return cur.lastrowid
+    row = db.conn().execute("SELECT id FROM outbox WHERE key=?", (key,)).fetchone()
+    return row["id"] if row else None
 
 
 def update(oid, **kw):
@@ -164,10 +163,8 @@ def finish(oid, status, error="", review_url="", post_id=None):
     if post_id is not None:
         kw["post_id"] = post_id
     update(oid, **kw)
-    try:
-        push(oid)
-    except Exception as e:
-        print("[sheet] push finish:", type(e).__name__, str(e)[:120])
+    with db.tx() as c:
+        c.execute("UPDATE outbox SET status='queued' WHERE id=?", (oid,))
 
 
 def pending():
@@ -197,7 +194,7 @@ async def flush(stop):
                 with db.tx() as c:
                     c.execute("UPDATE outbox SET tries=tries+1 WHERE id=?", (row["id"],))
                     c.execute("UPDATE outbox SET status='failed'"
-                              " WHERE id=? AND tries>=4", (row["id"],))
+                              " WHERE id=? AND tries>=6", (row["id"],))
         await asyncio.sleep(5)
 
 

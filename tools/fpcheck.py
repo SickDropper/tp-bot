@@ -45,4 +45,10 @@ if __name__ == "__main__":
     ap.add_argument("--country", default="pl")
     ap.add_argument("--n", type=int, default=5)
     a = ap.parse_args()
-    asyncio.run(main(a.country, a.n))
+    async def _run():
+        try:
+            await main(a.country, a.n)
+        finally:
+            await browser.shutdown()
+
+    asyncio.run(_run())

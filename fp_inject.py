@@ -1,7 +1,7 @@
 INIT = """
 window.__fp = 1;
 (() => {
-  const d = %(device)s, cv = %(canvas_seed)d, av = %(audio_seed)d;
+  const d = %(device)s, cv = %(canvas_seed)d, av = %(audio_seed)d, maj = %(major)s;
   const N = Navigator.prototype;
   const def = (o, k, v) => { try {
     Object.defineProperty(o, k, {get: () => v, configurable: true});
@@ -12,27 +12,63 @@ window.__fp = 1;
   if (d.mem) def(N, 'deviceMemory', d.mem);
   def(N, 'maxTouchPoints', d.touch);
   def(N, 'webdriver', false);
+  def(N, 'languages', %(languages)s);
+  window.__fpmiss = (d.fonts_missing || [])[0] || '';
+
+  const brands = [
+    {brand: 'Google Chrome', version: maj},
+    {brand: 'Chromium', version: maj},
+    {brand: 'Not_A Brand', version: '24'},
+  ];
+  const pelne = [
+    {brand: 'Google Chrome', version: maj + '.0.0.0'},
+    {brand: 'Chromium', version: maj + '.0.0.0'},
+    {brand: 'Not_A Brand', version: '24.0.0.0'},
+  ];
 
   if (navigator.userAgentData) {
     try {
-      const orig = NavigatorUAData.prototype.getHighEntropyValues;
+      const ua = navigator.userAgentData;
+      def(ua, 'brands', brands);
+      def(ua, 'platform', d.os);
+      def(ua, 'mobile', d.mobile === '?1');
       NavigatorUAData.prototype.getHighEntropyValues = function (hints) {
-        return orig.call(this, hints).then(r => Object.assign(r, {
-          platform: d.os, platformVersion: '', architecture: 'x86', bitness: '64',
-          model: '', uaFullVersion: (navigator.userAgent.split('/')[1] || '')
-        }));
+        return Promise.resolve({
+          brands: brands, fullVersionList: pelne,
+          platform: d.os, platformVersion: d.osv,
+          architecture: d.arch, bitness: '64', model: d.model,
+          mobile: d.mobile === '?1', uaFullVersion: maj + '.0.0.0',
+          wow64: false,
+        });
       };
-      def(navigator.userAgentData, 'platform', d.os);
-      def(navigator.userAgentData, 'mobile', d.mobile === '?1');
     } catch (e) {}
   }
 
-  const gl = WebGLRenderingContext.prototype.getParameter;
-  WebGLRenderingContext.prototype.getParameter = function (p) {
+  try {
+    const fp = [
+      {name: 'PDF Viewer', filename: 'internal-pdf-viewer', desc: 'Portable Document Format'},
+      {name: 'Chrome PDF Viewer', filename: 'internal-pdf-viewer', desc: 'Portable Document Format'},
+      {name: 'Chromium PDF Viewer', filename: 'internal-pdf-viewer', desc: 'Portable Document Format'},
+    ];
+    def(N, 'plugins', fp);
+    def(N, 'mimeTypes', [{type: 'application/pdf'}, {type: 'text/pdf'}]);
+  } catch (e) {}
+
+  const gl1 = WebGLRenderingContext.prototype.getParameter;
+  const gl2 = window.WebGL2RenderingContext
+    ? WebGL2RenderingContext.prototype.getParameter : null;
+  const podmien = (orig) => function (p) {
     if (p === 37445) return d.gl_vendor;
     if (p === 37446) return d.gl_renderer;
-    return gl.call(this, p);
+    if (p === 3379) return 16384;
+    if (p === 34024) return 16384;
+    if (p === 3386) return new Int32Array([16384, 16384]);
+    if (p === 33901) return new Float32Array([1, 1]);
+    if (p === 33902) return new Float32Array([1, 1]);
+    return orig.call(this, p);
   };
+  WebGLRenderingContext.prototype.getParameter = podmien(gl1);
+  if (gl2) WebGL2RenderingContext.prototype.getParameter = podmien(gl2);
 
   let s = cv;
   const rnd = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
@@ -42,6 +78,14 @@ window.__fp = 1;
     for (let i = 0; i < img.data.length; i += 4)
       if (rnd() < 0.06) img.data[i] = (img.data[i] + (rnd() < 0.5 ? 1 : -1)) & 255;
     return img;
+  };
+
+  const mt = CanvasRenderingContext2D.prototype.measureText;
+  CanvasRenderingContext2D.prototype.measureText = function (t) {
+    const r = mt.call(this, t), w0 = r.width, k = 1 + (d.mtw || 0);
+    try { Object.defineProperty(r, 'width',
+      {get: () => w0 * k, configurable: true}); } catch (e) {}
+    return r;
   };
 
   const tdu = HTMLCanvasElement.prototype.toDataURL;
@@ -68,6 +112,16 @@ window.__fp = 1;
     gfd.call(this, a); s = av;
     for (let i = 0; i < a.length; i++) a[i] += (rnd() - 0.5) * 0.02;
   };
+
+  try {
+    const chk = document.fonts.check.bind(document.fonts);
+    const brak = d.fonts_missing || [];
+    document.fonts.check = function (f, t) {
+      const fam = String(f || '');
+      if (brak.some(x => fam.includes(x))) return false;
+      return chk(f, t);
+    };
+  } catch (e) {}
 })();
 """
 
@@ -91,10 +145,12 @@ PROBE = """() => {
     screen: [screen.width, screen.height],
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
     lang: navigator.language, webdriver: navigator.webdriver,
+    fonts: [document.fonts.check('12px ' + (window.__fpmiss || 'Arial'))],
     gl: (w && ext) ? w.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null,
     canvas: (h >>> 0).toString(16) + ':' + url.length
   };
-}"""
+}
+"""
 
 
 class FpMismatch(Exception):
@@ -116,6 +172,8 @@ def check(obs, ident):
     ]:
         if got != want:
             raise FpMismatch(name + ": " + str(got) + " != " + str(want))
+    if d.get("fonts_missing") and obs["fonts"][0] is not False:
+        raise FpMismatch("fonty: override nie zadzialal")
     if obs["gl"] is not None and obs["gl"] != d["gl_renderer"]:
         raise FpMismatch("gl: " + str(obs["gl"]) + " != " + d["gl_renderer"])
     if obs["webdriver"] is not False:

@@ -241,6 +241,8 @@ async def dismiss_consent(page):
 
 async def assert_target(page, target):
     want = bare(target["domain"])
+    if not want:
+        return
     try:
         text = (await page.evaluate(
             "() => (document.body && document.body.innerText || '')")).lower()
@@ -296,6 +298,8 @@ async def _launch(ident, lease):
         "device": json.dumps(dev),
         "canvas_seed": ident["canvas_seed"],
         "audio_seed": ident["audio_seed"],
+        "major": '"' + major + '"',
+        "languages": json.dumps([ident["locale"], ident["lang"], "en"]),
     }
     try:
         await ctx.add_init_script(script)
@@ -304,7 +308,6 @@ async def _launch(ident, lease):
 
     page = ctx.pages[0] if ctx.pages else await ctx.new_page()
     _bind(page, script)
-    await page.add_init_script(script)
 
     obs = None
     for attempt in range(2):
@@ -337,13 +340,31 @@ async def warmup(page, target):
     if prof:
         try:
             await _goto(page, prof, wait_until="domcontentloaded", timeout=45000)
-            await page.wait_for_timeout(1200)
-            for _ in range(2):
-                await page.mouse.wheel(0, 700)
-                await page.wait_for_timeout(900)
+            await page.wait_for_timeout(random.randint(1800, 3600))
+            for _ in range(random.randint(2, 4)):
+                await page.mouse.wheel(0, random.randint(350, 900))
+                await page.wait_for_timeout(random.randint(900, 2200))
+            karty = page.locator('article a[href*="/reviews/"]')
+            for i in range(min(await karty.count(), random.randint(*config.READ_REVIEWS))):
+                try:
+                    await karty.nth(i).click(timeout=6000)
+                    await page.wait_for_timeout(random.randint(2500, 6000))
+                    for _ in range(random.randint(1, 3)):
+                        await page.mouse.wheel(0, random.randint(300, 800))
+                        await page.wait_for_timeout(random.randint(700, 1800))
+                    await page.go_back(wait_until="domcontentloaded", timeout=30000)
+                    await page.wait_for_timeout(random.randint(900, 2000))
+                except Exception:
+                    break
+            if random.random() < 0.45:
+                try:
+                    await page.mouse.wheel(0, 2400)
+                    await page.wait_for_timeout(1200)
+                except Exception:
+                    pass
         except Exception:
             pass
-    await page.wait_for_timeout(random.randint(20000, 50000))
+    await page.wait_for_timeout(random.randint(20000, 45000))
 
 
 async def _wpisz(page, sel, tekst):
@@ -357,7 +378,7 @@ async def _wpisz(page, sel, tekst):
     except Exception:
         pass
     try:
-        await page.keyboard.type(tekst, delay=30)
+        await page.keyboard.type(tekst, delay=random.randint(*config.TYPING_DELAY))
     except Exception:
         pass
 
@@ -675,10 +696,17 @@ async def fill_review(page, stars, body, days_back=2, incentive=False):
         await el.nth(stars - 1).click()
     else:
         await page.locator('[aria-label*="' + str(stars) + '"]:visible').first.click()
-    await page.wait_for_timeout(600)
-    await _fill(page, ["textarea"], body["text"])
-    await _fill(page, ['input[name="title"]', 'input[placeholder*="tytu"]',
-                       'input[type="text"]'], body["title"])
+    await page.wait_for_timeout(random.randint(700, 1600))
+    await _wpisz(page, "textarea", body["text"])
+    try:
+        if not await page.locator("textarea").first.input_value():
+            await _fill(page, ["textarea"], body["text"])
+    except Exception:
+        pass
+    await page.wait_for_timeout(random.randint(900, 2400))
+    await _wpisz(page, 'input[name="title"], input[placeholder*="tytu"],'
+                       ' input[type="text"]', body["title"])
+    await page.wait_for_timeout(random.randint(*config.TYPING_DELAY) * 4)
 
     d = (datetime.date.today() - datetime.timedelta(days=days_back)).isoformat()
     el = page.locator('input[data-date-of-experience-input="true"], '
@@ -729,7 +757,12 @@ async def _big_recaptcha(page):
 
 async def submit(page):
     await dismiss_consent(page)
-    await page.wait_for_timeout(1200)
+    await page.wait_for_timeout(random.randint(2000, 5000))
+    for _ in range(random.randint(1, 3)):
+        await page.mouse.wheel(0, -random.randint(200, 600))
+        await page.wait_for_timeout(random.randint(600, 1500))
+    await page.mouse.wheel(0, 900)
+    await page.wait_for_timeout(random.randint(800, 2000))
 
     inp, lab = await _oswiadczenie(page)
     if inp is not None and not await _zaznacz(inp, lab):
@@ -794,6 +827,14 @@ async def submit(page):
 
     href = await _review_link(page)
 
+    try:
+        tresc = (await page.evaluate(
+            "() => document.body.innerText.slice(0, 1200)")).lower()
+    except Exception:
+        tresc = ""
+    if any(k in tresc for k in ("oczekuje", "pending", "moderacj", "sprawdz")):
+        await _snap(page, "10c-pending")
+
     if "/evaluate/" in page.url:
         if await _big_recaptcha(page):
             raise Captcha("captcha")
@@ -811,6 +852,17 @@ async def submit(page):
     await _snap(page, "11-settled")
 
     return href or page.url
+
+
+async def shutdown():
+    global _p, _major
+    if _p is not None:
+        try:
+            await _p.stop()
+        except Exception:
+            pass
+    _p = None
+    _major = None
 
 
 def reset_driver():

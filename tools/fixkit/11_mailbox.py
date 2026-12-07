@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "mailbox.py"
 s = P.read_text(encoding="utf-8")
 
-if "LIVE" in s and "mail_store" in s:
+if "_zapisz_live" in s:
     raise SystemExit("mailbox.py: juz latany")
 
 

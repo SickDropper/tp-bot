@@ -127,11 +127,11 @@ async def _linki_tm(acc):
     return out
 
 
-def _linki(adres, acc):
+async def _linki(adres, acc):
     if acc.get("provider") == "mailtm":
-        import asyncio
-        return asyncio.run(_linki_tm(acc))
-    return _linki_imap(adres, acc)
+        return await _linki_tm(acc)
+    import asyncio
+    return await asyncio.to_thread(_linki_imap, adres, acc)
 
 
 async def run_one(vq, row, market, pool):
@@ -141,7 +141,7 @@ async def run_one(vq, row, market, pool):
         db.verify_set(vq["id"], "gone", "brak konta w bazie")
         return
     try:
-        linki = _linki(vq["mail"], acc)
+        linki = await _linki(vq["mail"], acc)
     except Exception as e:
         linki = []
         print("   [verify] skrzynka:", type(e).__name__, str(e)[:100])

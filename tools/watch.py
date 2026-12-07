@@ -13,11 +13,20 @@ TP_FROM = "trustpilot"
 
 
 def _live():
+    out = []
     try:
         with open(config.LIVE_MAILBOXES, encoding="utf-8") as f:
-            return json.load(f)
+            out = json.load(f)
     except Exception:
-        return []
+        out = []
+    znane = {r.get("address") for r in out}
+    for r in db.mail_keepalive(50):
+        if r["email"] in znane:
+            continue
+        out.append({"address": r["email"], "password": r["password"],
+                    "provider": "mailtm" if r["provider"] != "gmail" else "gmail",
+                    "until": r["until"]})
+    return out
 
 
 def _save(rows):
@@ -70,6 +79,7 @@ def gmail(rec):
 
 
 async def main():
+    db.gb_add(0)
     async with httpx.AsyncClient(timeout=30) as c:
         while True:
             rows = _live()

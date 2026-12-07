@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "outbox.py"
 s = P.read_text(encoding="utf-8")
 
-if "def push(oid)" in s and "async def astart" in s:
+if "created_at, key" in s:
     raise SystemExit("outbox.py: juz latany")
 
 
@@ -16,7 +16,7 @@ def sub(old, new, tag):
     s = s.replace(old, new, 1)
 
 
-# push nie zalezy od statusu, zawsze domyka wiersz
+# push domyka wiersz niezaleznie od statusu
 sub('''        log.finish(rownum, p.get("status", "pending"), p.get("error", ""),
                    p.get("review_url", ""))
         if p.get("status", "pending") != "pending":
@@ -51,7 +51,7 @@ sub('''    cur = db.conn().execute(
     return row["id"] if row else None''',
     "start")
 
-# finish: bez synchronicznego push
+# finish: tylko aktualizacja, push robi flusher
 sub('''    update(oid, **kw)
     try:
         push(oid)
@@ -62,23 +62,11 @@ sub('''    update(oid, **kw)
         c.execute("UPDATE outbox SET status='queued' WHERE id=?", (oid,))''',
     "finish")
 
-# usuwanie wyslanych po dacie
-sub('''    conn().execute("DELETE FROM outbox WHERE status='sent' AND substr(payload,"
-                   " instr(payload,'\\"data\\": \\"')+9, 10) < ?", (cut[:10],))''',
-    '''    conn().execute("DELETE FROM outbox WHERE status='sent'"
-                   " AND COALESCE(created_at,'') < ?", (cut[:10],))''',
-    "prune")
-
-# flusher: bledy nie zapętlają wiersza w nieskończoność
-sub('''                with db.tx() as c:
-                    c.execute("UPDATE outbox SET tries=tries+1 WHERE id=?", (row["id"],))
-                    c.execute("UPDATE outbox SET status='failed'"
+# flusher: wiecej prob, bez zapetlenia
+sub('''                    c.execute("UPDATE outbox SET status='failed'"
                               " WHERE id=? AND tries>=4", (row["id"],))''',
-    '''                with db.tx() as c:
-                    c.execute("UPDATE outbox SET tries=tries+1 WHERE id=?", (row["id"],))
-                    c.execute("UPDATE outbox SET status='failed'"
-                              " WHERE id=? AND tries>=6", (row["id"],))
-                    c.execute("UPDATE outbox SET check_at=NULL WHERE 0")''',
+    '''                    c.execute("UPDATE outbox SET status='failed'"
+                              " WHERE id=? AND tries>=6", (row["id"],))''',
     "flush")
 
 P.write_text(s, encoding="utf-8")

@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "orchestrator.py"
 s = P.read_text(encoding="utf-8")
 
-if "zostaw = False" in s and "await browser.signup(page, ident, code_task)" in s:
+if 'db.warm_drop(ident["id"], "used")\n        zostaw = True' in s:
     raise SystemExit("orchestrator.py: juz latany")
 
 

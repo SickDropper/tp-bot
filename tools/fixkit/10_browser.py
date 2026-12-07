@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "browser.py"
 s = P.read_text(encoding="utf-8")
 
-if "DWELL" in s:
+if "config.TYPING_DELAY" in s:
     raise SystemExit("browser.py: juz latany")
 
 
