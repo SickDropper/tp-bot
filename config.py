@@ -88,6 +88,8 @@ UNIQUE_TAB = os.getenv("UNIQUE_TAB", "Summary")
 UNIQUE_DOMAIN_COL = int(os.getenv("UNIQUE_DOMAIN_COL", "3"))
 UNIQUE_COUNT_COL = int(os.getenv("UNIQUE_COUNT_COL", "7"))
 UNIQUE_FIRST_ROW = int(os.getenv("UNIQUE_FIRST_ROW", "3"))
+UNIQUE_DELETED_ROW = int(os.getenv("UNIQUE_DELETED_ROW", "10"))
+UNIQUE_DELETED_COL = int(os.getenv("UNIQUE_DELETED_COL", "14"))
 POST_TTL_DAYS = int(os.getenv("POST_TTL_DAYS", "7"))
 
 RAMP_DAYS = int(os.getenv("RAMP_DAYS", "21"))

@@ -22,6 +22,18 @@ def _ws():
         .worksheet(config.UNIQUE_TAB)
 
 
+def deleted_count():
+    import db
+    return db.conn().execute(
+        "SELECT COUNT(*) FROM posts WHERE state='deleted'").fetchone()[0]
+
+
+def set_deleted(wartosc):
+    _ws().update_cell(config.UNIQUE_DELETED_ROW,
+                      config.UNIQUE_DELETED_COL, int(wartosc))
+    return wartosc
+
+
 def bump(domain, delta=1):
     """Zmienia licznik domeny o delta. Zwraca nowa wartosc albo None."""
     want = _norm(domain)

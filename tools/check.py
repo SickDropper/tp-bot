@@ -262,6 +262,12 @@ async def _czekaj_na_profil(page, post, powod):
         db.mark_deleted(post["nr"], post["h"], post["id"])
         _oznacz(post["id"], "deleted", "opinia usunieta")
         try:
+            n = await asyncio.to_thread(unique_log.set_deleted,
+                                        unique_log.deleted_count())
+            print("   [usuniete]", n)
+        except Exception as e:
+            print("   [usuniete]", type(e).__name__, str(e)[:120])
+        try:
             n = await asyncio.to_thread(unique_log.bump,
                                         _pole(post["id"], ("strona", "domena")), -1)
             print("   [licznik]", n)
@@ -283,6 +289,12 @@ async def _czekaj_na_profil(page, post, powod):
     if _wiek(post) >= config.POST_TTL_DAYS * 86400:
         db.mark_deleted(post["nr"], post["h"], post["id"])
         _oznacz(post["id"], "deleted", "opinia usunieta")
+        try:
+            n = await asyncio.to_thread(unique_log.set_deleted,
+                                        unique_log.deleted_count())
+            print("   [usuniete]", n)
+        except Exception as e:
+            print("   [usuniete]", type(e).__name__, str(e)[:120])
         nxt = (_now() + timedelta(days=config.RECHECK_DAYS[1])
                ).isoformat(timespec="seconds")
         db.conn().execute("UPDATE posts SET check_at=? WHERE id=?",
