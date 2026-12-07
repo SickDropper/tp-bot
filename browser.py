@@ -476,6 +476,21 @@ async def signup(page, ident, code_task):
             except Exception:
                 pass
 
+        if not await page.locator(EMAIL_SEL).count():
+            kraj = ident["locale"].split("-")[-1].lower()
+            etykieta = KRAJ_LABEL.get(kraj)
+            if etykieta:
+                for sel in ('button:has-text("' + etykieta + '")',
+                            'a:has-text("' + etykieta + '")'):
+                    try:
+                        loc = page.locator(sel).first
+                        if await loc.count():
+                            await loc.click(force=True, timeout=4000)
+                            await page.wait_for_timeout(2500)
+                            break
+                    except Exception:
+                        continue
+
         if "end-of-the-line" in page.url:
             await _snap(page, "07-end-of-line-" + str(round_))
             raise Captcha("end-of-the-line")
@@ -640,6 +655,16 @@ async def open_evaluate(page, target):
 
 
 OSWIADCZENIE = "Przesyłając tę recenzję"
+
+KRAJ_LABEL = {"pl": "Polska", "de": "Deutschland", "at": "Österreich",
+              "pt": "Portugal", "es": "España", "nl": "Nederland",
+              "cz": "Česko", "sv": "Sverige", "it": "Italia",
+              "fr": "France", "gb": "United Kingdom", "ie": "Ireland",
+              "gr": "Ελλάδα", "si": "Slovenija", "bg": "България",
+              "dk": "Danmark", "ee": "Eesti", "hr": "Hrvatska",
+              "hu": "Magyarország", "lt": "Lietuva", "lu": "Luxembourg",
+              "lv": "Latvija", "mt": "Malta", "ro": "România",
+              "sk": "Slovensko", "be": "België"}
 
 
 async def _zaznacz(loc, label=None):

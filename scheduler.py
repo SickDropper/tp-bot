@@ -18,6 +18,19 @@ def outside_hours(tz):
     return not (config.QUIET[0] <= h < config.QUIET[1])
 
 
+def sprawdz_dysk():
+    import shutil as _sh
+    try:
+        wolne = _sh.disk_usage('.').free / (1024 ** 3)
+    except Exception:
+        return
+    if wolne < config.DISK_ALERT_GB:
+        alerts.alert("disk_low", "wolne miejsce: " + str(round(wolne, 1))
+                     + " GB")
+    else:
+        alerts.resolve("disk_low")
+
+
 def sprawdz_maile():
     ile = mailbox.pool_left()
     if ile > max(config.MAIL_ALERT_AT):
@@ -123,7 +136,10 @@ async def worker(pool, targets, zajete):
             await asyncio.sleep(120)
         except Exception as e:
             print("blad", t["nr"], e)
-            db.quarantine(t["nr"])
+            trup = ("Connection closed" in str(e)
+                    or "Target closed" in str(e)
+                    or "socket.send" in str(e))
+            db.quarantine(t["nr"], 2 if trup else 48)
         finally:
             zajete.discard(t["nr"])
         await asyncio.sleep(random.uniform(*config.SPACING))
@@ -153,6 +169,7 @@ async def run():
                              + str(round(db.gb_month(), 1)))
             db.prune_outbox()
             sprawdz_maile()
+            sprawdz_dysk()
             await potwierdzaj(pool, targets)
             await dolewaj_warm(pool, targets)
             await przegladaj(pool, targets)

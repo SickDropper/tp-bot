@@ -41,7 +41,9 @@ THIN = {"LU", "MT", "LV", "LT", "EE", "SI", "HR"}
 FALLBACK = {
     "LU": ["be", "fr", "de"], "MT": ["it", "en"], "LV": ["lt", "ee"],
     "LT": ["lv", "ee"], "EE": ["lt", "lv"], "SI": ["hr", "at"],
-    "HR": ["si", "at"],
+    "HR": ["si", "at"], "RO": ["bg", "hu"], "PT": ["es"],
+    "BE": ["nl", "fr", "de"], "GR": ["bg", "it"], "SK": ["cz", "at"],
+    "BG": ["ro", "gr"], "CZ": ["sk", "at"],
 }
 
 

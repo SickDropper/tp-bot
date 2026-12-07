@@ -55,10 +55,10 @@ EXP_DAYS = (int(os.getenv("EXP_DAYS_MIN", "2")), int(os.getenv("EXP_DAYS_MAX", "
 INCENTIVE_P = float(os.getenv("INCENTIVE_P", "0.35"))
 
 WARM = os.getenv("WARM", "1") == "1"
-WARM_TARGET = int(os.getenv("WARM_TARGET", "4"))
+WARM_TARGET = int(os.getenv("WARM_TARGET", "30"))
 WARM_AGE_DAYS = (int(os.getenv("WARM_AGE_MIN", "1")), int(os.getenv("WARM_AGE_MAX", "2")))
-WARM_TTL_DAYS = int(os.getenv("WARM_TTL_DAYS", "12"))
-WARM_BROWSE_MIN = int(os.getenv("WARM_BROWSE_MIN", "2"))
+WARM_TTL_DAYS = int(os.getenv("WARM_TTL_DAYS", "21"))
+WARM_BROWSE_MIN = int(os.getenv("WARM_BROWSE_MIN", "1"))
 WARM_BROWSE_GAP_H = float(os.getenv("WARM_BROWSE_GAP_H", "6"))
 VERIFY_DELAY_H = (float(os.getenv("VERIFY_DELAY_MIN", "2")),
                   float(os.getenv("VERIFY_DELAY_MAX", "20")))
@@ -108,5 +108,6 @@ MIN_GAP_H = (float(os.getenv("MIN_GAP_H_MIN", "6")),
 RAMP_WEEK1 = int(os.getenv("RAMP_WEEK1", "3"))
 RAMP_WEEK2 = int(os.getenv("RAMP_WEEK2", "8"))
 CHECK_PENDING_H = float(os.getenv("CHECK_PENDING_H", "12"))
+DISK_ALERT_GB = float(os.getenv("DISK_ALERT_GB", "25"))
 MAIL_ALERT_AT = tuple(int(x) for x in
                       os.getenv("MAIL_ALERT_AT", "200,50,0").split(",") if x.strip())
