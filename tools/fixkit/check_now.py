@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import asyncio
+import sys
 
 from patchright.async_api import async_playwright
 
@@ -10,8 +11,15 @@ import tools.check as chk
 
 
 async def main():
-    post = db.conn().execute(
-        "select * from posts order by id desc limit 1").fetchone()
+    pid = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    if pid:
+        post = db.conn().execute("select * from posts where id=?",
+                                 (pid,)).fetchone()
+    else:
+        post = db.conn().execute(
+            "select * from posts order by id desc limit 1").fetchone()
+    if not post:
+        raise SystemExit("brak posta")
     print("post:", dict(post))
     p = await async_playwright().start()
     b = await p.chromium.launch(headless=True, args=chk.ARGS)
