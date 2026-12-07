@@ -64,7 +64,7 @@ async def warm_one(target, pool, attempt=0):
     lease = await pool.acquire(ident["cc"], ident["id"], forbidden,
                                target.get("fallback_cc", ()))
     ident["ip"] = lease.ip
-    box = Mailbox(proxy=lease.url)
+    box = Mailbox(proxy=lease.url, name=ident["name"])
     ctx = None
     code_task = None
     ok = False
@@ -219,7 +219,7 @@ async def one_review(target, pool, attempt=0):
     lease = await pool.acquire(ident["cc"], ident["id"], forbidden,
                                target.get("fallback_cc", ()))
     ident["ip"] = lease.ip
-    box = Mailbox(proxy=lease.url)
+    box = Mailbox(proxy=lease.url, name=ident["name"])
     ctx = None
     oid = None
     code_task = None

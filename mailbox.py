@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import asyncio, email, imaplib, json, os, random, re, secrets, string, time
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -57,6 +58,17 @@ def _alias(base):
     if "+" not in local:
         local += "+" + "".join(secrets.choice(ALPHABET) for _ in range(8))
     return local + "@" + dom
+
+
+def _local_from(name):
+    if not name:
+        return _rand_local(12)
+    baza = unicodedata.normalize("NFKD", name.lower())
+    baza = "".join(c for c in baza if not unicodedata.combining(c))
+    baza = re.sub(r"[^a-z0-9]+", ".", baza).strip(".")
+    if not baza:
+        return _rand_local(12)
+    return baza + str(secrets.randbelow(90) + 10)
 
 
 def _rand_local(n=12):
@@ -177,8 +189,9 @@ def _pool_mark(acc, pole):
 
 
 class Mailbox:
-    def __init__(self, proxy=None):
+    def __init__(self, proxy=None, name=None):
         self.proxy = proxy
+        self.name = name
         self.address = None
         self._pwd = None
         self._cred = None
@@ -320,7 +333,7 @@ class Mailbox:
             r.raise_for_status()
             domains = [d["domain"] for d in r.json()["hydra:member"]]
             domains = [d for d in domains if d.lower() not in forbidden] or domains
-            addr = _rand_local() + "@" + secrets.choice(domains)
+            addr = _local_from(self.name) + "@" + secrets.choice(domains)
             pwd = secrets.token_urlsafe(18)
             r = await self.client.post("/accounts", json={"address": addr, "password": pwd})
             if r.status_code in (200, 201):

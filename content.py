@@ -13,7 +13,7 @@ JACCARD = 0.55
 LEN_BUCKETS = ((18, 55), (55, 110), (110, 180))
 STAR_W = ((5, 60), (4, 25), (3, 12), (2, 3))
 STAR_PREF = {5: 60, 4: 25, 3: 12, 2: 3}
-TITLE_MIN, TITLE_MAX = 3, 7
+TITLE_MIN, TITLE_MAX = 3, 5
 
 
 class ContentExhausted(Exception):
@@ -136,6 +136,8 @@ def _title_ok(tytul, tekst):
         return False
     if open4(tytul) == open4(tekst):
         return False
+    if "," in (tytul or "") or " - " in (tytul or ""):
+        return False
     return True
 
 
@@ -145,7 +147,7 @@ def _tytul(c, rnd):
     w = words(c["text"])
     for n in (5, 4, 6, 3):
         if len(w) >= n:
-            return " ".join(w[:n]).capitalize()
+            return " ".join(w[:n]).replace(",", "").capitalize()
     return "Opinia"
 
 
@@ -177,9 +179,9 @@ def pick(target, seen, recent=None, rnd=None, hist=None):
         raise ContentExhausted(target["nr"])
 
     if want_lang and any(c.get("lang") for c in wpisy):
-        wpisy = [c for c in wpisy if c.get("lang") == want_lang]
-        if not wpisy:
-            raise WrongLanguage(str(target["nr"]) + " " + str(want_lang))
+        w_lang = [c for c in wpisy if c.get("lang") == want_lang]
+        if w_lang:
+            wpisy = w_lang
 
     tri_f, open_f = _counts(seen)
     pula = [c for c in wpisy

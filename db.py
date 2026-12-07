@@ -431,6 +431,8 @@ def due_targets(targets, limit=5):
         "SELECT nr, hour_pref FROM targets_state WHERE state='active'"
         " AND next_due_at<=? AND COALESCE(done_week,0) <"
         "   (CASE WHEN COALESCE(first_seen,'') > ? THEN 1 ELSE 99 END)"
+        " AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.nr=targets_state.nr"
+        "   AND p.state='posted')"
         " ORDER BY next_due_at LIMIT ?",
         (now(), ramp, limit * 4)).fetchall()
     by_nr = {t["nr"]: t for t in targets}

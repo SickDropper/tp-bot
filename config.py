@@ -62,12 +62,12 @@ WARM_BROWSE_MIN = int(os.getenv("WARM_BROWSE_MIN", "2"))
 WARM_BROWSE_GAP_H = float(os.getenv("WARM_BROWSE_GAP_H", "6"))
 VERIFY_DELAY_H = (float(os.getenv("VERIFY_DELAY_MIN", "2")),
                   float(os.getenv("VERIFY_DELAY_MAX", "20")))
-PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "30"))
+PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "90"))
 
 FOUR_STAR_DAYS = int(os.getenv("FOUR_STAR_DAYS", "7"))
 HOUR_SPREAD = int(os.getenv("HOUR_SPREAD", "1"))
 
-MAIL_KEEPALIVE_DAYS = int(os.getenv("MAIL_KEEPALIVE_DAYS", "30"))
+MAIL_KEEPALIVE_DAYS = int(os.getenv("MAIL_KEEPALIVE_DAYS", "90"))
 CHECK_AFTER_MIN = int(os.getenv("CHECK_AFTER_MIN", "30"))
 CHECK_AFTER_H = int(os.getenv("CHECK_AFTER_H", "48"))
 
