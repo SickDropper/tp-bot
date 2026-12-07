@@ -244,6 +244,13 @@ async def _czekaj_na_profil(page, post, powod):
         db.mark_visible(post["nr"], post["id"])
         if not post["confirmed_at"]:
             db.mark_confirmed(post["nr"], post["id"])
+            try:
+                n = await asyncio.to_thread(
+                    unique_log.bump,
+                    _pole(post["id"], ("strona", "domena")), 1)
+                print("   [licznik]", n)
+            except Exception as e:
+                print("   [licznik]", type(e).__name__, str(e)[:120])
             dni = random.randint(*config.RECHECK_DAYS)
             nxt = (_now() + timedelta(days=dni)).isoformat(timespec="seconds")
             db.conn().execute("UPDATE posts SET check_at=? WHERE id=?",

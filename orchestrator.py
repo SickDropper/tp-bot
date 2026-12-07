@@ -152,10 +152,6 @@ async def _one_warm(target, pool, row, market, market_key):
         zostaw = True
         print("   [warm] uzyte konto wieku",
               round(db.warm_age_days(ident["id"]), 1), "dni")
-        try:
-            await asyncio.to_thread(unique_log.bump, target["domain"], 1)
-        except Exception as e:
-            print("   [licznik]", type(e).__name__, str(e)[:120])
         return url
     except IpDrift:
         if oid: outbox.finish(oid, "geo_fail", "ip drift")
@@ -267,10 +263,6 @@ async def one_review(target, pool, attempt=0):
         db.verify_add(ident["id"], pid, ident["email"], url)
         db.warm_drop(ident["id"], "used")
         zostaw = True
-        try:
-            await asyncio.to_thread(unique_log.bump, target["domain"], 1)
-        except Exception as e:
-            print("   [licznik]", type(e).__name__, str(e)[:120])
         return url
     except IpDrift:
         if oid: outbox.finish(oid, "geo_fail", "ip drift")
