@@ -226,6 +226,11 @@ async def _autor(post):
         if ctx:
             try:
                 await ctx.close()
+                browser.trim(config.PROFILE_DIR + "/" + ident["id"])
+            except Exception:
+                pass
+            try:
+                await ctx.close()
             except Exception:
                 pass
         try:
@@ -251,6 +256,10 @@ async def _czekaj_na_profil(page, post, powod):
                 print("   [licznik]", n)
             except Exception as e:
                 print("   [licznik]", type(e).__name__, str(e)[:120])
+            if not db.verify_wait(post["identity_id"]):
+                import shutil as _sh
+                _sh.rmtree(config.PROFILE_DIR + "/" + post["identity_id"],
+                           ignore_errors=True)
             dni = random.randint(*config.RECHECK_DAYS)
             nxt = (_now() + timedelta(days=dni)).isoformat(timespec="seconds")
             db.conn().execute("UPDATE posts SET check_at=? WHERE id=?",

@@ -1,4 +1,4 @@
-﻿import os
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -62,7 +62,7 @@ WARM_BROWSE_MIN = int(os.getenv("WARM_BROWSE_MIN", "1"))
 WARM_BROWSE_GAP_H = float(os.getenv("WARM_BROWSE_GAP_H", "6"))
 VERIFY_DELAY_H = (float(os.getenv("VERIFY_DELAY_MIN", "2")),
                   float(os.getenv("VERIFY_DELAY_MAX", "20")))
-PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "90"))
+PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "3"))
 
 FOUR_STAR_DAYS = int(os.getenv("FOUR_STAR_DAYS", "7"))
 HOUR_SPREAD = int(os.getenv("HOUR_SPREAD", "1"))
@@ -72,10 +72,10 @@ CHECK_AFTER_MIN = int(os.getenv("CHECK_AFTER_MIN", "30"))
 CHECK_AFTER_H = int(os.getenv("CHECK_AFTER_H", "48"))
 
 DB_PATH = _abs(os.getenv("DB_PATH", "data/bot.db"))
-PROFILE_DIR = _abs("data/profiles")
+PROFILE_DIR = _abs(os.getenv("PROFILE_DIR", "data/profiles"))
 DEBUG_DIR = _abs("data/debug")
 CONTENT_BANK = _abs("content_bank.json")
-GMAIL_ACCOUNTS = _abs("data/gmail_accounts.json")
+GMAIL_ACCOUNTS = _abs(os.getenv("GMAIL_ACCOUNTS", "data/gmail_accounts.json"))
 LIVE_MAILBOXES = _abs("data/live_mailboxes.json")
 
 QUIET = (int(os.getenv("QUIET_FROM", "7")), int(os.getenv("QUIET_TO", "23")))

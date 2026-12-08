@@ -43,6 +43,38 @@ def sprawdz_maile():
                          "zostalo " + str(ile) + " kont w puli")
 
 
+def sprzataj_debug(dni=2):
+    import os as _os
+    import time as _t
+    katalog = config.DEBUG_DIR
+    if not _os.path.isdir(katalog):
+        return
+    prog = _t.time() - dni * 86400
+    for f in _os.listdir(katalog):
+        fp = _os.path.join(katalog, f)
+        try:
+            if _os.path.getmtime(fp) < prog:
+                _os.remove(fp)
+        except Exception:
+            pass
+
+
+def sprzataj_debug(dni=2):
+    import os as _os
+    import time as _t
+    katalog = config.DEBUG_DIR
+    if not _os.path.isdir(katalog):
+        return
+    prog = _t.time() - dni * 86400
+    for f in _os.listdir(katalog):
+        fp = _os.path.join(katalog, f)
+        try:
+            if _os.path.getmtime(fp) < prog:
+                _os.remove(fp)
+        except Exception:
+            pass
+
+
 def sprzataj_warm():
     for i in db.prune_warm(config.WARM_TTL_DAYS):
         shutil.rmtree(config.PROFILE_DIR + "/" + i, ignore_errors=True)
@@ -176,6 +208,8 @@ async def run():
             licznik += 1
             if licznik % 10 == 0:
                 sprzataj_warm()
+                sprzataj_debug()
+                sprzataj_debug()
     finally:
         for w in workery:
             w.cancel()

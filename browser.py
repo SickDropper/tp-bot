@@ -291,6 +291,9 @@ async def _launch(ident, lease):
             "--disable-features=AsyncDns,DnsOverHttps,NetworkPrediction",
             "--dns-prefetch-disable",
             "--disable-blink-features=AutomationControlled",
+            "--disk-cache-size=1",
+            "--media-cache-size=1",
+            "--disable-gpu-shader-disk-cache",
         ],
     )
 
@@ -877,6 +880,20 @@ async def submit(page):
     await _snap(page, "11-settled")
 
     return href or page.url
+
+
+CACHE = ("Default/Cache", "Default/Code Cache", "Default/GPUCache",
+         "Default/DawnCache", "Default/DawnGraphiteCache",
+         "Default/DawnWebGPUCache", "Default/Media Cache",
+         "Default/Service Worker/CacheStorage",
+         "Default/Service Worker/ScriptCache",
+         "ShaderCache", "GrShaderCache", "GraphiteDawnCache")
+
+
+def trim(profil):
+    import shutil
+    for wzg in CACHE:
+        shutil.rmtree(os.path.join(profil, wzg), ignore_errors=True)
 
 
 async def shutdown():

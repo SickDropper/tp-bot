@@ -674,6 +674,11 @@ def verify_set(vq_id, state, note=""):
     conn().commit()
 
 
+def verify_wait(identity_id):
+    return conn().execute("SELECT 1 FROM verify_queue WHERE identity_id=?"
+                          " AND state='wait'", (identity_id,)).fetchone() is not None
+
+
 def prune_used(keep_days=3):
     """Profile kont uzytych, bez oczekujacej weryfikacji."""
     cut = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()

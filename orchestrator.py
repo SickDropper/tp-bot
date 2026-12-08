@@ -101,6 +101,10 @@ async def warm_one(target, pool, attempt=0):
                 await ctx.close()
             except Exception:
                 pass
+            try:
+                browser.trim(_profil(ident))
+            except Exception:
+                pass
         try:
             await pool.burn(lease)
         except Exception:
@@ -178,6 +182,10 @@ async def _one_warm(target, pool, row, market, market_key):
         if ctx:
             try:
                 await ctx.close()
+            except Exception:
+                pass
+            try:
+                browser.trim(_profil(ident))
             except Exception:
                 pass
         try:
@@ -297,6 +305,10 @@ async def one_review(target, pool, attempt=0):
         if ctx:
             try:
                 await ctx.close()
+            except Exception:
+                pass
+            try:
+                browser.trim(_profil(ident))
             except Exception:
                 pass
         try:
