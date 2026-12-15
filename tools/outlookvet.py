@@ -131,7 +131,8 @@ async def main():
         ok, msg = await asyncio.to_thread(check, email, haslo, a.host, proxy)
         print(f"[{i}/{len(unikalne)}] " + ("OK  " if ok else "PAD ") + email + " - " + msg)
         if ok:
-            dobre.append({"email": email, "pass": haslo, "host": a.host})
+            dobre.append({"email": email, "pass": haslo, "host": a.host,
+                     "oauth": True})
         else:
             zle.append(email + " - " + msg)
         if i < len(unikalne):

@@ -35,7 +35,7 @@ PROVIDER = os.getenv("PROXY_PROVIDER", "brightdata")
 PROXY_USER = os.getenv("PROXY_USER", "")
 PROXY_PASS = os.getenv("PROXY_PASS", "")
 
-MAIL_PROVIDER = os.getenv("MAIL_PROVIDER", "mailtm")
+MAIL_PROVIDER = os.getenv("MAIL_PROVIDER", "mix")
 MAILSLURP_KEY = os.getenv("MAILSLURP_KEY", "")
 MAIL_FIXED_EMAIL = os.getenv("MAIL_FIXED_EMAIL", "")
 MAIL_MIX = os.getenv("MAIL_MIX", "pool:3,gmail:1")

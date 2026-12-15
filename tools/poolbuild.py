@@ -28,9 +28,15 @@ def main():
     dost = ([l.strip() for l in DOST.read_text("utf-8").splitlines() if l.strip()]
             if DOST.exists() else [])
     znane = {parse(l)[0].lower() for l in dost if parse(l)}
-    zrobione = ({k.lower() for k in json.loads(OAUTH.read_text("utf-8"))}
-                if OAUTH.exists() else set())
-    pula = json.loads(POOL.read_text("utf-8")) if POOL.exists() else []
+    try:
+        zrobione = {k.lower() for k in json.loads(OAUTH.read_text("utf-8") or "{}")}
+    except Exception:
+        zrobione = set()
+    try:
+        pula = [a for a in json.loads(POOL.read_text("utf-8-sig") or "[]")
+                if isinstance(a, dict)]
+    except Exception:
+        pula = []
     w_puli = {a["email"].lower() for a in pula}
 
     nowe, pominiete = 0, 0

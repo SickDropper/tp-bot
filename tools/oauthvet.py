@@ -17,6 +17,8 @@ from pathlib import Path
 
 import httpx
 
+import tools.xoauth as xoauth
+
 HOST = "outlook.office365.com"
 SCOPE = "https://outlook.office.com/IMAP.AccessAsUser.All offline_access"
 TOKEN_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token"
@@ -65,16 +67,21 @@ def imap(email, tok):
 
 
 def zapisz_oauth(email, d, client):
-    baza = json.loads(OAUTH.read_text("utf-8")) if OAUTH.exists() else {}
-    baza[email.lower()] = {"refresh": d["refresh_token"], "client": client,
-                           "access": d["access_token"],
-                           "do": time.time() + d.get("expires_in", 3600) - 120}
-    OAUTH.parent.mkdir(parents=True, exist_ok=True)
-    OAUTH.write_text(json.dumps(baza, ensure_ascii=False, indent=2), "utf-8")
+    xoauth._zapisz(email, d, client)
+
+
+def _wczytaj_pule():
+    try:
+        dane = json.loads(OUT.read_text(encoding="utf-8-sig") or "[]")
+        if isinstance(dane, list):
+            return [a for a in dane if isinstance(a, dict)]
+    except Exception:
+        pass
+    return []
 
 
 def dopisz_pule(email, haslo):
-    pula = json.loads(OUT.read_text("utf-8")) if OUT.exists() else []
+    pula = _wczytaj_pule()
     for a in pula:
         if a["email"].lower() == email.lower():
             a["oauth"] = True
@@ -99,8 +106,7 @@ async def main():
     if not pary:
         raise SystemExit("nic nie sparsowano, sprawdz format email:haslo:refresh:client")
 
-    zrobione = ({k.lower() for k in json.loads(OAUTH.read_text("utf-8"))}
-                if OAUTH.exists() else set())
+    zrobione = {k.lower() for k in xoauth._load()}
 
     dobre, zle, pom = 0, 0, 0
     podjete = 0
@@ -127,7 +133,10 @@ async def main():
         await asyncio.sleep(2)
 
     print("\nsprawne:", dobre, " martwe:", zle, " pominiete:", pom)
-    print("pula:", len(json.loads(OUT.read_text("utf-8"))) if OUT.exists() else 0)
+    pula = _wczytaj_pule()
+    print("pula:", len(pula))
+    if pula:
+        OUT.write_text(json.dumps(pula, ensure_ascii=False, indent=2), "utf-8")
 
 
 if __name__ == "__main__":

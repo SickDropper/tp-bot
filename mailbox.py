@@ -124,12 +124,23 @@ def _pool_path():
     return Path(getattr(config, "MAIL_POOL", "data/mail_accounts.json"))
 
 
+_TOK = {"mt": None, "klucze": set()}
+
+
 def _has_token(adres):
+    """Czy konto ma zapisany token. Cache po mtime, zeby nie czytac pliku w petli."""
     try:
-        baza = json.loads(xoauth.STORE.read_text("utf-8"))
+        mt = xoauth.STORE.stat().st_mtime
     except Exception:
         return False
-    return adres.lower() in baza
+    if _TOK["mt"] != mt:
+        try:
+            baza = json.loads(xoauth.STORE.read_text("utf-8") or "{}")
+        except Exception:
+            baza = {}
+        _TOK["klucze"] = {str(k).lower() for k in baza}
+        _TOK["mt"] = mt
+    return adres.lower() in _TOK["klucze"]
 
 
 def _host_for(acc):
@@ -149,14 +160,19 @@ def _pool_ma_domene(bad):
         konta = _read_json(path)
     except Exception:
         return False
+    bad = {str(d).lower() for d in bad}
     for a in konta:
         if not isinstance(a, dict):
             continue
         if a.get("used_at") or a.get("failed_at"):
             continue
-        if a.get("oauth") and not _has_token(a.get("email", "")):
+        if a.get("oauth"):
+            # konto OAuth: domena nie wyklucza puli, liczy sie tylko token
+            if _has_token(str(a.get("email", ""))):
+                return True
             continue
-        return True
+        if str(a.get("email", "")).split("@")[-1].lower() not in bad:
+            return True
     return False
 
 
@@ -171,18 +187,21 @@ def _pool_pick(forbidden=()):
         alerts.alert("mail_pool_0", "pula maili wyczerpana")
         raise MailPoolEmpty("pula maili wyczerpana")
     bad = {d.lower() for d in forbidden}
-    filtr = [a for a in wolne
-             if str(a.get("email", "")).split("@")[-1].lower() not in bad]
-    return (filtr or wolne)[0]
+    # konta OAuth nie podlegaja filtrowi domenowemu - wszystkie sa na outlook.com
+    swieze = [a for a in wolne if a.get("oauth")
+              or str(a.get("email", "")).split("@")[-1].lower() not in bad]
+    return (swieze or wolne)[0]
 
 
 def pool_left():
+    """Wolne i uzywalne konta (z tokenem). Konta bez tokena nie sa liczone."""
     try:
         konta = _read_json(_pool_path())
     except Exception:
         return 0
     return sum(1 for a in konta if isinstance(a, dict)
-               and not a.get("used_at") and not a.get("failed_at"))
+               and not a.get("used_at") and not a.get("failed_at")
+               and (not a.get("oauth") or _has_token(str(a.get("email", "")))))
 
 
 def _pool_mark(acc, pole):
@@ -275,17 +294,27 @@ class Mailbox:
             return await self._ms_create()
         return await self._tm_create(forbidden=forbidden)
 
-    async def _pool_create(self, forbidden):
+    async def _pool_create(self, forbidden, attempt=0):
         acc = _pool_pick(forbidden)
         user, pw = _pick(acc, USER_KEYS)[1], _pick(acc, PASS_KEYS)[1]
         self.address = acc.get("email") or user
         self._host = _host_for(acc)
         self._cred = (user, pw)
         self._oauth = bool(acc.get("oauth"))
+        try:
+            await asyncio.to_thread(self._imap_clear)
+        except Exception as e:
+            # konto nieuzywalne (brak/odrzucony token, zle haslo): oznacz i wez nastepne
+            _pool_mark(acc, "failed_at")
+            print("   [pool] pomijam konto", self.address,
+                  type(e).__name__, str(e)[:80])
+            if attempt < 8:
+                return await self._pool_create(forbidden, attempt + 1)
+            raise
         _pool_mark(acc, "used_at")
         db.save_mail_cred(self.address, "pool", password=pw,
                           oauth=1 if self._oauth else 0, host=self._host)
-        await asyncio.to_thread(self._imap_clear)
+        return self.address
 
     async def _gmail_create(self, forbidden):
         acc = self._accounts_pick(forbidden)
