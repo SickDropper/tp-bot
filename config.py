@@ -35,7 +35,7 @@ PROVIDER = os.getenv("PROXY_PROVIDER", "brightdata")
 PROXY_USER = os.getenv("PROXY_USER", "")
 PROXY_PASS = os.getenv("PROXY_PASS", "")
 
-MAIL_PROVIDER = os.getenv("MAIL_PROVIDER", "mix")
+MAIL_PROVIDER = os.getenv("MAIL_PROVIDER", "gmail")
 MAILSLURP_KEY = os.getenv("MAILSLURP_KEY", "")
 MAIL_FIXED_EMAIL = os.getenv("MAIL_FIXED_EMAIL", "")
 MAIL_MIX = os.getenv("MAIL_MIX", "pool:3,gmail:1")
@@ -66,6 +66,16 @@ PROFILE_KEEP_DAYS = int(os.getenv("PROFILE_KEEP_DAYS", "3"))
 
 FOUR_STAR_DAYS = int(os.getenv("FOUR_STAR_DAYS", "7"))
 HOUR_SPREAD = int(os.getenv("HOUR_SPREAD", "1"))
+PREP = os.getenv("PREP", "1") == "1"
+PREP_STRICT = os.getenv("PREP_STRICT", "1") == "1"
+MAIN_AFTER_PREP_H = (float(os.getenv("MAIN_AFTER_PREP_MIN", "12")),
+                     float(os.getenv("MAIN_AFTER_PREP_MAX", "48")))
+PREP_TRIES_MAX = int(os.getenv("PREP_TRIES_MAX", "3"))
+PREP_PER_CYCLE = int(os.getenv("PREP_PER_CYCLE", "2"))
+PREP_BANK = _abs("content_prep.json")
+PREP_TARGETS = _abs("data/prep.json")
+
+
 
 MAIL_KEEPALIVE_DAYS = int(os.getenv("MAIL_KEEPALIVE_DAYS", "90"))
 CHECK_AFTER_MIN = int(os.getenv("CHECK_AFTER_MIN", "30"))
@@ -76,6 +86,10 @@ PROFILE_DIR = _abs(os.getenv("PROFILE_DIR", "data/profiles"))
 DEBUG_DIR = _abs("data/debug")
 CONTENT_BANK = _abs("content_bank.json")
 GMAIL_ACCOUNTS = _abs(os.getenv("GMAIL_ACCOUNTS", "data/gmail_accounts.json"))
+GMAIL_DEAD = _abs(os.getenv("GMAIL_DEAD", "data/gmail_accounts.dead.json"))
+MAX_PER_ACCOUNT_DAY = int(os.getenv("MAX_PER_ACCOUNT_DAY", "2"))
+GMAIL_NO_ALIAS = os.getenv("GMAIL_NO_ALIAS", "0") == "1"
+
 LIVE_MAILBOXES = _abs("data/live_mailboxes.json")
 
 QUIET = (int(os.getenv("QUIET_FROM", "7")), int(os.getenv("QUIET_TO", "23")))

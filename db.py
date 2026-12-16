@@ -65,6 +65,9 @@ CREATE TABLE IF NOT EXISTS mail_store (
   until TEXT, created_at TEXT NOT NULL, dead_at TEXT);
 CREATE TABLE IF NOT EXISTS gb_usage (day TEXT PRIMARY KEY, mb REAL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS alerts (tag TEXT PRIMARY KEY, msg TEXT, at TEXT, active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS mail_use (
+  email TEXT NOT NULL, day TEXT NOT NULL, n INTEGER DEFAULT 0,
+  PRIMARY KEY (email, day));
 """
 
 _conn = None
@@ -124,6 +127,14 @@ def _migrate(c):
     _add_col(c, "identities", "verify_at", "TEXT")
     _add_col(c, "identities", "mail_id", "TEXT")
     _add_col(c, "identities", "mail_pw", "TEXT")
+    _add_col(c, "identities", "prep_count", "INTEGER DEFAULT 0")
+    _add_col(c, "identities", "prep_at", "TEXT")
+    _add_col(c, "identities", "prep_tries", "INTEGER DEFAULT 0")
+    _add_col(c, "posts", "kind", "TEXT DEFAULT 'main'")
+    _add_col(c, "identities", "prep_count", "INTEGER DEFAULT 0")
+    _add_col(c, "identities", "prep_at", "TEXT")
+    _add_col(c, "identities", "prep_tries", "INTEGER DEFAULT 0")
+    _add_col(c, "posts", "kind", "TEXT DEFAULT 'main'")
     _add_col(c, "outbox", "created_at", "TEXT")
     _add_col(c, "outbox", "key", "TEXT")
     _add_col(c, "posts", "confirmed_at", "TEXT")
@@ -142,6 +153,7 @@ def _migrate(c):
     _add_col(c, "targets_state", "week_start", "TEXT")
     _add_col(c, "targets_state", "done_week", "INTEGER DEFAULT 0")
     _add_col(c, "targets_state", "hour_pref", "INTEGER")
+    _add_col(c, "mail_store", "user", "TEXT")
     c.execute("CREATE INDEX IF NOT EXISTS ix_ident_warm"
               " ON identities(state, cc, ready_at)")
     c.commit()
@@ -262,6 +274,98 @@ def warm_drop(ident_id, state="dead"):
     conn().commit()
 
 
+def prep_ready(limit=1):
+    """Konta po rejestracji, ktore czekaja na opinie przygotowawcza."""
+    return conn().execute(
+        "SELECT * FROM identities WHERE state='warm' AND ready_at<=?"
+        " AND COALESCE(prep_count,0)=0 ORDER BY ready_at LIMIT ?",
+        (now(), limit)).fetchall()
+
+
+def prep_pending(cc):
+    return conn().execute(
+        "SELECT COUNT(*) c FROM identities WHERE state='warm' AND cc=?"
+        " AND COALESCE(prep_count,0)=0", (cc,)).fetchone()["c"]
+
+
+def prep_done(ident_id, godz):
+    ready = (datetime.now(timezone.utc) + timedelta(hours=godz)).isoformat()
+    conn().execute("UPDATE identities SET state='prepped',"
+                   " prep_count=COALESCE(prep_count,0)+1, prep_at=?, ready_at=?,"
+                   " prep_tries=0 WHERE id=?", (now(), ready, ident_id))
+    conn().commit()
+
+
+def prep_delay(ident_id, godz):
+    ready = (datetime.now(timezone.utc) + timedelta(hours=godz)).isoformat()
+    conn().execute("UPDATE identities SET ready_at=?,"
+                   " prep_tries=COALESCE(prep_tries,0)+1 WHERE id=?",
+                   (ready, ident_id))
+    conn().commit()
+
+
+def prepped_ready(cc):
+    return conn().execute(
+        "SELECT * FROM identities WHERE state='prepped' AND cc=? AND ready_at<=?"
+        " ORDER BY ready_at LIMIT 1", (cc, now())).fetchone()
+
+
+def note_prep(ident, domena, body, url):
+    cur = conn().execute(
+        "INSERT INTO posts(nr,h,stars,url,at,check_at,identity_id,kind)"
+        " VALUES(0,?,?,?,?,?,?,'prep')",
+        (body.get("h") or "", body.get("stars"), url, now(), now(),
+         ident["id"]))
+    conn().commit()
+    return cur.lastrowid
+
+
+def prep_ready(limit=1):
+    """Konta po rejestracji, ktore czekaja na opinie przygotowawcza."""
+    return conn().execute(
+        "SELECT * FROM identities WHERE state='warm' AND ready_at<=?"
+        " AND COALESCE(prep_count,0)=0 ORDER BY ready_at LIMIT ?",
+        (now(), limit)).fetchall()
+
+
+def prep_pending(cc):
+    return conn().execute(
+        "SELECT COUNT(*) c FROM identities WHERE state='warm' AND cc=?"
+        " AND COALESCE(prep_count,0)=0", (cc,)).fetchone()["c"]
+
+
+def prep_done(ident_id, godz):
+    ready = (datetime.now(timezone.utc) + timedelta(hours=godz)).isoformat()
+    conn().execute("UPDATE identities SET state='prepped',"
+                   " prep_count=COALESCE(prep_count,0)+1, prep_at=?, ready_at=?,"
+                   " prep_tries=0 WHERE id=?", (now(), ready, ident_id))
+    conn().commit()
+
+
+def prep_delay(ident_id, godz):
+    ready = (datetime.now(timezone.utc) + timedelta(hours=godz)).isoformat()
+    conn().execute("UPDATE identities SET ready_at=?,"
+                   " prep_tries=COALESCE(prep_tries,0)+1 WHERE id=?",
+                   (ready, ident_id))
+    conn().commit()
+
+
+def prepped_ready(cc):
+    return conn().execute(
+        "SELECT * FROM identities WHERE state='prepped' AND cc=? AND ready_at<=?"
+        " ORDER BY ready_at LIMIT 1", (cc, now())).fetchone()
+
+
+def note_prep(ident, domena, body, url):
+    cur = conn().execute(
+        "INSERT INTO posts(nr,h,stars,url,at,check_at,identity_id,kind)"
+        " VALUES(0,?,?,?,?,?,?,'prep')",
+        (body.get("h") or "", body.get("stars"), url, now(), now(),
+         ident["id"]))
+    conn().commit()
+    return cur.lastrowid
+
+
 def prune_warm(keep_days=10):
     cut = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
     rows = conn().execute(
@@ -343,7 +447,8 @@ def done_today():
 
 def posted_today():
     start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    return conn().execute("SELECT COUNT(*) c FROM posts WHERE at>=?",
+    return conn().execute("SELECT COUNT(*) c FROM posts WHERE at>=?"
+                          " AND COALESCE(kind,'main')='main'",
                           (start.isoformat(),)).fetchone()["c"]
 
 
@@ -370,7 +475,7 @@ def quarantine(nr, hours=48):
 def seed(targets):
     lo, hi = config.QUIET
     for t in targets:
-        offset = 0 if t.get("core") else random.randint(0, 30)
+        offset = 0 if t.get("core") else random.randint(0, 3)
         conn().execute(
             "INSERT OR IGNORE INTO targets_state(nr,cap,next_due_at,hour_pref,first_seen)"
             " VALUES(?,?,?,?,?)",
@@ -612,12 +717,16 @@ def fp_seen(device_id, canvas_seed):
 
 
 def assert_fresh(nr, ident, lease, window=5):
-    pula = ident.get("mail_kind") == "pool"
+    moj = str(ident.get("email") or "").lower()
+    # gmail: unikalnosc po pelnym adresie, nie po domenie (wszystkie sa gmail.com)
+    pula = ident.get("mail_kind") == "pool" or moj.endswith("@gmail.com")
     for w in conn().execute(
-            "SELECT device_id, email_domain FROM identities"
-            " WHERE target_nr=? AND state IN ('warm','used')", (nr,)):
+            "SELECT device_id, email, email_domain FROM identities"
+            " WHERE target_nr=? AND state IN ('warm','prepped','used')", (nr,)):
         if w["device_id"] == ident["device"]["id"]:
             raise Stale("warm device " + ident["device"]["id"])
+        if w["email"] and str(w["email"]).lower() == moj:
+            raise Stale("warm mail " + moj)
         if not pula and w["email_domain"] == ident.get("email_domain"):
             raise Stale("warm mail " + str(ident.get("email_domain")))
     for r in last_identities(nr, window):
@@ -695,19 +804,36 @@ def pick_mail_cred(email):
 
 
 def save_mail_cred(email, provider, password=None, oauth=0, host=None,
-                   account_id=None):
+                   account_id=None, user=None):
     until = (datetime.now(timezone.utc)
              + timedelta(days=config.MAIL_KEEPALIVE_DAYS)).isoformat()
     conn().execute(
         "INSERT INTO mail_store(email,provider,password,oauth,host,account_id,"
-        "until,created_at) VALUES(?,?,?,?,?,?,?,?)"
+        "user,until,created_at) VALUES(?,?,?,?,?,?,?,?,?)"
         " ON CONFLICT(email) DO UPDATE SET provider=excluded.provider,"
         "password=COALESCE(excluded.password,password),"
         "oauth=COALESCE(excluded.oauth,oauth),host=COALESCE(excluded.host,host),"
         "account_id=COALESCE(excluded.account_id,account_id),"
+        "user=COALESCE(excluded.user,user),"
         "until=excluded.until,dead_at=NULL",
-        (email, provider, password, oauth, host, account_id, until, now()))
+        (email, provider, password, oauth, host, account_id, user, until, now()))
     conn().commit()
+
+
+def gmail_use(email):
+    """Licznik aliasow zrobionych z danego konta w dobie UTC."""
+    d = datetime.now(timezone.utc).date().isoformat()
+    conn().execute("INSERT INTO mail_use(email,day,n) VALUES(?,?,1)"
+                   " ON CONFLICT(email,day) DO UPDATE SET n=n+1",
+                   (str(email).lower(), d))
+    conn().commit()
+
+
+def gmail_today(email):
+    d = datetime.now(timezone.utc).date().isoformat()
+    r = conn().execute("SELECT n FROM mail_use WHERE email=? AND day=?",
+                       (str(email).lower(), d)).fetchone()
+    return r["n"] if r else 0
 
 
 def mail_alive(email):

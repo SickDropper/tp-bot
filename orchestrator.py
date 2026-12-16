@@ -4,7 +4,7 @@ import secrets
 import shutil
 from datetime import datetime, timedelta, timezone
 
-import browser, config, content, db, fp_inject, identity, outbox, unique_log
+import browser, config, content, db, fp_inject, identity, outbox, prep, unique_log
 from ip_pool import IpDrift
 from mailbox import MailPoolEmpty, MailTimeout, Mailbox
 from targets import MARKETS
@@ -46,11 +46,11 @@ async def _wypelnij(page, target, ident, lease, body):
     await browser.assert_target(page, target)
     await browser.fill_review(page, body.get("stars") or content.stars(), body,
                               body["days_back"], body["incentivized"])
-    await lease.confirm()
+    await pool.confirm(lease)
 
 
 async def warm_one(target, pool, attempt=0):
-    """Zakłada konto i zostawia je na dwa, trzy dni. Zwraca True, gdy założone."""
+    """Zaklada konto i zostawia je na dwa, trzy dni. Zwraca True, gdy zalozone."""
     market, market_key = next_market(target)
     if db.warm_pending(market["cc"]) >= config.WARM_TARGET:
         return False
@@ -135,19 +135,28 @@ async def _one_warm(target, pool, row, market, market_key):
         if await page.locator("textarea").count() == 0:
             await browser.dismiss_consent(page)
             if await page.locator("textarea").count() == 0:
-                db.warm_drop(ident["id"], "dead")
-                raise RetryNewIdentity
+                print("   [warm] konto wylogowane, loguje ponownie")
+                try:
+                    page = await prep.zaloguj(page, ident, target)
+                except Exception as e:
+                    db.warm_drop(ident["id"], "dead")
+                    raise RetryNewIdentity from e
+        if await page.locator("textarea").count() == 0:
+            db.warm_drop(ident["id"], "dead")
+            raise RetryNewIdentity
 
         body = await _body(target, _rnd())
         oid = outbox.start(ident, target, lease, body, market_key)
         await browser.assert_target(page, target)
         await browser.fill_review(page, body.get("stars") or content.stars(), body,
                                   body["days_back"], body["incentivized"])
-        await lease.confirm()
+        await pool.confirm(lease)
         if config.DRYRUN:
             outbox.finish(oid, "pending", "dryrun")
             return None
-        url = await browser.submit(page)
+        znane = {r["url"] for r in db.conn().execute(
+            "SELECT url FROM posts WHERE nr=? AND url<>''", (target["nr"],))}
+        url = await browser.submit(page, znane)
         pid = db.note_posted(target["nr"], body, url, ident["id"])
         outbox.finish(oid, "done", review_url=url, post_id=pid)
         db.record_identity(target["nr"], ident, lease, market_key)
@@ -198,9 +207,11 @@ async def _one_warm(target, pool, row, market, market_key):
 
 async def one_review(target, pool, attempt=0):
     if config.WARM:
-        row = db.warm_ready(target["market"]["cc"])
+        row = db.prepped_ready(target["market"]["cc"])
         if row is None and target["market_key"] == "BE":
-            row = db.warm_ready(MARKETS["BE_NL"]["cc"])
+            row = db.prepped_ready(MARKETS["BE_NL"]["cc"])
+        if row is None and config.PREP_STRICT:
+            return None
         if row is not None:
             market = target["market"]
             klucz = target["market_key"]
@@ -264,7 +275,9 @@ async def one_review(target, pool, attempt=0):
             outbox.finish(oid, "pending", "dryrun")
             return None
 
-        url = await browser.submit(page)
+        znane = {r["url"] for r in db.conn().execute(
+            "SELECT url FROM posts WHERE nr=? AND url<>''", (target["nr"],))}
+        url = await browser.submit(page, znane)
         pid = db.note_posted(target["nr"], body, url, ident["id"])
         outbox.finish(oid, "done", review_url=url, post_id=pid)
         db.record_identity(target["nr"], ident, lease, market_key)

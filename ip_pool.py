@@ -43,8 +43,9 @@ class _Gate:
 
 
 class Lease:
-    def __init__(self, url, ip, cc, asn, country_actual=None):
+    def __init__(self, url, ip, cc, asn, identity_id, country_actual=None):
         self.url, self.ip, self.cc, self.asn = url, ip, cc, asn
+        self.identity_id = identity_id
         self.country_actual = country_actual or cc
 
     def playwright(self):
@@ -77,7 +78,7 @@ class Pool:
                 if self._asn_saturated(kraj, asn):
                     continue
                 db.bind(ip, kraj, asn, identity_id, actual)
-                return Lease(url, ip, kraj, asn, actual)
+                return Lease(url, ip, kraj, asn, identity_id, actual)
         for country in kraje:
             for _ in range(tries):
                 tried[country] += 1
@@ -95,15 +96,28 @@ class Pool:
                 db.bind(ip, country, asn, identity_id, actual)
                 if country != cc:
                     print("   [geo] fallback", cc, "->", country)
-                return Lease(url, ip, country, asn, actual)
+                return Lease(url, country, asn, identity_id, actual)
         raise PoolExhausted(cc)
 
     async def confirm(self, lease):
-        ip, _, _ = await self._probe(lease.url, lease.cc)
-        if ip != lease.ip:
+        """Potwierdza wyjscie. Rotujacy exit = nowe IP w tym samym kraju:
+        przejmujemy je zamiast palic sesje."""
+        try:
+            ip, asn, _ = await self._probe(lease.url, lease.cc)
+        except GeoMismatch as e:
             db.set_state(lease.ip, "drift")
-            raise IpDrift(lease.ip)
-        db.set_state(lease.ip, "ok")
+            raise IpDrift(lease.ip) from e
+        if ip == lease.ip:
+            db.set_state(ip, "ok")
+            return
+        stare = lease.ip
+        lease.ip = ip
+        if not db.ip_seen(ip):
+            db.bind(ip, lease.cc, asn or lease.asn, lease.identity_id)
+        else:
+            db.set_state(ip, "ok")
+        db.set_state(stare, "drift")
+        print("   [ip] drift", stare, "->", ip)
 
     async def burn(self, lease):
         try:

@@ -6,7 +6,7 @@ import shutil
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import alerts, config, db, logsetup, mailbox, verify, warmbrowse
+import alerts, config, db, logsetup, mailbox, prep, verify, warmbrowse
 from ip_pool import Pool, PoolExhausted
 from orchestrator import RetryNewIdentity, one_review, warm_one
 from providers import Provider
@@ -40,7 +40,7 @@ def sprawdz_maile():
     for prog in config.MAIL_ALERT_AT:
         if ile <= prog:
             alerts.alert("mail_pool_" + str(prog),
-                         "zostalo " + str(ile) + " kont w puli")
+                         "zostalo " + str(ile) + " wolnych gmaili")
 
 
 def sprzataj_debug(dni=2):
@@ -64,6 +64,50 @@ def sprzataj_warm():
         shutil.rmtree(config.PROFILE_DIR + "/" + i, ignore_errors=True)
     for i in db.prune_used(config.PROFILE_KEEP_DAYS):
         shutil.rmtree(config.PROFILE_DIR + "/" + i, ignore_errors=True)
+
+
+async def przygotowuj(pool, targets):
+    """Opinie przygotowawcze u obcych biznesow, zanim konto pojdzie na nasz target."""
+    if not config.PREP:
+        return
+    zrobione = 0
+    for row in db.prep_ready(6):
+        if zrobione >= config.PREP_PER_CYCLE:
+            return
+        t = next((x for x in targets if x["nr"] == row["target_nr"]), None)
+        if not t:
+            db.prep_delay(row["id"], 24)
+            continue
+        if outside_hours(t["market"]["tz"]):
+            continue
+        try:
+            await prep.run_one(row, t["market"], pool, t)
+            zrobione += 1
+        except Exception as e:
+            print("   [prep-blok]", row["target_nr"], type(e).__name__,
+                  str(e)[:110])
+
+
+async def przygotowuj(pool, targets):
+    """Opinie przygotowawcze u obcych biznesow, zanim konto pojdzie na nasz target."""
+    if not config.PREP:
+        return
+    zrobione = 0
+    for row in db.prep_ready(6):
+        if zrobione >= config.PREP_PER_CYCLE:
+            return
+        t = next((x for x in targets if x["nr"] == row["target_nr"]), None)
+        if not t:
+            db.prep_delay(row["id"], 24)
+            continue
+        if outside_hours(t["market"]["tz"]):
+            continue
+        try:
+            await prep.run_one(row, t["market"], pool, t)
+            zrobione += 1
+        except Exception as e:
+            print("   [prep-blok]", row["target_nr"], type(e).__name__,
+                  str(e)[:110])
 
 
 async def dolewaj_warm(pool, targets):
@@ -187,6 +231,7 @@ async def run():
             sprawdz_maile()
             sprawdz_dysk()
             await potwierdzaj(pool, targets)
+            await przygotowuj(pool, targets)
             await dolewaj_warm(pool, targets)
             await przegladaj(pool, targets)
             licznik += 1

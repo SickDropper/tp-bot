@@ -22,7 +22,8 @@ BAK = ROOT / "data" / "gmail_accounts.bak.json"
 HOST = "imap.gmail.com"
 
 USER_KEYS = ("user", "username", "email", "login", "mail", "adres")
-PASS_KEYS = ("app_pass", "app_password", "apppass", "password", "pass", "haslo")
+PASS_KEYS = ("imap_password", "imap_pass", "imap", "app_pass",
+             "app_password", "apppass", "password", "pass", "haslo")
 
 
 def load_env() -> dict:
@@ -39,23 +40,36 @@ def load_env() -> dict:
 
 
 def read_entries():
-    txt = ACC.read_text(encoding="utf-8-sig", errors="replace")
-    txt = re.sub(r",(\s*[}\]])", r"\1", txt)
-    data = json.loads(txt)
-    if isinstance(data, dict):
-        for v in data.values():
-            if isinstance(v, list):
-                data = v
-                break
-    if not isinstance(data, list):
-        return []
+    txt = ACC.read_text(encoding="utf-8-sig", errors="replace").strip()
+    if txt[:1] in "[{":
+        txt = re.sub(r",(\s*[}\]])", r"\1", txt)
+        data = json.loads(txt)
+        if isinstance(data, dict):
+            for v in data.values():
+                if isinstance(v, list):
+                    data = v
+                    break
+        if not isinstance(data, list):
+            return []
+        raw = data
+    else:
+        raw = [l for l in txt.splitlines()
+               if l.strip() and not l.lstrip().startswith("#")]
     out = []
-    for it in data:
+    for it in raw:
         if isinstance(it, dict):
-            out.append(it)
+            u = pick(it, USER_KEYS)[1]
+            p = pick(it, PASS_KEYS)[1]
         elif isinstance(it, str) and ":" in it:
             u, p = it.split(":", 1)
-            out.append({"user": u.strip(), "pass": p.strip()})
+        else:
+            continue
+        u = u.strip()
+        if not u:
+            continue
+        if "@" not in u:
+            u += "@gmail.com"
+        out.append({"email": u, "imap_password": p.strip().replace(" ", "")})
     return out
 
 
@@ -145,9 +159,11 @@ def main():
         print(f"  klucz user = {ku!r} -> {mask_user(user)}")
         print(f"  klucz pass = {kp!r} -> {mask_pass(pw)}")
 
+        if "@" not in user:
+            user += "@gmail.com"
         rec = {k: v for k, v in e.items() if k not in USER_KEYS + PASS_KEYS}
-        rec["user"] = user
-        rec["app_pass"] = pw
+        rec["email"] = user
+        rec["imap_password"] = pw.replace(" ", "")
 
         if not user or not pw:
             print("  [BLAD] brak user/app_pass")

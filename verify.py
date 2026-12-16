@@ -25,6 +25,16 @@ def _konto(adres):
     row = db.pick_mail_cred(adres)
     if row:
         return dict(row)
+    if str(adres).lower().endswith("@gmail.com"):
+        baza = str(adres).split("+", 1)[0].lower() + "@gmail.com"
+        try:
+            for a in mb._accounts_load():
+                if a["email"].lower() == baza:
+                    return {"email": adres, "user": baza,
+                            "password": a["imap_password"],
+                            "provider": "gmail", "host": "imap.gmail.com"}
+        except Exception:
+            pass
     try:
         for a in mb._read_json(mb._pool_path()):
             if str(a.get("email", "")).lower() == adres.lower():
@@ -44,8 +54,10 @@ def _login(adres, acc):
         box.authenticate("XOAUTH2", lambda _: (
             "user=" + adres + "\x01auth=Bearer " + tok + "\x01\x01").encode())
         return box
+    haslo = (acc.get("password") or acc.get("pass")
+             or acc.get("imap_password") or "")
     box = imaplib.IMAP4_SSL(acc.get("host") or mb._host_for(acc), 993, timeout=25)
-    box.login(acc.get("user") or adres, acc.get("password") or acc.get("pass") or "")
+    box.login(acc.get("user") or adres, haslo.replace(" ", ""))
     return box
 
 
