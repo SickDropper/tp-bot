@@ -66,6 +66,15 @@ async def zaloguj(page, ident, cel):
     try:
         await asyncio.to_thread(box._imap_check)
     except Exception as e:
+        tekst = str(e)
+        if ("Connection closed" in tekst or "Target closed" in tekst
+                or "driver" in tekst.lower()):
+            browser.reset_driver()
+            db.conn().execute("UPDATE identities SET ready_at=? WHERE id=?",
+                              (db.now(), ident["id"]))
+            db.conn().commit()
+            print("   [prep] sterownik padl, konto bez kary")
+            raise
         try:
             await box.close()
         except Exception:
@@ -110,8 +119,12 @@ async def run_one(row, market, pool, target):
         body = prep_content.pick(market.get("lang"))
         ctx = await browser.launch(ident, lease)
         page = ctx.pages[0]
+        if not await browser.stan_konta(page, ident):
+            print("   [prep] wylogowane, loguje ponownie")
+            page = await zaloguj(page, ident, cel)
         await browser.open_evaluate(page, cel)
         if await _wylogowany(page):
+            print("   [prep] _wylogowany: True")
             print("   [prep] konto wylogowane, loguje ponownie")
             page = await zaloguj(page, ident, cel)
         await browser.assert_target(page, cel)

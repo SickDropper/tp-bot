@@ -130,6 +130,9 @@ async def _one_warm(target, pool, row, market, market_key):
     try:
         ctx = await browser.launch(ident, lease)
         page = ctx.pages[0]
+        if not await browser.stan_konta(page, ident):
+            print("   [warm] wylogowane, loguje ponownie")
+            page = await prep.zaloguj(page, ident, target)
         await browser.open_evaluate(page, target)
 
         if await page.locator("textarea").count() == 0:

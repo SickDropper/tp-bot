@@ -26,6 +26,7 @@ HOSTS = {"outlook.com": "imap.outlook.com", "hotmail.com": "imap.outlook.com",
          "gmail.com": "imap.gmail.com", "googlemail.com": "imap.gmail.com"}
 
 CODE_RE = re.compile(r"(?:code|kod|verification|bestätig|kód)[^0-9]{0,60}(\d{4,8})", re.I)
+FOUR_RE = re.compile(r"(?:code|kod|verification|bestätig|kód)[^0-9]{0,40}(\d{4})(?!\d)", re.I)
 SIX_RE = re.compile(r"(?<!\d)(\d{6})(?!\d)")
 BARE_RE = re.compile(r"\b(\d{4,8})\b")
 
@@ -44,8 +45,11 @@ def _clean(html):
 
 
 def _extract(text):
-    """Kod z maila: skleja cyfry rozbite spacja, woli szesc cyfr, pomija lata."""
+    """Kod z maila: skleja cyfry rozbite spacja, woli cztery cyfry przy 'code'."""
     t = re.sub(r"(?<=\d)[\s\u00a0](?=\d)", "", text or "")
+    m = FOUR_RE.search(t)
+    if m:
+        return m.group(1)
     m = CODE_RE.search(t)
     if m:
         return m.group(1)
@@ -597,7 +601,9 @@ class Mailbox:
                     continue
                 if typ != "OK":
                     continue
-                ids = self._ids(box, '(UNSEEN FROM "trustpilot")')
+                data = (datetime.now(timezone.utc)
+                        - timedelta(days=1)).strftime("%d-%b-%Y")
+                ids = self._ids(box, '(FROM "trustpilot" SINCE ' + data + ')')
                 if not ids:
                     ids = self._ids(box, "UNSEEN")
                 if not ids:
@@ -621,8 +627,26 @@ class Mailbox:
                     else:
                         czesci.append((parsed.get_payload(decode=True) or b"")
                                       .decode("utf-8", "ignore"))
-                    kod = _extract("\n".join(czesci) + " "
-                                   + (parsed.get("Subject") or ""))
+                    import email.utils as _eu
+                    try:
+                        wyslano = _eu.parsedate_to_datetime(
+                            parsed.get("Date") or "")
+                        if (datetime.now(timezone.utc)
+                                - wyslano).total_seconds() > 1200:
+                            continue
+                    except Exception:
+                        pass
+                    temat = parsed.get("Subject") or ""
+                    mt = re.search(r"(?:code|kod)\D{0,12}(\d{4})(?!\d)",
+                                   temat, re.I)
+                    kod = ""
+                    if mt:
+                        kod = mt.group(1)
+                    elif any(k in temat.lower()
+                             for k in ("log in", "zaloguj", "anmeld")):
+                        kod = _extract("\n".join(czesci) + " " + temat)
+                    else:
+                        continue
                     if kod:
                         print("   [imap] mail:", (parsed.get("Subject") or "?")[:70],
                               "->", kod)

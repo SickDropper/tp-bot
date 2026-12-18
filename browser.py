@@ -15,6 +15,37 @@ from mailbox import MailTimeout
 _p = None
 _major = None
 
+import sys as _sys
+
+if _sys.platform == "win32":
+    import asyncio as _aio
+    import ctypes as _ct
+
+    try:
+        _ct.windll.winmm.timeBeginPeriod(1)
+    except Exception:
+        pass
+
+    class _LatchPolicy(_aio.DefaultEventLoopPolicy):
+        """loop.time() nie moze sie cofac - inaczej assert w win/core.c."""
+
+        def new_event_loop(self):
+            loop = super().new_event_loop()
+            orig = loop.time
+            stan = [orig()]
+
+            def czas():
+                v = orig()
+                if v < stan[0]:
+                    v = stan[0]
+                stan[0] = v
+                return v
+
+            loop.time = czas
+            return loop
+
+    _aio.set_event_loop_policy(_LatchPolicy())
+
 CODE_SELECTORS = [
     "#verification-code-input",
     'input[name="verification-code-input"]',
@@ -22,14 +53,19 @@ CODE_SELECTORS = [
     'input[inputmode="numeric"]',
     'input[maxlength="1"]',
     'input[type="tel"]',
+    'input[placeholder*="code" i]',
+    'input[placeholder*="kod" i]',
 ]
 CODE_SEL = ", ".join(CODE_SELECTORS)
 
 EMAIL_SEL = "#signup-email-input, #email-lookup"
 
 JS_STAN = """() => {
+    if (document.querySelector('#verification-code-input, '
+        + 'input[autocomplete="one-time-code"], '
+        + 'input[placeholder*="code" i], input[placeholder*="kod" i]'))
+        return 'kod';
     if (document.querySelector('#signup-name-input')) return 'imie';
-    if (document.querySelector('#verification-code-input')) return 'kod';
     if (document.querySelector('button[name="email-lookup"]')) return 'dalej';
     return '';
 }"""
@@ -518,6 +554,21 @@ async def _formularz_email(page, ident):
                     pass
 
         if not zrobione:
+            for sel in ('button:has-text("Continue with email")',
+                        'a:has-text("Continue with email")',
+                        '[role="button"]:has-text("Continue with email")'):
+                if await _widoczny(page, sel):
+                    try:
+                        await page.locator(sel).first.click(force=True,
+                                                            timeout=4000)
+                        print("   [form] continue with email (klik)")
+                        print("   [form] url po kliku:", page.url)
+                        zrobione = True
+                        break
+                    except Exception:
+                        pass
+
+        if not zrobione:
             for wzor, opis in (("continue with email", "form"),
                                ("^\\s*log\\s*in\\s*$", "nav"),
                                ("^\\s*sign\\s*up\\s*$", "nav")):
@@ -724,12 +775,16 @@ async def signup(page, ident, code_task):
                 except Exception:
                     code = None
             else:
-                try:
-                    code = await asyncio.wait_for(asyncio.shield(code_task),
-                                                  timeout=KOD_SEK)
-                except (asyncio.TimeoutError, MailTimeout):
-                    code = None
-                except Exception:
+                for _ in range(KOD_SEK):
+                    if code_task.done():
+                        break
+                    await page.wait_for_timeout(1000)
+                if code_task.done():
+                    try:
+                        code = code_task.result()
+                    except Exception:
+                        code = None
+                else:
                     code = None
             if not code:
                 break
@@ -760,10 +815,23 @@ async def signup(page, ident, code_task):
     return page
 
 
+async def stan_konta(page, ident):
+    """True = sesja zyje. False = wylogowany (connect nie przekierowal)."""
+    try:
+        await _goto(page, "https://www.trustpilot.com/users/connect?locale="
+                    + ident["locale"], wait_until="domcontentloaded",
+                    timeout=60000)
+    except Exception:
+        return False
+    await page.wait_for_timeout(2500)
+    return "users/connect" not in page.url
+
+
 async def open_evaluate(page, target):
+    url = "https://www.trustpilot.com/evaluate/" + bare(target["domain"])
     for attempt in range(3):
         try:
-            await _goto(page, target["evaluate"], wait_until="domcontentloaded",
+            await _goto(page, url, wait_until="domcontentloaded",
                         timeout=60000)
             break
         except Exception:
@@ -838,9 +906,16 @@ async def _oswiadczenie(page):
 async def fill_review(page, stars, body, days_back=2, incentive=False):
     el = page.locator('[class*="star-rating"] button, [data-star-rating] button')
     if await el.count() >= stars:
-        await el.nth(stars - 1).click()
+        gwiazda = el.nth(stars - 1)
     else:
-        await page.locator('[aria-label*="' + str(stars) + '"]:visible').first.click()
+        gwiazda = page.locator('[aria-label*="' + str(stars) + '"]:visible').first
+    try:
+        await gwiazda.click(timeout=6000)
+    except Exception:
+        try:
+            await gwiazda.check(force=True, timeout=4000)
+        except Exception:
+            await gwiazda.evaluate("e => e.click()")
     await page.wait_for_timeout(random.randint(700, 1600))
 
     if await _wait_any(page, ["textarea"], timeout=15000) is None:
